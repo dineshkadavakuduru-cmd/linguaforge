@@ -4,8 +4,9 @@ out/
 .env
 .env.local
 .env.*.local
-.env.example
 firebase-debug.log
 functions/lib/
-
-.vercel
+tsconfig.tsbuildinfo
+.vercel/
+.taste-skill/
+.hallmark/

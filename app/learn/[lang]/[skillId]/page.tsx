@@ -1,11 +1,36 @@
 import type { Metadata } from "next";
-import LearnClient from "@/components/exercise/LearnClient";
+import { notFound } from "next/navigation";
+import { LessonPlayer } from "@/components/lesson/LessonPlayer";
+import { getPack, getSkill } from "@/lib/content/packs";
 
-export const metadata: Metadata = {
-  title: "Practice",
-  description: "Complete a focused language exercise and strengthen what you know.",
-  openGraph: { title: "Practice", description: "A focused LinguaForge language practice session.", type: "website" },
-  robots: { index: false, follow: false },
-};
+interface LessonPageProps {
+  params: { lang: string; skillId: string };
+}
 
-export default function LearnPage({ params }: { params: { lang: string; skillId: string } }) { return <LearnClient lang={params.lang} skillId={params.skillId} />; }
+export function generateMetadata({ params }: LessonPageProps): Metadata {
+  const pack = getPack(params.lang);
+  const skill = getSkill(params.lang, params.skillId);
+  if (!pack || !skill) return { title: "Lesson not found" };
+  return {
+    title: `${skill.title} · ${pack.name}`,
+    description: skill.summary,
+    robots: { index: false, follow: false },
+  };
+}
+
+export default function LessonPage({ params }: LessonPageProps) {
+  const pack = getPack(params.lang);
+  const skill = getSkill(params.lang, params.skillId);
+  if (!pack || !skill) notFound();
+
+  return (
+    <LessonPlayer
+      lang={pack.id}
+      skillId={skill.id}
+      skillTitle={skill.title}
+      languageName={pack.name}
+      speechLocale={pack.speechLocale}
+      summary={skill.summary}
+    />
+  );
+}

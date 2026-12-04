@@ -10,35 +10,58 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        base: "var(--bg-base)",
-        surface: "var(--bg-surface)",
-        elevated: "var(--bg-elevated)",
+        canvas: "var(--bg)",
+        surface: "var(--surface)",
+        elevated: "var(--elevated)",
+        ink: "var(--ink)",
+        muted: "var(--ink-muted)",
+        line: "var(--line)",
         border: {
-          subtle: "var(--border-subtle)",
-          DEFAULT: "var(--border-default)",
+          subtle: "var(--line)",
+          DEFAULT: "var(--line)",
         },
         accent: {
-          primary: "var(--accent-primary)",
-          glow: "var(--accent-glow)",
+          DEFAULT: "var(--accent)",
+          strong: "var(--accent-strong)",
+          ink: "var(--accent-ink)",
         },
-        correct: "var(--correct)",
-        wrong: "var(--wrong)",
-        "due-soon": "var(--due-soon)",
-        locked: "var(--locked)",
+        forest: {
+          DEFAULT: "var(--forest)",
+          soft: "var(--forest-soft)",
+        },
+        correct: {
+          DEFAULT: "var(--correct)",
+          soft: "var(--correct-soft)",
+        },
+        wrong: {
+          DEFAULT: "var(--wrong)",
+          soft: "var(--wrong-soft)",
+        },
+        warning: {
+          DEFAULT: "var(--warning)",
+          soft: "var(--warning-soft)",
+        },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
-        display: ["var(--font-cal-sans)", "Cal Sans", "Inter", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+        sans: ["var(--font-manrope)", "system-ui", "sans-serif"],
+        display: ["var(--font-fraunces)", "Georgia", "serif"],
       },
       borderRadius: {
+        xs: "var(--radius-xs)",
         sm: "var(--radius-sm)",
         md: "var(--radius-md)",
         lg: "var(--radius-lg)",
         xl: "var(--radius-xl)",
       },
       boxShadow: {
-        glow: "0 0 0 1px rgba(108,99,255,0.2), 0 12px 48px rgba(108,99,255,0.12)",
+        float: "var(--shadow-float)",
+      },
+      maxWidth: {
+        page: "1180px",
+        prose: "68ch",
+      },
+      transitionTimingFunction: {
+        out: "cubic-bezier(0.2, 0.8, 0.2, 1)",
       },
     },
   },

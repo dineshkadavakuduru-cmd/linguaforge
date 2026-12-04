@@ -1,9 +1,12 @@
-// Fails the production/preview build when a required environment variable is
-// missing. Local development builds only warn, so `next build` still works on a
-// machine without secrets. Opt into strict local checks with
-// ENFORCE_ENV_VALIDATION=1.
+// Build-time environment validation.
 //
-// Vercel sets VERCEL_ENV to "production" | "preview" | "development".
+// Cloud accounts are optional: with no Firebase config the app runs in a clearly
+// labelled local mode, so a missing public config must not break `npm run build`
+// during design review. It DOES fail a production/preview deployment, where
+// running without auth would be a silent downgrade.
+//
+// Server secrets (OpenRouter, Admin) are strictly optional because the teaching
+// corpus is static and the server fallbacks are discontinued.
 
 const vercelEnv = process.env.VERCEL_ENV;
 const isProduction = vercelEnv === "production";
@@ -19,38 +22,36 @@ const publicFirebase = [
   "NEXT_PUBLIC_FIREBASE_APP_ID",
 ];
 
-// Server-only secrets: required anywhere the app actually serves traffic.
-const serverSecrets = [
-  "FIREBASE_ADMIN_PROJECT_ID",
-  "FIREBASE_ADMIN_CLIENT_EMAIL",
-  "FIREBASE_ADMIN_PRIVATE_KEY",
-  "OPENROUTER_API_KEY",
-  "NEXT_PUBLIC_APP_URL",
-];
+const missing = publicFirebase.filter((key) => !process.env[key]?.trim());
+const partial = missing.length > 0 && missing.length < publicFirebase.length;
 
-const missing = [];
-for (const key of publicFirebase) {
-  if (!process.env[key]?.trim()) missing.push({ key, scope: "all environments" });
+const placeholder = (value) => /your-|example|changeme|placeholder|local-preview|^AIzaSyA-linguaforge/i.test(value || "");
+const suspicious = publicFirebase.filter((key) => {
+  const value = process.env[key]?.trim();
+  return value && placeholder(value);
+});
+
+if (missing.length > 0) {
+  const scope = partial ? "partially configured" : "not configured";
+  console.warn(`\n[env] Firebase web config is ${scope}. Guest mode will still work.`);
+  console.warn(`[env] Missing: ${missing.join(", ")}`);
+  console.warn("[env] Copy .env.example to .env.local and paste the values from Firebase Console → Project settings → Your apps.\n");
 }
+
+if (suspicious.length > 0) {
+  console.warn(`\n[env] These variables still contain template or placeholder text: ${suspicious.join(", ")}`);
+}
+
 if (isProduction || isPreview) {
-  for (const key of serverSecrets) {
-    if (!process.env[key]?.trim()) missing.push({ key, scope: vercelEnv });
+  if (missing.length > 0 || suspicious.length > 0) {
+    console.error("[env] Refusing to deploy cloud sign-in without a complete, real Firebase web config.");
+    console.error("[env] Set every NEXT_PUBLIC_FIREBASE_* variable in the hosting provider, or intentionally deploy guest-only by setting ENFORCE_ENV_VALIDATION=0.");
+    process.exit(1);
   }
 }
 
-if (missing.length === 0) {
-  console.log(`[env] Validated required environment variables for "${vercelEnv ?? "local"}".`);
-  process.exit(0);
+if (process.env.OPENROUTER_API_KEY && !process.env.OPENROUTER_MODEL) {
+  console.warn("[env] OPENROUTER_API_KEY is set but OPENROUTER_MODEL is empty; the server will use its default model.");
 }
 
-const detail = missing.map(({ key, scope }) => `  - ${key} (${scope})`).join("\n");
-const report = `[env] Missing required environment variables:\n${detail}`;
-
-if (enforce) {
-  console.error(`\n${report}\n`);
-  console.error(`[env] Refusing to build a ${vercelEnv ?? "validated"} deployment with missing configuration.`);
-  process.exit(1);
-}
-
-console.warn(`\n${report}\n`);
-console.warn("[env] Not a production/preview build — continuing. Set ENFORCE_ENV_VALIDATION=1 to fail instead.\n");
+console.log(`[env] Checked environment for "${vercelEnv ?? "local"}". Auth mode: ${missing.length === 0 ? "cloud + guest" : "guest only"}.`);
