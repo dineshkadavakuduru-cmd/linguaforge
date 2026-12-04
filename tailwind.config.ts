@@ -10,36 +10,36 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        canvas: "var(--bg)",
-        surface: "var(--surface)",
-        elevated: "var(--elevated)",
-        ink: "var(--ink)",
-        muted: "var(--ink-muted)",
-        line: "var(--line)",
+        canvas: "rgb(var(--bg-rgb) / <alpha-value>)",
+        surface: "rgb(var(--surface-rgb) / <alpha-value>)",
+        elevated: "rgb(var(--elevated-rgb) / <alpha-value>)",
+        ink: "rgb(var(--ink-rgb) / <alpha-value>)",
+        muted: "rgb(var(--ink-muted-rgb) / <alpha-value>)",
+        line: "rgb(var(--line-rgb) / <alpha-value>)",
         border: {
-          subtle: "var(--line)",
-          DEFAULT: "var(--line)",
+          subtle: "rgb(var(--line-rgb) / <alpha-value>)",
+          DEFAULT: "rgb(var(--line-rgb) / <alpha-value>)",
         },
         accent: {
-          DEFAULT: "var(--accent)",
-          strong: "var(--accent-strong)",
-          ink: "var(--accent-ink)",
+          DEFAULT: "rgb(var(--accent-rgb) / <alpha-value>)",
+          strong: "rgb(var(--accent-strong-rgb) / <alpha-value>)",
+          ink: "rgb(var(--accent-ink-rgb) / <alpha-value>)",
         },
         forest: {
-          DEFAULT: "var(--forest)",
-          soft: "var(--forest-soft)",
+          DEFAULT: "rgb(var(--forest-rgb) / <alpha-value>)",
+          soft: "rgb(var(--forest-soft-rgb) / <alpha-value>)",
         },
         correct: {
-          DEFAULT: "var(--correct)",
-          soft: "var(--correct-soft)",
+          DEFAULT: "rgb(var(--correct-rgb) / <alpha-value>)",
+          soft: "rgb(var(--correct-soft-rgb) / <alpha-value>)",
         },
         wrong: {
-          DEFAULT: "var(--wrong)",
-          soft: "var(--wrong-soft)",
+          DEFAULT: "rgb(var(--wrong-rgb) / <alpha-value>)",
+          soft: "rgb(var(--wrong-soft-rgb) / <alpha-value>)",
         },
         warning: {
-          DEFAULT: "var(--warning)",
-          soft: "var(--warning-soft)",
+          DEFAULT: "rgb(var(--warning-rgb) / <alpha-value>)",
+          soft: "rgb(var(--warning-soft-rgb) / <alpha-value>)",
         },
       },
       fontFamily: {

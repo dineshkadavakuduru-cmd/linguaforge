@@ -159,5 +159,56 @@ for (const viewport of widths) {
   }
 }
 
+// Dark-theme spot checks (after only) for the two densest screens. The theme
+// default is light, so the stored preference is set explicitly.
+if (phase === "after") {
+  for (const viewport of widths) {
+    for (const route of routes.filter((candidate) => ["landing", "dashboard"].includes(candidate.name))) {
+      const context = await browser.newContext({
+        viewport: { width: viewport.width, height: viewport.height },
+        colorScheme: "dark",
+        reducedMotion: "reduce",
+      });
+      const seeded = route.learner ? seedState(route.learner) : null;
+      await context.addInitScript(
+        ({ learner }) => {
+          try {
+            window.localStorage.setItem("theme", "dark");
+            if (learner) {
+              window.localStorage.setItem("linguaforge.session.demo", "1");
+              window.localStorage.setItem("linguaforge.learner.v1.local-guest", JSON.stringify(learner));
+            }
+          } catch {
+            /* ignore */
+          }
+        },
+        { learner: seeded },
+      );
+      const page = await context.newPage();
+      const consoleErrors = [];
+      page.on("console", (message) => {
+        if (message.type() === "error") consoleErrors.push(message.text());
+      });
+      page.on("pageerror", (error) => consoleErrors.push(error.message));
+      let status = "ok";
+      try {
+        const response = await page.goto(`${baseUrl}${route.path}`, { waitUntil: "networkidle", timeout: 45_000 });
+        status = String(response?.status() ?? "unknown");
+        await page.waitForTimeout(1900);
+        await page.screenshot({
+          path: path.join(outDir, `dark-${route.name}-${viewport.name}.png`),
+          fullPage: true,
+        });
+      } catch (error) {
+        status = "error";
+        consoleErrors.push(error instanceof Error ? error.message : String(error));
+      }
+      report.push({ route: `dark-${route.name}`, width: viewport.name, status, url: page.url(), consoleErrors });
+      await context.close();
+    }
+  }
+}
+
 await browser.close();
 console.log(JSON.stringify(report, null, 2));
+

@@ -3,6 +3,34 @@
 Newest first. Each entry records a decision made autonomously, with the reason and the alternative
 that was rejected.
 
+## 2026-12-04 — Colour tokens expose RGB channels so opacity modifiers actually work
+
+**Decision:** Every theme token is defined twice: `--ink-rgb: 23 26 22` for Tailwind and
+`--ink: rgb(var(--ink-rgb))` for hand-written CSS. Tailwind maps `ink` to
+`rgb(var(--ink-rgb) / <alpha-value>)`.
+
+**Why:** With a plain `var(--ink)` colour, Tailwind cannot parse the value, so `bg-ink/40` and
+`border-line/60` emitted no rule at all — modal backdrops, the translucent sticky header, and
+unselected onboarding cards were silently transparent. Channel tokens make every opacity utility real
+without hard-coding colours in components.
+
+**Rejected:** Banning opacity modifiers (they are used for real layering and would silently regress
+again), or replacing them with solid colours (loses the sticky-header and modal treatment).
+
+## 2026-12-04 — Dark mode is a second theme, not a mechanical inversion
+
+**Decision:** Dark mode ships its own token values, and the one deliberately inverted panel (the
+free-forever promise on the landing page) switches to a dark green surface with light text via `dark:`
+variants. Feedback icons use `text-canvas`, which is light on the dark light-theme fills and dark on
+the light dark-theme fills.
+
+**Why:** The first dark pass kept the promise panel light mint, which glowed on a near-black page, and
+kept white icons on light green/orange feedback fills. Both were unreadable or hostile. Contrast is
+now measured for every token pair in both themes (see `VERIFICATION.md`).
+
+**Rejected:** A single token set with CSS filters (breaks hue and contrast), or no dark theme (the
+brief requires both).
+
 ## 2026-12-04 — Canonical colour token is `canvas`, not `base`
 
 **Decision:** The page-background token is `canvas` (`bg-canvas`). It was originally `base`, which

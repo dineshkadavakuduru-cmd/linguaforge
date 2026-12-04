@@ -468,18 +468,18 @@ export default function LandingClient() {
 
         <section id="free" className="border-b border-line">
           <div className="mx-auto max-w-page px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-            <div className="grid gap-10 rounded-xl bg-forest px-6 py-10 text-[#f4f1e8] sm:px-10 sm:py-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+            <div className="grid gap-10 rounded-xl bg-forest px-6 py-10 text-canvas dark:bg-forest-soft dark:text-ink sm:px-10 sm:py-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
               <div>
-                <p className="text-sm font-bold text-[#cfe3d8]">The promise</p>
+                <p className="text-sm font-bold text-canvas dark:text-muted">The promise</p>
                 <h2 className="display mt-3 max-w-[18ch] text-3xl sm:text-[2.8rem]">
                   Free today. Free when you finish the course.
                 </h2>
-                <p className="mt-5 max-w-[52ch] text-[15px] leading-8 text-[#dbe8df]">
+                <p className="mt-5 max-w-[52ch] text-[15px] leading-8 text-canvas dark:text-muted">
                   A language course is a long commitment. Putting a paywall or an energy meter in the
                   middle of it is a business model, not a teaching method. There is no paid tier here,
                   and there will not be one.
                 </p>
-                <button type="button" onClick={startLearning} disabled={starting} className="btn mt-8 h-12 bg-[#f4f1e8] px-6 text-base text-[#171a16] hover:bg-white">
+                <button type="button" onClick={startLearning} disabled={starting} className="btn mt-8 h-12 bg-canvas px-6 text-base text-ink hover:bg-surface dark:border dark:border-forest/40">
                   {starting ? "Starting…" : "Create nothing, start learning"}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -494,7 +494,7 @@ export default function LandingClient() {
                   "The same lesson engine the demo uses",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3 text-[15px] leading-6">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#9fd7bc]" aria-hidden="true" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-canvas dark:text-forest" aria-hidden="true" />
                     {item}
                   </li>
                 ))}

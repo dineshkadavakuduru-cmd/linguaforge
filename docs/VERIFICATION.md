@@ -14,7 +14,7 @@ than by a live account. Guest mode is the path that was exercised end to end.
 | Unit tests | `npm test` | 5 files, 24 tests passed |
 | Production build | `npm run build` | Pass, 15 routes prerendered |
 | Guest flow | `node scripts/smoke.mjs http://localhost:3002` | 7/7 steps, 0 console errors |
-| Screenshots | `node scripts/capture-screenshots.mjs after` | 24/24 routes HTTP 200, 0 console errors |
+| Screenshots | `node scripts/capture-screenshots.mjs after` | 30/30 captures HTTP 200, 0 console errors |
 
 The smoke test drives a real browser through: landing live exercise → guest sign-in → three
 onboarding steps → dashboard → a complete eight-question lesson (choice, typing, word bank, matching,
@@ -40,16 +40,38 @@ Mobile preset, production server, Chrome headless. Reports are committed as
 
 | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/` | **92** | **100** | **100** | **100** | 3.2 s | 0 | 30 ms |
-| `/auth` | **93** | **100** | **100** | **100** | 3.2 s | 0 | 40 ms |
+| `/` | **93** | **100** | **100** | **100** | 3.2 s | 0 | 30 ms |
+| `/auth` | **92** | **100** | **100** | **100** | 3.3 s | 0 | 50 ms |
 
 The largest remaining cost is the Fraunces display font and the Next.js runtime on throttled mobile.
 The hero text is server-rendered, the Three.js accent is dynamically imported and falls back to a
 static shape, and no layout shift was recorded.
 
+## Colour contrast
+
+Token pairs were measured with the WCAG relative-luminance formula in both themes. Every text pair
+passes AA for normal text; the border token is decorative only.
+
+| Pair | Light | Dark |
+| --- | --- | --- |
+| Ink on canvas | 15.55 | 15.83 |
+| Muted on canvas | 6.03 | 8.48 |
+| Muted on surface | 6.47 | 7.85 |
+| Accent on canvas | 5.24 | 6.51 |
+| Canvas on accent (primary button) | 5.92 | 6.79 |
+| Correct on correct-soft | 5.49 | 8.44 |
+| Wrong on wrong-soft | 5.67 | 7.81 |
+| Warning on warning-soft | 6.03 | 8.37 |
+| Forest on forest-soft | 8.11 | 7.28 |
+
+The capture script also renders `/` and `/dashboard` in dark mode at all three widths
+(`docs/after/dark-*.png`), which is how the one inverted panel and white-on-light feedback icons were
+caught and fixed.
+
 ## Before / after
 
-Screenshots at 390, 768, and 1440 are in `docs/before/` and `docs/after/`.
+Screenshots at 390, 768, and 1440 are in `docs/before/` and `docs/after/`, plus six dark-theme spot
+checks (`docs/after/dark-landing-*.png`, `docs/after/dark-dashboard-*.png`).
 
 | Route | Before | After |
 | --- | --- | --- |

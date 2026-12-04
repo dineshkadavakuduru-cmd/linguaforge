@@ -3,9 +3,9 @@
  * Navigation requests are network-first with an offline fallback; static assets
  * are cache-first. No API responses are cached.
  */
-const VERSION = "linguaforge-v1";
+const VERSION = "linguaforge-v2";
 const OFFLINE_URL = "/offline";
-const PRECACHE = ["/", OFFLINE_URL, "/manifest.webmanifest", "/favicon.svg"];
+const PRECACHE = ["/", OFFLINE_URL, "/manifest.webmanifest", "/favicon.svg", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

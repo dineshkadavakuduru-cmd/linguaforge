@@ -215,7 +215,7 @@ export function LessonPlayer({ lang, skillId, skillTitle, languageName, speechLo
           {feedback ? (
             <div className={cn("rounded-lg px-4 py-4 sm:px-5", feedback.correct ? "bg-correct-soft" : "bg-wrong-soft")} role="status">
               <div className="flex items-start gap-3">
-                <span className={cn("mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full", feedback.correct ? "bg-correct text-white" : "bg-wrong text-white")}>
+                <span className={cn("mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full", feedback.correct ? "bg-correct text-canvas" : "bg-wrong text-canvas")}>
                   {feedback.correct ? <Check className="h-4 w-4" aria-hidden="true" /> : <X className="h-4 w-4" aria-hidden="true" />}
                 </span>
                 <div className="min-w-0 flex-1">

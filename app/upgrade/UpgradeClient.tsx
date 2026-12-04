@@ -252,7 +252,7 @@ export default function UpgradeClient() {
       ) : null}
 
       {merged ? (
-        <div className="fixed inset-x-0 bottom-4 z-50 mx-auto w-fit rounded-full bg-forest px-5 py-3 text-sm font-bold text-[#f4f1e8] shadow-float" role="status">
+        <div className="fixed inset-x-0 bottom-4 z-50 mx-auto w-fit rounded-full bg-forest px-5 py-3 text-sm font-bold text-canvas shadow-float" role="status">
           Account linked. Taking you to your dashboard…
         </div>
       ) : null}
