@@ -20,6 +20,7 @@ import { ThemeToggle } from "@/components/app/ThemeToggle";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { buildSession, type Exercise } from "@/lib/content/exercises";
 import { corpusSize, languageList } from "@/lib/content/packs";
+import { speak } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -28,15 +29,6 @@ const navLinks = [
   { href: "#free", label: "Free, forever" },
   { href: "#faq", label: "Questions" },
 ];
-
-function speak(text: string, locale = "es-ES") {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = locale;
-  utterance.rate = 0.92;
-  window.speechSynthesis.speak(utterance);
-}
 
 function LogoIntro() {
   const [visible, setVisible] = useState(false);
@@ -90,6 +82,7 @@ function LogoIntro() {
 function LiveExercise() {
   const [round, setRound] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
+  const [audioOff, setAudioOff] = useState(false);
   const exercise = useMemo<Exercise | undefined>(
     () => buildSession({ lang: "es", skillId: "greetings", seed: 7 + round * 13, size: 1 })[0],
     [round],
@@ -158,11 +151,14 @@ function LiveExercise() {
       <div className="mt-3 flex items-center justify-between gap-3">
         <button
           type="button"
-          onClick={() => speak(exercise.audioText ?? exercise.answer)}
-          className="inline-flex min-h-11 items-center gap-2 rounded-sm px-2 text-sm font-semibold text-muted hover:bg-elevated hover:text-ink"
+          onClick={() => {
+            if (!speak(exercise.audioText ?? exercise.answer, "es-ES")) setAudioOff(true);
+          }}
+          className="inline-flex min-h-11 items-center gap-2 rounded-sm px-2 text-sm font-semibold text-muted hover:bg-elevated hover:text-ink disabled:opacity-60"
+          disabled={audioOff}
         >
           <Volume2 className="h-4 w-4" aria-hidden="true" />
-          Hear it
+          {audioOff ? "Audio unavailable" : "Hear it"}
         </button>
         {answered ? (
           <button

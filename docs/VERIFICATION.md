@@ -84,6 +84,27 @@ checks (`docs/after/dark-landing-*.png`, `docs/after/dark-dashboard-*.png`).
 | `/profile` | Redirected to `/auth` | Settings, languages, goal, theme, export/reset/sign-out |
 | `/upgrade` | — | Guest→account link and merge flow |
 
+## Round 2 — Phase A audit (2026-12-04)
+
+Production build, guest mode, real clicks and keystrokes in Chromium. Full findings and
+reproduction notes are in `docs/GAPS.md`.
+
+| Feature | Result after fixes | Evidence |
+| --- | --- | --- |
+| Logo intro | Pass | Overlay present with `sessionStorage` flag `null`; gone 1.6 s later with flag `"1"` |
+| Live hero exercise | Pass | Correct option selected, feedback shown, options disabled, "Hear it" speaks |
+| Listening / dictation | Pass | Audio plays; "No ES voice installed; using the system voice." shown honestly |
+| Speaking | Pass | Enter reveals, `1` rates "I got it", feedback shown — no mouse used |
+| Word bank | Pass | `1` `1` built "Buenas tardes.", Enter checked, correct |
+| Matching | Pass | `A` `1` `B` `2` `C` `3` `D` `4` matched all pairs, Enter continued |
+| Review queue (FSRS) | Pass | Due card 1 day overdue; due date and reps moved after review |
+| Streak freeze | Pass | Freeze 1 → 0, previous day added, streak 1 → 2 |
+| Offline lesson | Pass | Server stopped, `/learn/es/greetings` reloaded from cache at "1 / 8" |
+| Guest → upgrade | Pass | Summary → `/upgrade`, honest unconfigured-cloud copy, "Keep learning locally" |
+
+A complete eight-question lesson was finished using only the keyboard (number keys, letters,
+Enter, Backspace and typed answers). Zero console errors were recorded during the run.
+
 ## Manual verification still required (owner)
 
 These need a real Firebase project and cannot be proven in this checkout.

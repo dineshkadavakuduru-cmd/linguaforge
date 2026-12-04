@@ -29,6 +29,8 @@ export interface Exercise {
   pairs?: MatchPair[];
   audioText?: string;
   romanization?: string;
+  /** Which language the typed answer uses. Drives the input hint. */
+  answerLanguage?: "target" | "en";
   explanation: string;
 }
 
@@ -124,6 +126,7 @@ function makeTranslate(pack: LanguagePack, skill: Skill, phrase: Phrase, index: 
     detail: phrase.en,
     answer: phrase.target,
     accepted: targetAccepted(phrase),
+    answerLanguage: "target",
     audioText: phrase.target,
     romanization: phrase.romanization,
     explanation: phrase.note,
@@ -140,6 +143,7 @@ function makeReverseTranslate(pack: LanguagePack, skill: Skill, phrase: Phrase, 
     detail: phrase.target,
     answer: phrase.en,
     accepted: [phrase.en],
+    answerLanguage: "en",
     audioText: phrase.target,
     romanization: phrase.romanization,
     explanation: phrase.note,

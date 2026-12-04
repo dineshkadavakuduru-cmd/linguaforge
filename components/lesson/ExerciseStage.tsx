@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Check, Eraser, RotateCcw, Volume2, X } from "lucide-react";
 import { isAnswerCorrect, normalizeAnswer, type Exercise } from "@/lib/content/exercises";
-import { canSpeak, speak } from "@/lib/speech";
+import { canSpeak, hasVoiceFor, speak } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 
 interface ExerciseStageProps {
@@ -23,21 +23,33 @@ const kindLabels: Record<Exercise["kind"], string> = {
 };
 
 function PlayButton({ text, locale, label = "Play audio" }: { text: string; locale: string; label?: string }) {
-  const [supported, setSupported] = useState(true);
-  useEffect(() => setSupported(canSpeak()), []);
+  const [state, setState] = useState<"idle" | "native" | "fallback" | "none">("idle");
+  useEffect(() => {
+    function detect() {
+      setState(!canSpeak() ? "none" : hasVoiceFor(locale) ? "idle" : "fallback");
+    }
+    detect();
+    if (!canSpeak()) return;
+    window.speechSynthesis.addEventListener?.("voiceschanged", detect);
+    return () => window.speechSynthesis.removeEventListener?.("voiceschanged", detect);
+  }, [locale]);
   return (
-    <button
-      type="button"
-      onClick={() => {
-        if (!speak(text, locale)) setSupported(false);
-      }}
-      className="btn btn-quiet h-11 border border-line px-4"
-      aria-label={label}
-      disabled={!supported}
-    >
-      <Volume2 className="h-4 w-4" aria-hidden="true" />
-      {supported ? "Play" : "Audio unavailable"}
-    </button>
+    <span className="inline-flex flex-col gap-1">
+      <button
+        type="button"
+        onClick={() => {
+          const result = speak(text, locale);
+          setState(result ?? "none");
+        }}
+        className="btn btn-quiet h-11 border border-line px-4"
+        aria-label={label}
+        disabled={state === "none"}
+      >
+        <Volume2 className="h-4 w-4" aria-hidden="true" />
+        {state === "none" ? "Audio unavailable" : "Play"}
+      </button>
+      {state === "fallback" ? <span className="text-xs text-muted">No {locale.split("-")[0].toUpperCase()} voice installed; using the system voice.</span> : null}
+    </span>
   );
 }
 
@@ -135,7 +147,14 @@ function TypedStage({ exercise, locked, onAnswer, listening = false }: ExerciseS
         autoCorrect="off"
         spellCheck={false}
         enterKeyHint="done"
-        placeholder={exercise.lang === "ja" ? "Type in romaji" : "Type in the target language"}
+        autoFocus
+        placeholder={
+          exercise.lang === "ja"
+            ? "Type in romaji"
+            : exercise.answerLanguage === "en"
+              ? "Type the English meaning"
+              : "Type in the target language"
+        }
         className="field h-14 text-lg"
       />
       {exercise.romanization ? (
@@ -164,6 +183,31 @@ function WordBankStage({ exercise, locked, onAnswer }: ExerciseStageProps) {
     if (locked || selected.length === 0) return;
     onAnswer(isAnswerCorrect(exercise, built), built);
   }
+
+  useEffect(() => {
+    if (locked) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key === "Backspace") {
+        event.preventDefault();
+        setSelected((current) => current.slice(0, -1));
+        return;
+      }
+      if (event.key === "Enter") {
+        if (selected.length === 0) return;
+        event.preventDefault();
+        onAnswer(isAnswerCorrect(exercise, built), built);
+        return;
+      }
+      const number = Number(event.key);
+      if (Number.isInteger(number) && number >= 1 && number <= available.length) {
+        event.preventDefault();
+        setSelected((current) => [...current, available[number - 1].index]);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [available, built, exercise, locked, onAnswer, selected.length]);
 
   return (
     <div>
@@ -195,6 +239,7 @@ function WordBankStage({ exercise, locked, onAnswer }: ExerciseStageProps) {
           </button>
         ))}
         {available.length === 0 ? <p className="py-2 text-sm text-muted">All words placed.</p> : null}
+        <p className="w-full text-xs text-muted">Press 1–{Math.min(available.length, 9)} to add a word, Backspace to undo, Enter to check.</p>
       </div>
 
       <div className="mt-5 flex items-center justify-between gap-3">
@@ -217,6 +262,29 @@ function WordBankStage({ exercise, locked, onAnswer }: ExerciseStageProps) {
 
 function SpeakStage({ exercise, locale, locked, onAnswer }: ExerciseStageProps) {
   const [revealed, setRevealed] = useState(false);
+
+  useEffect(() => {
+    if (locked) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (!revealed && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        setRevealed(true);
+        return;
+      }
+      if (revealed && event.key === "1") {
+        event.preventDefault();
+        onAnswer(true, "self:got-it");
+      }
+      if (revealed && event.key === "2") {
+        event.preventDefault();
+        onAnswer(false, "self:needs-work");
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [locked, onAnswer, revealed]);
+
   return (
     <div>
       <div className="rounded-sm bg-elevated p-5">
@@ -243,20 +311,23 @@ function SpeakStage({ exercise, locale, locked, onAnswer }: ExerciseStageProps) 
           <p className="mt-4 text-sm font-bold">How did it feel?</p>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
             <button type="button" disabled={locked} onClick={() => onAnswer(true, "self:got-it")} className="btn btn-quiet h-12 border border-line">
-              <Check className="h-4 w-4 text-correct" aria-hidden="true" /> I got it
+              <Check className="h-4 w-4 text-correct" aria-hidden="true" /> I got it <kbd className="ml-1 text-xs font-bold opacity-60">1</kbd>
             </button>
             <button type="button" disabled={locked} onClick={() => onAnswer(false, "self:needs-work")} className="btn btn-quiet h-12 border border-line">
-              <RotateCcw className="h-4 w-4 text-warning" aria-hidden="true" /> Needs work
+              <RotateCcw className="h-4 w-4 text-warning" aria-hidden="true" /> Needs work <kbd className="ml-1 text-xs font-bold opacity-60">2</kbd>
             </button>
           </div>
         </div>
       )}
+      <p className="mt-3 text-xs text-muted">
+        {revealed ? "Press 1 or 2 to rate how it felt." : "Press Enter to reveal the phrase."}
+      </p>
     </div>
   );
 }
 
 function MatchStage({ exercise, locked, onAnswer }: ExerciseStageProps) {
-  const pairs = exercise.pairs ?? [];
+  const pairs = useMemo(() => exercise.pairs ?? [], [exercise.pairs]);
   const [selectedEn, setSelectedEn] = useState<string | null>(null);
   const [matched, setMatched] = useState<string[]>([]);
   const [mistakes, setMistakes] = useState(0);
@@ -270,6 +341,40 @@ function MatchStage({ exercise, locked, onAnswer }: ExerciseStageProps) {
       onAnswer(mistakes === 0, `match:${pairs.length}-${mistakes}`);
     }
   }, [finished, mistakes, onAnswer, pairs.length]);
+
+  useEffect(() => {
+    if (locked) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const letter = event.key.toLowerCase();
+      const leftIndex = ["a", "b", "c", "d"].indexOf(letter);
+      if (leftIndex >= 0 && leftIndex < pairs.length) {
+        const pair = pairs[leftIndex];
+        if (!matched.includes(pair.en)) {
+          event.preventDefault();
+          setSelectedEn(pair.en);
+        }
+        return;
+      }
+      const rightIndex = Number(event.key) - 1;
+      if (Number.isInteger(rightIndex) && rightIndex >= 0 && rightIndex < pairs.length && selectedEn) {
+        event.preventDefault();
+        const pair = pairs[rightIndex];
+        if (matched.includes(pair.en)) return;
+        if (selectedEn === pair.en) {
+          setMatched((current) => [...current, pair.en]);
+          setSelectedEn(null);
+          setFlash(null);
+        } else {
+          setMistakes((current) => current + 1);
+          setFlash({ en: selectedEn, target: pair.target });
+          setTimeout(() => setFlash(null), 700);
+        }
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [locked, matched, pairs, selectedEn]);
 
   if (pairs.length === 0) return null;
 
@@ -335,6 +440,7 @@ function MatchStage({ exercise, locked, onAnswer }: ExerciseStageProps) {
         {selectedEn ? "Now pick its meaning on the right." : "Pick a phrase on the left, then its match on the right."}
         {mistakes > 0 ? ` ${mistakes} misstep${mistakes === 1 ? "" : "s"} so far.` : ""}
       </p>
+      <p className="mt-1 text-xs text-muted">Keyboard: A–D picks the left phrase, 1–4 picks its match.</p>
     </div>
   );
 }

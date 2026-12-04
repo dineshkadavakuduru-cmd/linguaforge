@@ -59,6 +59,18 @@ export function LessonPlayer({ lang, skillId, skillTitle, languageName, speechLo
     startedAt.current = performance.now();
   }, [index, round]);
 
+  // Keep the lesson page in the service-worker cache so a later visit can open it
+  // without a network. Only the page shell is cached; answers never leave the device.
+  useEffect(() => {
+    if (typeof navigator === "undefined" || !("serviceWorker" in navigator) || !navigator.onLine) return;
+    navigator.serviceWorker.ready
+      .then((registration) => {
+        const worker = registration.active ?? navigator.serviceWorker.controller;
+        worker?.postMessage({ type: "warm", url: window.location.href });
+      })
+      .catch(() => {});
+  }, []);
+
   useEffect(() => {
     if (!feedback) return;
     function onKey(event: KeyboardEvent) {

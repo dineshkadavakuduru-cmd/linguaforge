@@ -3,9 +3,9 @@
  * Navigation requests are network-first with an offline fallback; static assets
  * are cache-first. No API responses are cached.
  */
-const VERSION = "linguaforge-v2";
+const VERSION = "linguaforge-v3";
 const OFFLINE_URL = "/offline";
-const PRECACHE = ["/", OFFLINE_URL, "/manifest.webmanifest", "/favicon.svg", "/icon-192.png", "/icon-512.png"];
+const PRECACHE = ["/", OFFLINE_URL, "/dashboard", "/review", "/manifest.webmanifest", "/favicon.svg", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -22,6 +22,26 @@ self.addEventListener("activate", (event) => {
       .keys()
       .then((keys) => Promise.all(keys.filter((key) => key !== VERSION).map((key) => caches.delete(key))))
       .then(() => self.clients.claim()),
+  );
+});
+
+// Pages ask the worker to keep their own HTML after a successful visit. This is
+// what makes a lesson reopenable offline without precaching the whole curriculum.
+self.addEventListener("message", (event) => {
+  const data = event.data;
+  if (!data || data.type !== "warm" || typeof data.url !== "string") return;
+  let url;
+  try {
+    url = new URL(data.url, self.location.origin);
+  } catch {
+    return;
+  }
+  if (url.origin !== self.location.origin) return;
+  event.waitUntil(
+    caches
+      .open(VERSION)
+      .then((cache) => cache.add(url.href))
+      .catch(() => {}),
   );
 });
 

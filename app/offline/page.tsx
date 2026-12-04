@@ -17,8 +17,8 @@ export default function OfflinePage() {
         </span>
         <h1 className="mt-4 font-display text-3xl font-semibold">You are offline</h1>
         <p className="mt-2 text-[15px] leading-7 text-muted">
-          Lessons and review work offline once the app has loaded. This page has not been cached yet,
-          so reconnect once and it will be available next time.
+          Lessons you have opened online are cached on this device and still work. This page has
+          not been opened here yet, so it needs one visit with a connection.
         </p>
         <Link href="/dashboard" className="btn btn-primary mt-6">Try today&apos;s lesson</Link>
       </div>
