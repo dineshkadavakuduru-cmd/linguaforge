@@ -19,7 +19,7 @@ anything inferred from code is marked as such.
 | 6 | Matching | Fail — mouse/touch only | Pass |
 | 7 | Review queue (FSRS) | Pass | Pass |
 | 8 | Streak freeze | Pass | Pass |
-| 9 | PWA install + offline lesson | Partial — installable, but a lesson opened by in-app navigation was not available offline | Pass — page shell is warmed on visit |
+| 9 | PWA install + offline lesson | Partial — installable, but a lesson opened by in-app navigation was not available offline | Offline reload passes; actual OS install remains manual |
 | 10 | Guest → upgrade | Pass | Pass |
 
 ## Evidence and fixes
@@ -138,3 +138,19 @@ anything inferred from code is marked as such.
 - Progress screen with time spent and review accuracy (Phase C).
 - Cinematic first-impression options (Phase D).
 - Lighthouse and screenshot matrix for Round 2 (Phase E).
+
+## Round 2 closeout — 2026-12-05
+
+Implemented: 18-unit static courses, placement mini-test, path, mixed review,
+progress, credits. Fixed whole-skill inferred vocabulary counts, failure-driven
+mastery, missing speech API crashes, and direct flag-write quota bypass.
+
+Fresh real-browser checks: guest smoke 10/10; placement 6/6 chooses unit 15;
+full unit 16/16 correct; warmed static lesson reloads offline and accepts answers;
+missing speech API displays “Audio unavailable” at dictation. Responsive captures
+are in `after-r2/`.
+
+Still open (not silently assumed): native review of all generated text; empirical
+frequency ordering; live Firebase sign-in/upgrade/sync; OS PWA install; reliable 90+
+mobile performance; dependency migration/security validation. See
+`ROUND2-REVIEW.md` and the latest section of `VERIFICATION.md`.

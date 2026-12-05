@@ -5,9 +5,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const languages = ["es", "ja", "fr", "de"];
 const language = process.argv[2];
-if (!language) {
-  console.error("Usage: npm run content:review -- <es|ja|fr|de>");
+if (!language || !languages.includes(language)) {
+  console.error(`Usage: npm run content:review -- <${languages.join("|")}>`);
   process.exit(1);
 }
 const file = path.join(root, "content", "curriculum", `${language}.json`);

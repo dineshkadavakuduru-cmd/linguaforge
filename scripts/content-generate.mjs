@@ -356,7 +356,7 @@ function main() {
   fs.mkdirSync(outDir, { recursive: true });
 
   for (const language of languages) {
-    if (!meta[language]) throw new Error(`Unknown language "${language}".`);
+    if (!allLanguages.includes(language)) throw new Error(`Unknown language "${language}". Use one of: ${allLanguages.join(", ")}.`);
     const sourcePath = path.join(sourceDir, `${language}.txt`);
     if (!fs.existsSync(sourcePath)) throw new Error(`Missing source: ${sourcePath}`);
     const units = parseSource(language, fs.readFileSync(sourcePath, "utf8"));

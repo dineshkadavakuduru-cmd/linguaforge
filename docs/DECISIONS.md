@@ -35,6 +35,11 @@ optional new cinematic treatment. A failed `content-visibility` experiment was r
 because it blanked full-page captures. Do not present warm-run scores as guaranteed
 90+ mobile performance; retain three final-build Lighthouse runs including low scores.
 
+**Mobile closeout:** A 390px DOM measurement found the guest CTA ending at x=495.
+The unlayered `.btn` display overrode `hidden` on the sign-in link. Put responsive
+visibility on a wrapper and use “Start free” on mobile with the same accessible
+“Continue as guest” name. Preserve the desktop wording and behavior.
+
 **Decision:** Use the separate correct-answer full-unit browser test for completion,
 and the existing low-accuracy guest smoke for recovery/flow. The full-unit test also
 answers all six placement questions and checks the saved starting unit.

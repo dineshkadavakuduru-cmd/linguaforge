@@ -86,6 +86,11 @@ No Firebase Analytics, no marketing pixels, no tracking.
 | `npm run lint` | Next.js ESLint |
 | `npm test` | Vitest unit + rules-guard suite |
 | `npm run check` | Typecheck, lint, and tests in one pass |
+| `npm run test:e2e` | Guest browser smoke (production server on 3002) |
+| `npm run test:unit-e2e` | Six-question placement + correct-answer full-unit browser test |
+| `npm run test:offline` | Warmed-lesson offline reload + missing speech fallback |
+| `npm run screenshots:r2` | Round 2 screenshots at 390/768/1440 |
+| `npm run lighthouse:r2` | Mobile audits for home, auth, and a local guest lesson |
 | `npm run screenshots` | Playwright screenshots at 390 / 768 / 1440 into `docs/after/` |
 
 The screenshot script uses a locally installed Chrome or Edge; it does not download a browser.
@@ -98,18 +103,24 @@ The screenshot script uses a locally installed Chrome or Edge; it does not downl
 ```
 app/                  routes (marketing, auth, onboarding, dashboard, lesson, review, profile, upgrade)
 components/           brand, marketing, lesson, dashboard, review, profile, providers, ui
-lib/content/          4 hand-authored language packs + deterministic exercise assembly
+lib/content/          4 compiled courses (18 units each) + deterministic exercise assembly
 lib/learner/          versioned learner state, FSRS application, localStorage persistence
 lib/auth/             AppUser shape, friendly Firebase error mapping
 lib/server/           token verification, in-memory rate limiting
 firestore.rules       owner-only learner docs, read-only curriculum, write-only flags
 tests/                content, scheduling, auth copy, rate limiter, rules guard
+content/source/       authored course seeds (source of truth)
+content/curriculum/   generated JSON read by the runtime
+scripts/              content generate/check/review, screenshots, smoke
 ```
 
-**Content is static and deterministic.** `buildSession()` assembles eight exercises from a hand-authored
-corpus of 96 phrases. The same seed always produces the same session, which keeps SSR, offline use, and
-tests predictable. The only network path is the optional `/api/llm/exercise` route, which requires a
-verified Firebase ID token and is limited per user and per IP.
+**Content is static and deterministic.** `buildSession()` assembles eight exercises from a compiled
+course of 18 units and 306 items per language (1,224 total). The same seed always produces the same
+session, which keeps SSR, offline use, and tests predictable. Authoring happens in `content/source/`;
+`npm run content:generate` rebuilds the JSON and `npm run content:check` enforces schema, duplicates,
+translations, examples and Japanese romanization. The only network path is the optional
+`/api/llm/exercise` route, which requires a verified Firebase ID token and is limited per user and
+per IP.
 
 **Progress is client-authoritative.** XP, streaks, and FSRS cards live in a versioned `localStorage`
 record and sync to `users/{uid}.learner` for cloud accounts. This keeps the free tier viable and makes

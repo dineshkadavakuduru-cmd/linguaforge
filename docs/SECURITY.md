@@ -13,7 +13,7 @@ All five routes were removed. The app now has:
 | --- | --- |
 | Learner state | Client-owned; Firestore rules allow `users/{uid}` only for `request.auth.uid == uid` |
 | Curriculum | Read-only; no client writes to `languageConfigs`, `skillGraph`, `configs`, `exercises` |
-| Flags | Authenticated, write-only, uid must match the reporter, rate limited |
+| Flags | Client writes denied; authenticated, rate-limited Admin route only |
 | `/api/llm/exercise` | Bearer ID token verified server-side, 8/hour + 25/day per uid, 20/hour per IP |
 | `/api/health` | Non-secret booleans only |
 | Client secrets | None; only public Firebase web config is exposed |
@@ -35,7 +35,8 @@ Limits:
   Subcollections inherit the owner check.
 - `languageConfigs`, `skillGraph`, `configs`: public read, no writes.
 - `exercises`: signed-in read, no writes.
-- `flags`: create only, uid must match the reporter; no client reads or updates.
+- `flags`: no direct client reads or writes. `/api/flag` verifies the reporter's token,
+  applies quotas, and writes with the Admin SDK.
 
 `tests/rules.test.ts` is a static guard that fails if a future edit loosens these invariants. For a
 deeper check, run the Firebase emulator and the documented manual cases:
@@ -43,7 +44,8 @@ deeper check, run the Firebase emulator and the documented manual cases:
 1. As user A, reading `users/B` is denied.
 2. As user A, writing `users/A` succeeds; writing `users/B` is denied.
 3. Unauthenticated writes to any collection are denied.
-4. Creating `flags/{id}` with another uid is denied.
+4. Directly creating `flags/{id}`, even with your own uid, is denied.
+5. Authenticated `/api/flag` still works when Admin storage is configured.
 
 ## Guest data
 
@@ -75,3 +77,11 @@ raw codes do not leak.
 - Client-side AI exercise validation checks structure and that the answer is one of the options, not
   pedagogical correctness. AI enrichment is optional and off by default; the hand-authored corpus is
   the curriculum.
+
+## Round 2 release status
+
+See `ROUND2-REVIEW.md`: source review and dependency triage completed locally, but
+independent review/exploit validation was blocked. Non-major dependency updates were
+applied; 22 production packages remain flagged by npm audit, including Next 14.
+Major-version remediation needs separate approval under the no-migration rule.
+This checkout is not a security-cleared production release.

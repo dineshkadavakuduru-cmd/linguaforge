@@ -320,11 +320,12 @@ export default function LandingClient() {
           </nav>
           <div className="flex items-center gap-1">
             <ThemeToggle compact />
-            <Link href="/auth" className="btn btn-ghost hidden px-3 sm:inline-flex">
-              Sign in
-            </Link>
-            <button type="button" onClick={startLearning} disabled={starting} className="btn btn-primary px-3 sm:px-4">
-              {starting ? "Starting…" : "Continue as guest"}
+            <span className="hidden sm:block">
+              <Link href="/auth" className="btn btn-ghost px-3">Sign in</Link>
+            </span>
+            <button type="button" aria-label={starting ? "Starting…" : "Continue as guest"} onClick={startLearning} disabled={starting} className="btn btn-primary px-3 sm:px-4">
+              <span className="sm:hidden">{starting ? "Starting…" : "Start free"}</span>
+              <span className="hidden sm:inline">{starting ? "Starting…" : "Continue as guest"}</span>
             </button>
           </div>
         </div>

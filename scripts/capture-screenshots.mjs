@@ -2,7 +2,7 @@
 // Usage: node scripts/capture-screenshots.mjs before|after [baseUrl]
 // Uses the locally installed Chrome so no browser download is needed.
 import { chromium } from "playwright-core";
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const phase = process.argv[2] || "after";
@@ -18,10 +18,13 @@ if (!executablePath) throw new Error("Chrome or Edge is required for screenshots
 const routes = [
   { name: "landing", path: "/" },
   { name: "auth", path: "/auth" },
+  { name: "credits", path: "/credits" },
   { name: "onboarding", path: "/onboarding", learner: "new" },
   { name: "dashboard", path: "/dashboard", learner: "active" },
-  { name: "learn", path: "/learn/es/greetings", learner: "active" },
+  { name: "course", path: "/course/es", learner: "active" },
+  { name: "learn", path: "/learn/es/u01-core", learner: "active" },
   { name: "review", path: "/review", learner: "active" },
+  { name: "progress", path: "/progress", learner: "active" },
   { name: "profile", path: "/profile", learner: "active" },
   { name: "upgrade", path: "/upgrade", learner: "active" },
 ];
@@ -54,9 +57,9 @@ function seedState(kind) {
     last_review: iso(-3),
   });
   const progress = {
-    "es/greetings": {
+    "es/u01-core": {
       lang: "es",
-      skillId: "greetings",
+      skillId: "u01-core",
       card: baseCard(-1),
       mastery: 0.42,
       attempts: 18,
@@ -64,9 +67,9 @@ function seedState(kind) {
       lastReviewedAt: iso(-3),
       firstSeenAt: iso(-9),
     },
-    "es/ser-estar": {
+    "es/u02-core": {
       lang: "es",
-      skillId: "ser-estar",
+      skillId: "u02-core",
       card: baseCard(2),
       mastery: 0.28,
       attempts: 10,
@@ -74,9 +77,9 @@ function seedState(kind) {
       lastReviewedAt: iso(-2),
       firstSeenAt: iso(-8),
     },
-    "ja/greetings": {
+    "ja/u01-core": {
       lang: "ja",
-      skillId: "greetings",
+      skillId: "u01-core",
       card: baseCard(1),
       mastery: 0.35,
       attempts: 12,
@@ -91,6 +94,7 @@ function seedState(kind) {
       name: "Ana",
       activeLanguages: ["es", "ja"],
       level: "some",
+      placementUnit: 5,
       dailyGoalXp: 40,
       onboardingComplete: kind === "active",
     },
@@ -99,6 +103,7 @@ function seedState(kind) {
     activeDays: kind === "active" ? [day(-4), day(-2), day(-1), day(0)] : [],
     progress: kind === "active" ? progress : {},
     lessonsCompleted: kind === "active" ? 7 : 0,
+    timeSpentSeconds: kind === "active" ? 1460 : 0,
     firstLessonAt: kind === "active" ? iso(-9) : null,
     daily: {
       date: day(0),
@@ -146,6 +151,15 @@ for (const viewport of widths) {
       status = String(response?.status() ?? "unknown");
       // Let fonts settle and the one-time logo intro finish.
       await page.waitForTimeout(1900);
+      if (route.name === "landing" && phase !== "before") {
+        const outside = await page.locator("header a, header button").evaluateAll((elements) =>
+          elements.filter((element) => {
+            const rect = element.getBoundingClientRect();
+            return rect.width > 0 && (rect.left < 0 || rect.right > window.innerWidth);
+          }).map((element) => element.textContent?.trim()),
+        );
+        if (outside.length) throw new Error(`Header controls outside viewport: ${outside.join(", ")}`);
+      }
       await page.screenshot({
         path: path.join(outDir, `${route.name}-${viewport.name}.png`),
         fullPage: true,
@@ -211,4 +225,7 @@ if (phase === "after") {
 
 await browser.close();
 console.log(JSON.stringify(report, null, 2));
-
+writeFileSync(path.join(outDir, "capture-report.json"), JSON.stringify(report, null, 2));
+if (phase !== "before" && report.some((entry) => entry.status !== "200" || entry.consoleErrors.length > 0)) {
+  process.exitCode = 1;
+}

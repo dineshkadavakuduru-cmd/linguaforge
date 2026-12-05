@@ -1,5 +1,80 @@
 # Verification
 
+## Latest: Round 2 closeout — 2026-12-05
+
+This section supersedes the Round 1 counts and earlier performance claims below.
+Production build at `http://localhost:3002`; Windows, local Chrome, guest-only
+configuration. No API key is required for these checks.
+
+| Check | Result |
+| --- | --- |
+| `npm run check` | Pass: typecheck, lint, 36 tests in 7 files, content validation |
+| `npm run build` | Pass: Next 14 production build, 18 static pages |
+| Content floor | 306 items per language × es/ja/fr/de = 1,224; 18 units/language; all flagged for native review |
+| Rebuild reproducibility | `npm run content:generate` passes; `git diff --exit-code -- content/curriculum docs/REVIEW-QUEUE.md` shows no changes |
+| Validator negative fixtures | Rejects empty translation, duplicate target, missing audioText and bad schemaVersion |
+| `npm run test:e2e` | Pass: 10/10 guest-flow steps, zero console errors |
+| `npm run test:unit-e2e` | Pass: all six placement answers correct → saved unit 15; two unit-01 lessons, 16/16 correct, persisted completion; zero console errors |
+| `npm run test:offline` | Pass: warmed `/learn/es/u01-core` reloads with browser network offline; accepts answers and shows “Audio unavailable” at dictation when speechSynthesis is undefined |
+| `npm run screenshots:r2` | 33/33 HTTP 200, zero console errors; 11 routes at 390/768/1440 in `docs/after-r2/` |
+| Source review / security | Local review fixes applied; independent agents blocked by provider quota; full isolated security validation unavailable — **not a complete pentest** |
+
+Regression tests first reproduced vocabulary overcounting (8 after one wrong answer),
+failure-driven mastery (20 failures → .98), missing speech capability, and direct flag
+writes. All pass after the fixes. Words are now counted by unique correctly answered
+item ids; old saves do not receive guessed vocabulary credit.
+
+### Lighthouse — all runs retained
+
+**Latest build after the 390px header fix:** `final4` reports home **71**,
+auth **92**, lesson **91** performance; accessibility and best practices are
+100 on all three, SEO 100 / 100 / 63. This is the final audited product build.
+All three browser E2Es and all 33 captures were rerun after that correction.
+Screenshot capture now also fails if a landing-header control falls outside
+the viewport, not merely if the document has a scrollbar.
+
+Command: `node scripts/lighthouse-r2.cjs http://localhost:3002 final1`
+(repeat with `final2` and `final3`). Puppeteer user-flow navigation, default mobile
+Lighthouse configuration, a dummy local guest for the lesson. Reports are
+`docs/after-r2/lighthouse-{home,auth,lesson}-final{1,2,3}.json`.
+Earlier exploratory reports in that folder are not substituted for these results.
+The following three-run series preceded only the final mobile-header correction:
+
+| Route | Performance, runs 1 / 2 / 3 | Median | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- | --- |
+| `/` | 82 / 82 / 69 | **82** | 100 | 100 | 100 |
+| `/auth` | 93 / 87 / 93 | **93** | 100 | 100 | 100 |
+| `/learn/es/u01-core` | 92 / 93 / 89 | **92** | 100 | 100 | 63 |
+
+First final run: LCP 3.1 s on all three pages; TBT 470 / 100 / 110 ms;
+CLS 0 on all three. Lesson SEO includes the deliberate noindex guard for learner
+pages. Mobile homepage performance **fails the optional 90+ goal**; script
+evaluation and style/layout remain significant. Earlier warm-run 92–93 results
+were not a reliable basis for claiming that goal met. The homepage first-load JS
+is now ~193 kB, down from ~298 kB before lazy Firebase; this is a bundle reduction,
+not evidence of a 90+ score.
+
+### Observed versus manual / unverified
+
+- Observed: real browser clicks, placement scoring, core/use completion, persisted
+  answers, cached-page offline reload and visible missing-audio fallback.
+- Earlier Phase A evidence remains below for keyboard-only exercises, freeze and
+  guest→upgrade UI. Headless speech activity is not proof of good pronunciation.
+- Manual: OS/browser install prompt and installed-PWA lifecycle; native-language
+  audio quality; native review of 1,224 items; live Firebase provider linking,
+  conflicts, cross-device sync and deployed rules.
+- Security: non-major lockfile fixes applied. `npm audit --omit=dev` still reports
+  22 affected packages (14 moderate / 7 high / 1 critical). Do not deploy as a
+  security-cleared release until dependency remediation is approved and verified.
+- Owner: deploy changed Firestore rules, rotate/restrict the historical Firebase
+  web key, and run the cloud checklist below. No secrets were added to commits.
+- Roadmap: B1, licensed empirical frequency ordering, review-only accuracy,
+  per-item FSRS (current cards are skill-level), reliable mobile performance,
+  and independent security/code review. Current review mixing uses the next
+  sequential skill, not a guaranteed globally unseen skill.
+
+See `ROUND2-REVIEW.md` for review coverage and precise limitations.
+
 Run on 2026-12-04 against the production build (`next build` + `next start`) on
 `http://localhost:3002`, Windows 11, Node 24, Chrome stable. No Firebase project or LLM key was
 available in this environment, so the cloud paths were verified by code review and unit tests rather

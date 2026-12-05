@@ -15,7 +15,12 @@
     "content:generate": "node scripts/content-generate.mjs",
     "content:check": "node scripts/content-check.mjs",
     "content:review": "node scripts/content-review.mjs",
-    "screenshots": "node scripts/capture-screenshots.mjs after"
+    "screenshots": "node scripts/capture-screenshots.mjs after",
+    "screenshots:r2": "node scripts/capture-screenshots.mjs after-r2",
+    "test:e2e": "node scripts/smoke.mjs",
+    "test:unit-e2e": "tsx scripts/full-unit.ts",
+    "test:offline": "node scripts/offline-smoke.mjs",
+    "lighthouse:r2": "node scripts/lighthouse-r2.cjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.23",
@@ -51,6 +56,7 @@
     "lighthouse": "^12.2.1",
     "playwright-core": "^1.65.2",
     "postcss": "^8.5.28",
+    "puppeteer-core": "^23.11.1",
     "tailwindcss": "^3.4.17",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3",
