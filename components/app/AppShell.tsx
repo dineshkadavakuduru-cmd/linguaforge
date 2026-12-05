@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Flame, LayoutDashboard, RotateCcw, UserRound } from "lucide-react";
+import { Flame, LayoutDashboard, RotateCcw, Route, UserRound } from "lucide-react";
 import { Wordmark } from "@/components/brand/Brand";
 import { ThemeToggle } from "@/components/app/ThemeToggle";
 import { useAuth } from "@/components/providers/AuthProvider";
@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/dashboard", label: "Today", icon: LayoutDashboard },
+  { href: "/course", label: "Course", icon: Route, prefix: true },
   { href: "/review", label: "Review", icon: RotateCcw },
   { href: "/profile", label: "Profile", icon: UserRound },
 ];
@@ -29,7 +30,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Wordmark href="/dashboard" />
           <nav aria-label="App" className="hidden items-center gap-1 md:flex">
             {links.map((link) => {
-              const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+              const active = link.prefix
+                ? pathname.startsWith(link.href)
+                : pathname === link.href || pathname.startsWith(`${link.href}/`);
               return (
                 <Link
                   key={link.href}
@@ -64,9 +67,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </main>
 
       <nav aria-label="App, mobile" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden">
-        <div className="mx-auto grid max-w-md grid-cols-3">
+        <div className="mx-auto grid max-w-md grid-cols-4">
           {links.map((link) => {
-            const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+            const active = link.prefix
+              ? pathname.startsWith(link.href)
+              : pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (
               <Link
                 key={link.href}

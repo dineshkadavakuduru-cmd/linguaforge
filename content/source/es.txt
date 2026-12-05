@@ -1,0 +1,382 @@
+# LinguaForge Spanish source — the source of truth for content/curriculum/es.json.
+# Row types: U = unit, S = skill, w = word, p = phrase, l = dialogue line, g = grammar note.
+# Every unit has 17 items: 8 words + 1 grammar note in the first skill, 6 phrases + 2 lines in the second.
+# Words are chosen so a phrase or line in the same unit uses them (the generator asserts this).
+
+U|u01|A1|First hellos|Greet someone, introduce yourself, and leave politely.
+S|Key words|The words that carry the first conversation.
+w|hola|hello
+w|días|days
+w|tardes|afternoons
+w|noches|nights
+w|gusto|pleasure
+w|luego|later
+w|bien|well
+w|gracias|thank you
+g|¿Cómo está usted?|How are you?|Use estás with friends and está or usted with strangers, elders and shopkeepers.
+S|In use|Say hello, ask how someone is, and say goodbye.
+p|Buenos días.|Good morning.
+p|Buenas tardes.|Good afternoon.
+p|Buenas noches.|Good evening.
+p|¿Cómo estás?|How are you?
+p|Mucho gusto.|Nice to meet you.
+p|Hasta luego.|See you later.
+l|Hola, ¿qué tal?|Hi, how's it going?
+l|Muy bien, gracias.|Very well, thank you.
+
+U|u02|A1|Names and origins|Say who you are, where you are from, and what you speak.
+S|Key words|The verbs and places in an introduction.
+w|llamo|I call
+w|soy|I am
+w|eres|you are
+w|México|Mexico
+w|España|Spain
+w|español|Spanish
+w|inglés|English
+w|dónde|where
+g|Soy de España.|I'm from Spain.|Origin uses ser plus de: soy de España, eres de México.
+S|In use|Introduce yourself and ask the same questions back.
+p|Me llamo Ana.|My name is Ana.
+p|¿Cómo te llamas?|What's your name?
+p|Soy de México.|I'm from Mexico.
+p|¿De dónde eres?|Where are you from?
+p|Hablo español.|I speak Spanish.
+p|¿Hablas inglés?|Do you speak English?
+l|Mucho gusto, soy Carlos.|Nice to meet you, I'm Carlos.
+l|Soy de España, ¿y tú?|I'm from Spain, and you?
+
+U|u03|A1|Family and people|Talk about the people close to you and how old they are.
+S|Key words|Family words and the verb for having.
+w|madre|mother
+w|padre|father
+w|hermano|brother
+w|hermana|sister
+w|familia|family
+w|años|years
+w|hijo|son
+w|tengo|I have
+g|Tengo dos hermanos.|I have two siblings.|Tener is used for possession and for age: tiene veinte años.
+S|In use|Introduce family members and ask about siblings.
+p|Esta es mi madre.|This is my mother.
+p|Mi padre se llama Luis.|My father's name is Luis.
+p|Tengo un hermano.|I have a brother.
+p|Mi hermana tiene veinte años.|My sister is twenty.
+p|Somos una familia pequeña.|We are a small family.
+p|Mi hijo tiene dos años.|My son is two.
+l|¿Tienes hermanos?|Do you have siblings?
+l|Sí, una hermana y un hermano.|Yes, one sister and one brother.
+
+U|u04|A1|Numbers and prices|Count, ask a price, and pay for something.
+S|Key words|Numbers and the words that surround a price.
+w|tres|three
+w|doce|twelve
+w|ocho|eight
+w|veinte|twenty
+w|cuatro|four
+w|cinco|five
+w|euros|euros
+w|cuánto|how much
+g|Necesito dos billetes.|I need two tickets.|Cuesta is singular; cuestan is plural: cuestan ocho euros.
+S|In use|Ask what something costs and understand the answer.
+p|Tengo tres libros.|I have three books.
+p|Hay doce sillas.|There are twelve chairs.
+p|Cuesta ocho euros.|It costs eight euros.
+p|Son veinte euros.|That's twenty euros.
+p|Necesitamos cuatro boletos.|We need four tickets.
+p|Mi hermano tiene quince años.|My brother is fifteen.
+l|¿Cuánto cuesta?|How much does it cost?
+l|Cinco euros con cincuenta.|Five euros fifty.
+
+U|u05|A1|Café and food|Order simply, ask for the bill, and say what you like.
+S|Key words|The nouns and the one verb you need at a table.
+w|café|coffee
+w|agua|water
+w|pan|bread
+w|vino|wine
+w|cuenta|bill
+w|mesa|table
+w|quiero|I want
+w|rico|tasty
+g|Quiero un café.|I'd like a coffee.|Querer changes e to ie: quiero, quieres, quiere.
+S|In use|Order food and drink without freezing.
+p|Un café, por favor.|A coffee, please.
+p|Quiero un vaso de agua.|I'd like a glass of water.
+p|¿Tienen pan?|Do you have bread?
+p|Una copa de vino, por favor.|A glass of wine, please.
+p|La cuenta, por favor.|The bill, please.
+p|La mesa para dos, por favor.|A table for two, please.
+l|¿Qué quieres comer?|What do you want to eat?
+l|Algo rico, por favor.|Something tasty, please.
+
+U|u06|A1|Days and time|Name the days, tell the time, and make a simple arrangement.
+S|Key words|Days, time words, and the question that unlocks a schedule.
+w|lunes|Monday
+w|martes|Tuesday
+w|sábado|Saturday
+w|domingo|Sunday
+w|hoy|today
+w|mañana|tomorrow
+w|hora|hour
+w|tarde|afternoon
+g|Son las tres.|It's three o'clock.|Use son for hours after one: son las tres; es la una.
+S|In use|Talk about the week and ask when something happens.
+p|Hoy es lunes.|Today is Monday.
+p|Mañana es martes.|Tomorrow is Tuesday.
+p|El sábado trabajo.|On Saturday I work.
+p|El domingo descanso.|On Sunday I rest.
+p|¿Qué hora es?|What time is it?
+p|Son las tres de la tarde.|It's three in the afternoon.
+l|¿A qué hora empieza?|What time does it start?
+l|A las ocho de la mañana.|At eight in the morning.
+
+U|u07|A1|Town and directions|Find a place, ask where it is, and follow directions.
+S|Key words|Places and the words that put them on a map.
+w|calle|street
+w|plaza|square
+w|estación|station
+w|mercado|market
+w|cerca|near
+w|lejos|far
+w|izquierda|left
+w|derecha|right
+g|La estación está cerca.|The station is near.|Estar describes where something is: está cerca, está lejos.
+S|In use|Ask for a place and understand the answer.
+p|¿Dónde está la estación?|Where is the station?
+p|La plaza está cerca.|The square is near.
+p|El mercado está lejos.|The market is far.
+p|Gira a la izquierda.|Turn left.
+p|Gira a la derecha.|Turn right.
+p|Sigue por esta calle.|Continue along this street.
+l|Perdón, ¿dónde está el museo?|Excuse me, where is the museum?
+l|Está a cinco minutos.|It's five minutes away.
+
+U|u08|A1|Daily routine|Describe an ordinary day from waking up to going to bed.
+S|Key words|The verbs of a normal day.
+w|levanto|I get up
+w|desayuno|I have breakfast
+w|trabajo|I work
+w|como|I eat
+w|ceno|I have dinner
+w|duermo|I sleep
+w|siempre|always
+w|después|afterwards
+g|Me levanto temprano.|I get up early.|Reflexive verbs take me, te, se: me levanto, te levantas.
+S|In use|Put a day in order and say when things happen.
+p|Me levanto a las siete.|I get up at seven.
+p|Desayuno café y pan.|I have coffee and bread for breakfast.
+p|Trabajo de nueve a cinco.|I work from nine to five.
+p|Como a la una.|I eat at one.
+p|Ceno con mi familia.|I have dinner with my family.
+p|Duermo ocho horas.|I sleep eight hours.
+l|Siempre desayuno en casa.|I always have breakfast at home.
+l|Después trabajo.|Afterwards I work.
+
+U|u09|A1|Weather and clothes|Talk about the weather and what you are wearing.
+S|Key words|Weather nouns and the clothes that answer them.
+w|sol|sun
+w|lluvia|rain
+w|frío|cold
+w|calor|heat
+w|abrigo|coat
+w|camiseta|T-shirt
+w|zapatos|shoes
+w|paraguas|umbrella
+g|Hace frío.|It's cold.|Weather uses hacer: hace frío, hace calor, hace sol.
+S|In use|React to the forecast and choose something to wear.
+p|Hoy hace sol.|It's sunny today.
+p|Hay lluvia por la tarde.|There's rain in the afternoon.
+p|Hace frío en invierno.|It's cold in winter.
+p|Hace calor en verano.|It's hot in summer.
+p|Llevo un abrigo.|I'm wearing a coat.
+p|Llevo una camiseta y zapatos.|I'm wearing a T-shirt and shoes.
+l|¿Necesito un paraguas?|Do I need an umbrella?
+l|Sí, va a llover.|Yes, it's going to rain.
+
+U|u10|A1|Travel and tickets|Buy a ticket, find your hotel, and ask about departure.
+S|Key words|The nouns on a ticket and in a station.
+w|tren|train
+w|billete|ticket
+w|hotel|hotel
+w|maleta|suitcase
+w|aeropuerto|airport
+w|viaje|trip
+w|llegada|arrival
+w|salida|departure
+g|Un billete de tren.|A train ticket.|De links the thing to its type: billete de tren, billete de autobús.
+S|In use|Move through a station without guessing.
+p|Un billete de tren, por favor.|A train ticket, please.
+p|El hotel está cerca.|The hotel is nearby.
+p|Mi maleta es pequeña.|My suitcase is small.
+p|Voy al aeropuerto.|I'm going to the airport.
+p|El viaje dura dos horas.|The trip takes two hours.
+p|La llegada es a las seis.|Arrival is at six.
+l|¿A qué hora es la salida?|What time is departure?
+l|A las siete, puerta cuatro.|At seven, gate four.
+
+U|u11|A2|Past weekend|Say what you did and how it felt.
+S|Key words|The irregular past forms you will reuse.
+w|ayer|yesterday
+w|anoche|last night
+w|fui|I went
+w|hice|I did
+w|vi|I saw
+w|comí|I ate
+w|cansado|tired
+w|divertido|fun
+g|Fui al cine.|I went to the cinema.|Fui is the irregular preterite of ir; hice is the preterite of hacer.
+S|In use|Tell a short story about the weekend.
+p|Ayer fui al cine.|Yesterday I went to the cinema.
+p|Anoche vi una película.|Last night I watched a film.
+p|Hice la comida.|I made lunch.
+p|Comí con mis amigos.|I ate with my friends.
+p|Estuve cansado todo el día.|I was tired all day.
+p|Fue un fin de semana divertido.|It was a fun weekend.
+l|¿Qué hiciste el sábado?|What did you do on Saturday?
+l|Nada especial, descansé.|Nothing special, I rested.
+
+U|u12|A2|Health and pharmacy|Describe a symptom and ask for help.
+S|Key words|The body, the symptoms, and the places that treat them.
+w|cabeza|head
+w|estómago|stomach
+w|fiebre|fever
+w|dolor|pain
+w|médico|doctor
+w|farmacia|pharmacy
+w|pastilla|pill
+w|descansar|to rest
+g|Me duelen los pies.|My feet hurt.|Doler works like gustar: me duele la cabeza, me duelen los pies.
+S|In use|Say what hurts and what you need.
+p|Me duele la cabeza.|I have a headache.
+p|Me duele el estómago.|My stomach hurts.
+p|Tengo fiebre.|I have a fever.
+p|Necesito una pastilla para el dolor.|I need a pill for the pain.
+p|Voy al médico.|I'm going to the doctor.
+p|La farmacia está cerca.|The pharmacy is nearby.
+l|Debes descansar.|You should rest.
+l|Bebe agua y duerme.|Drink water and sleep.
+
+U|u13|A2|Work and study|Talk about a job, a course, and what you are learning.
+S|Key words|The nouns and verbs of work and study.
+w|oficina|office
+w|jefe|boss
+w|reunión|meeting
+w|carrera|degree
+w|examen|exam
+w|estudio|I study
+w|aprender|to learn
+w|dedicas|you dedicate
+g|Estudio en la universidad.|I study at university.|Dedicarse a means to do for a living: ¿a qué te dedicas?
+S|In use|Answer the two questions everyone asks at a new job.
+p|Trabajo en una oficina.|I work in an office.
+p|Mi jefe es simpático.|My boss is friendly.
+p|Tengo una reunión a las diez.|I have a meeting at ten.
+p|Estudio una carrera.|I'm studying a degree.
+p|Tengo un examen mañana.|I have an exam tomorrow.
+p|Quiero aprender más.|I want to learn more.
+l|¿A qué te dedicas?|What do you do?
+l|Estudio y trabajo a la vez.|I study and work at the same time.
+
+U|u14|A2|Home and chores|Describe where you live and what has to be done.
+S|Key words|Rooms, furniture and the verbs of keeping house.
+w|casa|house
+w|cocina|kitchen
+w|dormitorio|bedroom
+w|salón|living room
+w|baño|bathroom
+w|sillas|chairs
+w|limpio|clean
+w|lavo|I wash
+g|Limpio mi cuarto.|I clean my room.|Lavar is to wash; limpiar is to clean. Both are regular -ar verbs.
+S|In use|Talk about your home and share the chores.
+p|Mi casa es pequeña.|My house is small.
+p|La cocina está limpia.|The kitchen is clean.
+p|El dormitorio tiene una cama.|The bedroom has a bed.
+p|En el salón hay una mesa y sillas.|In the living room there's a table and chairs.
+p|Lavo los platos.|I wash the dishes.
+p|Limpio el baño los sábados.|I clean the bathroom on Saturdays.
+l|¿Puedes ayudarme?|Can you help me?
+l|Sí, lavo la ropa.|Yes, I'll wash the clothes.
+
+U|u15|A2|Opinions and feelings|Say what you think, like, prefer, and agree with.
+S|Key words|The verbs that turn a fact into an opinion.
+w|creo|I believe
+w|pienso|I think
+w|gusta|pleases
+w|encanta|delights
+w|mejor|better
+w|peor|worse
+w|acuerdo|agreement
+w|opinión|opinion
+g|Me gustan los libros.|I like books.|Gustar agrees with the thing liked: me gusta el café, me gustan los libros.
+S|In use|Give an opinion and check whether someone agrees.
+p|Creo que es buena idea.|I think it's a good idea.
+p|Pienso que es difícil.|I think it's difficult.
+p|Me gusta el café.|I like coffee.
+p|Me encanta esta canción.|I love this song.
+p|Es mejor descansar.|It's better to rest.
+p|Es peor esperar.|It's worse to wait.
+l|¿Estás de acuerdo?|Do you agree?
+l|Sí, en mi opinión, sí.|Yes, in my opinion, yes.
+
+U|u16|A2|Invitations and plans|Invite someone, accept, decline, and make a plan.
+S|Key words|The words that move a plan from idea to calendar.
+w|planes|plans
+w|fiesta|party
+w|invito|I invite
+w|quedamos|we meet
+w|vamos|we go
+w|puedes|you can
+w|viernes|Friday
+w|puedo|I can
+g|¿Vamos juntos?|Shall we go together?|Ir is irregular: voy, vas, va, vamos, vais, van.
+S|In use|Make an invitation without sounding like a textbook.
+p|¿Tienes planes para el viernes?|Do you have plans for Friday?
+p|Hay una fiesta el sábado.|There's a party on Saturday.
+p|Te invito a cenar.|I invite you to dinner.
+p|¿Quedamos a las ocho?|Shall we meet at eight?
+p|Vamos al cine.|Let's go to the cinema.
+p|¿Puedes venir?|Can you come?
+l|Me encantaría, gracias.|I'd love to, thank you.
+l|Lo siento, no puedo.|Sorry, I can't.
+
+U|u17|A2|Clothes and shopping|Ask for a size, try something on, and talk about colour and price.
+S|Key words|The shop, the fit, and the adjective that follows.
+w|tienda|shop
+w|talla|size
+w|probador|fitting room
+w|camisa|shirt
+w|pantalón|trousers
+w|azul|blue
+w|barato|cheap
+w|grande|big
+g|Esta camisa es azul.|This shirt is blue.|Colours follow the noun and agree: pantalón azul, camisa azul, zapatos azules.
+S|In use|Shop without pointing at everything.
+p|Voy a la tienda.|I'm going to the shop.
+p|¿Tienes una talla más grande?|Do you have a bigger size?
+p|El probador está allí.|The fitting room is there.
+p|Me gusta esta camisa.|I like this shirt.
+p|Este pantalón es azul.|These trousers are blue.
+p|Es barato.|It's cheap.
+l|¿Puedo probármelo?|Can I try it on?
+l|Claro, el probador está al fondo.|Of course, the fitting room is at the back.
+
+U|u18|A2|Telling a story|Put past events in order and say how they ended.
+S|Key words|The signposts of a story.
+w|primero|first
+w|finalmente|finally
+w|mientras|while
+w|cuando|when
+w|empezó|it began
+w|terminó|it ended
+w|historia|story
+w|pasó|it happened
+g|Empezó a llover.|It started to rain.|Use the preterite for finished events: empezó, terminó, pasó.
+S|In use|Tell a small story with a beginning, middle and end.
+p|Primero fuimos al mercado.|First we went to the market.
+p|Luego caminamos por el centro.|Then we walked through the centre.
+p|Finalmente encontramos el museo.|Finally we found the museum.
+p|Mientras caminábamos, llovió.|While we were walking, it rained.
+p|Cuando llegamos, estaba cerrado.|When we arrived, it was closed.
+p|La historia empezó así.|The story began like this.
+l|¿Y después qué pasó?|And then what happened?
+l|Terminó bien, por suerte.|It ended well, luckily.

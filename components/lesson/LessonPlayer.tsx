@@ -6,7 +6,7 @@ import { ArrowRight, Check, ChevronLeft, RotateCcw, Sparkles, X } from "lucide-r
 import { useAuth, useRequireAuth } from "@/components/providers/AuthProvider";
 import { useLearner } from "@/components/providers/LearnerProvider";
 import { PageSkeleton } from "@/components/ui/PageSkeleton";
-import { buildSession, type Exercise } from "@/lib/content/exercises";
+import { buildMixedSession, buildSession, type Exercise } from "@/lib/content/exercises";
 import { progressKey, type LearnerState } from "@/lib/learner/state";
 import { ExerciseStage } from "@/components/lesson/ExerciseStage";
 import { cn } from "@/lib/utils";
@@ -18,6 +18,7 @@ interface LessonPlayerProps {
   languageName: string;
   speechLocale: string;
   summary: string;
+  mix?: boolean;
 }
 
 function seedFor(value: string) {
@@ -39,25 +40,32 @@ function dueLabel(state: LearnerState, lang: string, skillId: string) {
   return `In ${days} days.`;
 }
 
-export function LessonPlayer({ lang, skillId, skillTitle, languageName, speechLocale, summary }: LessonPlayerProps) {
+export function LessonPlayer({ lang, skillId, skillTitle, languageName, speechLocale, summary, mix = false }: LessonPlayerProps) {
   const { loading, user } = useRequireAuth();
   const { isCloudConfigured } = useAuth();
   const { state, ready, recordAnswer, finishLesson } = useLearner();
   const [round, setRound] = useState(0);
-  const exercises = useMemo<Exercise[]>(
-    () => buildSession({ lang, skillId, size: 8, seed: seedFor(`${lang}:${skillId}`) + round * 7919 }),
-    [lang, skillId, round],
-  );
+  const exercises = useMemo<Exercise[]>(() => {
+    const seed = seedFor(`${lang}:${skillId}`) + round * 7919;
+    return mix
+      ? buildMixedSession({ lang, skillId, size: 8, seed })
+      : buildSession({ lang, skillId, size: 8, seed });
+  }, [lang, skillId, round, mix]);
   const [index, setIndex] = useState(0);
   const [feedback, setFeedback] = useState<{ correct: boolean; given: string } | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
   const [answeredCount, setAnsweredCount] = useState(0);
   const [done, setDone] = useState(false);
   const startedAt = useRef(0);
+  const lessonStartedAt = useRef(0);
 
   useEffect(() => {
     startedAt.current = performance.now();
   }, [index, round]);
+
+  useEffect(() => {
+    lessonStartedAt.current = performance.now();
+  }, []);
 
   // Keep the lesson page in the service-worker cache so a later visit can open it
   // without a network. Only the page shell is cached; answers never leave the device.
@@ -112,7 +120,7 @@ export function LessonPlayer({ lang, skillId, skillTitle, languageName, speechLo
 
   function advance() {
     if (index + 1 >= exercises.length) {
-      finishLesson();
+      finishLesson((performance.now() - lessonStartedAt.current) / 1000);
       setDone(true);
       return;
     }
@@ -128,6 +136,7 @@ export function LessonPlayer({ lang, skillId, skillTitle, languageName, speechLo
     setAnsweredCount(0);
     setDone(false);
     startedAt.current = performance.now();
+    lessonStartedAt.current = performance.now();
   }
 
   if (done) {

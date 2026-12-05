@@ -5,6 +5,7 @@ import { getPack, getSkill } from "@/lib/content/packs";
 
 interface LessonPageProps {
   params: { lang: string; skillId: string };
+  searchParams?: { mix?: string | string[] };
 }
 
 export function generateMetadata({ params }: LessonPageProps): Metadata {
@@ -18,10 +19,11 @@ export function generateMetadata({ params }: LessonPageProps): Metadata {
   };
 }
 
-export default function LessonPage({ params }: LessonPageProps) {
+export default function LessonPage({ params, searchParams }: LessonPageProps) {
   const pack = getPack(params.lang);
   const skill = getSkill(params.lang, params.skillId);
   if (!pack || !skill) notFound();
+  const mix = searchParams?.mix === "1" || (Array.isArray(searchParams?.mix) && searchParams.mix.includes("1"));
 
   return (
     <LessonPlayer
@@ -31,6 +33,7 @@ export default function LessonPage({ params }: LessonPageProps) {
       languageName={pack.name}
       speechLocale={pack.speechLocale}
       summary={skill.summary}
+      mix={mix}
     />
   );
 }

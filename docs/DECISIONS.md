@@ -137,3 +137,53 @@ is available in the app header and profile. The marketing page follows the chose
 
 **Why:** The old app was dark-only and looked like every AI tool. A paper-first identity is the
 distinctive move; dark remains complete for night learners.
+
+## 2026-12-05 — Phase B: a checked, static 18-unit course per language
+
+**Decision:** Replace the 96-phrase demo corpus with four compiled courses of 18 units each
+(10 A1 + 8 A2, 17 items per unit, 306 per language, 1,224 total). Source of truth is the
+hand-authored TSV-ish seed files in `content/source/*.txt`; `scripts/content-generate.mjs`
+compiles them deterministically to `content/curriculum/*.json`; `scripts/content-check.mjs`
+fails the build on schema, duplicate, missing-translation, missing-example, romanization and
+rank problems. The runtime imports JSON only — no network, no API key, no generation at request
+time.
+
+**Why:** A months-long course needs a stable, reviewable corpus that can be rebuilt identically
+on any machine. Keeping authoring, compilation and validation as separate committed steps means
+a content edit is visible in review and verifiable in CI without credentials.
+
+**Layout:** Each unit has two skills. `uXX-core` holds 8 words plus the one grammar note;
+`uXX-use` holds 6 phrases plus 2 dialogue lines. Grammar notes are taught on the unit card but
+excluded from quiz phrases. Words are chosen so they appear in a same-unit phrase, which makes
+every example sentence real rather than illustrative.
+
+**Licensing:** No external corpus was copied. Everything is original seed writing, so there is
+no Tatoeba/Wiktionary attribution obligation; `CREDITS.md` and `/credits` say so plainly and
+commit to adding attribution before any future corpus import.
+
+**Review honesty:** Every generated item is marked `needs-native-review` and listed in
+`docs/REVIEW-QUEUE.md` with a per-language count. Nothing claims native sign-off yet.
+
+## 2026-12-05 — Phase B/C: placement, unit path, review mixing, progress
+
+**Decision:** Placement is a six-question diagnostic drawn from units 1/3/5/8/11/15. The score
+maps to a starting unit (1, 3, 5, 8, 11 or 15) and is stored as `settings.placementUnit`. Units
+before the placement point are shown as "earlier — open for review", never as completed. The
+unit path lives at `/course/[lang]` with four honest states: completed, current, earlier, locked.
+
+**Decision:** Reviews can mix the due skill with the next unseen skill via `?mix=1`. Each
+exercise keeps its own `skillId`, so FSRS schedules both skills independently; the dashboard and
+review queue link reviews with mixing on, and the course path links new lessons without it.
+
+**Decision:** Progress (`/progress`) counts only things the learner actually produced: unique
+words/phrases in skills with attempts, review accuracy from `correct/attempts`, an eight-week
+streak calendar, and time spent measured inside lesson screens (`timeSpentSeconds`). All of it is
+local (or the learner's own Firestore document); there are no analytics or ad SDKs.
+
+**Migration:** Demo-era skill ids (`greetings`, `ser-estar`, `present-verbs`, `numbers`, and the
+ja/fr/de equivalents) are remapped to `uXX-core`/`uXX-use` on load in `sanitizeState`, keeping
+the stronger entry when two old skills collide. Existing learners keep their FSRS cards.
+
+**Why:** The previous app could only ever offer four short skills per language, so the "course"
+ran out immediately. Placement plus a visible path gives a learner a real next step for months,
+while the honest locked/earlier/current states avoid pretending progress that did not happen.

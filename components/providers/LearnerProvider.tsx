@@ -28,7 +28,7 @@ interface LearnerContextValue {
   syncing: "idle" | "syncing" | "synced" | "error";
   isGuest: boolean;
   recordAnswer: (exercise: Pick<Exercise, "lang" | "skillId">, correct: boolean, responseTimeMs: number) => void;
-  finishLesson: () => void;
+  finishLesson: (secondsSpent?: number) => void;
   updateSettings: (settings: Partial<LearnerSettings>) => void;
   toggleLanguage: (lang: LanguageId) => void;
   freezeToday: () => void;
@@ -139,8 +139,8 @@ export function LearnerProvider({ children }: Readonly<{ children: React.ReactNo
     setState((current) => applyAnswer(current, exercise, correct, responseTimeMs).state);
   }, []);
 
-  const finishLesson = useCallback(() => {
-    setState((current) => applyLessonComplete(current));
+  const finishLesson = useCallback((secondsSpent = 0) => {
+    setState((current) => applyLessonComplete(current, new Date(), secondsSpent));
   }, []);
 
   const updateSettings = useCallback((settings: Partial<LearnerSettings>) => {

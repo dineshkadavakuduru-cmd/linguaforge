@@ -1,0 +1,382 @@
+# LinguaForge German source — the source of truth for content/curriculum/de.json.
+# Row types: U = unit, S = skill, w = word, p = phrase, l = dialogue line, g = grammar note.
+# Every unit has 17 items: 8 words + 1 grammar note in the first skill, 6 phrases + 2 lines in the second.
+# Words are chosen so a phrase or line in the same unit uses them (the generator asserts this).
+
+U|u01|A1|First hellos|Greet someone formally and informally, and say goodbye.
+S|Key words|The words that carry the first conversation.
+w|hallo|hello
+w|tag|day
+w|abend|evening
+w|nacht|night
+w|danke|thanks
+w|später|later
+w|tschüss|bye
+w|geht|goes
+g|Wie geht es dir?|How are you?|Dir is informal; use Ihnen in a formal situation.
+S|In use|Say hello, ask how someone is, and leave politely.
+p|Guten Tag.|Good day.
+p|Guten Abend.|Good evening.
+p|Gute Nacht.|Good night.
+p|Wie geht es Ihnen?|How are you?
+p|Freut mich, danke.|Nice to meet you, thanks.
+p|Bis später.|See you later.
+l|Hallo, wie geht's?|Hi, how's it going?
+l|Tschüss, sehr gut.|Bye, very well.
+
+U|u02|A1|Names and origins|Say who you are, where you are from, and what you speak.
+S|Key words|The verbs and places in an introduction.
+w|heiße|am called
+w|bin|am
+w|komme|come
+w|kommst|come
+w|Deutschland|Germany
+w|Spanisch|Spanish
+w|Englisch|English
+w|woher|where from
+g|Ich bin aus Deutschland.|I'm from Germany.|Origin uses sein plus aus: ich bin aus Deutschland.
+S|In use|Introduce yourself and ask the same questions back.
+p|Ich heiße Ana.|My name is Ana.
+p|Wie heißt du?|What's your name?
+p|Ich komme aus Deutschland.|I'm from Germany.
+p|Woher kommst du?|Where are you from?
+p|Ich spreche Spanisch.|I speak Spanish.
+p|Sprichst du Englisch?|Do you speak English?
+l|Freut mich, ich bin Carlos.|Nice to meet you, I'm Carlos.
+l|Ich komme aus Berlin, und du?|I'm from Berlin, and you?
+
+U|u03|A1|Family and people|Talk about the people close to you and how old they are.
+S|Key words|Family words and the verb for having.
+w|Mutter|mother
+w|Vater|father
+w|Bruder|brother
+w|Schwester|sister
+w|Familie|family
+w|Jahre|years
+w|Sohn|son
+w|habe|have
+g|Ich habe zwei Brüder.|I have two brothers.|Haben is irregular: ich habe, du hast, er hat.
+S|In use|Introduce family members and ask about siblings.
+p|Das ist meine Mutter.|This is my mother.
+p|Mein Vater heißt Luis.|My father's name is Luis.
+p|Ich habe einen Bruder.|I have a brother.
+p|Meine Schwester ist zwanzig Jahre alt.|My sister is twenty.
+p|Wir sind eine kleine Familie.|We are a small family.
+p|Mein Sohn ist zwei Jahre alt.|My son is two.
+l|Hast du Geschwister?|Do you have siblings?
+l|Ja, eine Schwester und einen Bruder.|Yes, one sister and one brother.
+
+U|u04|A1|Numbers and prices|Count, ask a price, and pay for something.
+S|Key words|Numbers and the words that surround a price.
+w|drei|three
+w|zwölf|twelve
+w|acht|eight
+w|zwanzig|twenty
+w|vier|four
+w|fünf|five
+w|Euro|euro
+w|kostet|costs
+g|Das kostet zwei Euro.|That costs two euros.|Kosten is regular: das kostet, sie kosten.
+S|In use|Ask what something costs and understand the answer.
+p|Ich habe drei Bücher.|I have three books.
+p|Es gibt zwölf Stühle.|There are twelve chairs.
+p|Das kostet acht Euro.|That costs eight euros.
+p|Das macht zwanzig Euro.|That comes to twenty euros.
+p|Wir brauchen vier Fahrkarten.|We need four tickets.
+p|Mein Bruder ist fünfzehn Jahre alt.|My brother is fifteen.
+l|Wie viel kostet das?|How much does that cost?
+l|Fünf Euro fünfzig.|Five euros fifty.
+
+U|u05|A1|Café and food|Order simply, ask for the bill, and say what you like.
+S|Key words|The nouns and the one verb you need at a table.
+w|Kaffee|coffee
+w|Wasser|water
+w|Brot|bread
+w|Wein|wine
+w|Rechnung|bill
+w|Tisch|table
+w|möchte|would like
+w|Glas|glass
+g|Ich möchte einen Kaffee.|I'd like a coffee.|Möchten is the polite form of mögen.
+S|In use|Order food and drink without freezing.
+p|Einen Kaffee, bitte.|A coffee, please.
+p|Ich möchte ein Glas Wasser.|I'd like a glass of water.
+p|Haben Sie Brot?|Do you have bread?
+p|Ein Glas Wein, bitte.|A glass of wine, please.
+p|Die Rechnung, bitte.|The bill, please.
+p|Einen Tisch für zwei, bitte.|A table for two, please.
+l|Was möchtest du essen?|What do you want to eat?
+l|Etwas Leckeres, bitte.|Something tasty, please.
+
+U|u06|A1|Days and time|Name the days, tell the time, and make a simple arrangement.
+S|Key words|Days, time words, and the question that unlocks a schedule.
+w|Montag|Monday
+w|Dienstag|Tuesday
+w|Samstag|Saturday
+w|Sonntag|Sunday
+w|heute|today
+w|morgen|tomorrow
+w|Uhr|o'clock
+w|morgens|in the morning
+g|Es ist drei Uhr.|It's three o'clock.|Use es ist for the time: es ist drei Uhr.
+S|In use|Talk about the week and ask when something happens.
+p|Heute ist Montag.|Today is Monday.
+p|Morgen ist Dienstag.|Tomorrow is Tuesday.
+p|Am Samstag arbeite ich.|On Saturday I work.
+p|Am Sonntag ruhe ich mich aus.|On Sunday I rest.
+p|Wie viel Uhr ist es?|What time is it?
+p|Es ist drei Uhr nachmittags.|It's three in the afternoon.
+l|Um wie viel Uhr beginnt es?|What time does it start?
+l|Um acht Uhr morgens.|At eight in the morning.
+
+U|u07|A1|Town and directions|Find a place, ask where it is, and follow directions.
+S|Key words|Places and the words that put them on a map.
+w|Straße|street
+w|Platz|square
+w|Bahnhof|station
+w|Markt|market
+w|nah|near
+w|weit|far
+w|links|left
+w|rechts|right
+g|Der Bahnhof ist nah.|The station is near.|Sein describes where something is: er ist nah.
+S|In use|Ask for a place and understand the answer.
+p|Wo ist der Bahnhof?|Where is the station?
+p|Der Platz ist nah.|The square is near.
+p|Der Markt ist weit weg.|The market is far away.
+p|Gehen Sie nach links.|Go left.
+p|Gehen Sie nach rechts.|Go right.
+p|Folgen Sie dieser Straße.|Follow this street.
+l|Entschuldigung, wo ist das Museum?|Excuse me, where is the museum?
+l|Es ist fünf Minuten entfernt.|It's five minutes away.
+
+U|u08|A1|Daily routine|Describe an ordinary day from waking up to going to bed.
+S|Key words|The verbs of a normal day.
+w|stehe|stand
+w|frühstücke|have breakfast
+w|arbeite|work
+w|esse|eat
+w|schlafe|sleep
+w|immer|always
+w|danach|afterwards
+w|auf|up
+g|Ich stehe früh auf.|I get up early.|Separable verbs split: ich stehe ... auf.
+S|In use|Put a day in order and say when things happen.
+p|Ich stehe um sieben Uhr auf.|I get up at seven.
+p|Ich frühstücke Kaffee und Brot.|I have coffee and bread for breakfast.
+p|Ich arbeite von neun bis fünf.|I work from nine to five.
+p|Ich esse um ein Uhr.|I eat at one.
+p|Ich esse mit meiner Familie zu Abend.|I have dinner with my family.
+p|Ich schlafe acht Stunden.|I sleep eight hours.
+l|Ich frühstücke immer zu Hause.|I always have breakfast at home.
+l|Danach arbeite ich.|Afterwards I work.
+
+U|u09|A1|Weather and clothes|Talk about the weather and what you are wearing.
+S|Key words|Weather nouns and the clothes that answer them.
+w|Sonne|sun
+w|Regen|rain
+w|kalt|cold
+w|warm|warm
+w|Mantel|coat
+w|T-Shirt|T-shirt
+w|Schuhe|shoes
+w|Regenschirm|umbrella
+g|Es ist kalt.|It's cold.|Weather uses es ist: es ist kalt, es ist warm.
+S|In use|React to the forecast and choose something to wear.
+p|Heute scheint die Sonne.|The sun is shining today.
+p|Am Nachmittag gibt es Regen.|There's rain in the afternoon.
+p|Im Winter ist es kalt.|It's cold in winter.
+p|Im Sommer ist es warm.|It's warm in summer.
+p|Ich trage einen Mantel.|I'm wearing a coat.
+p|Ich trage ein T-Shirt und Schuhe.|I'm wearing a T-shirt and shoes.
+l|Brauche ich einen Regenschirm?|Do I need an umbrella?
+l|Ja, es wird regnen.|Yes, it's going to rain.
+
+U|u10|A1|Travel and tickets|Buy a ticket, find your hotel, and ask about departure.
+S|Key words|The nouns on a ticket and in a station.
+w|Zug|train
+w|Fahrkarte|ticket
+w|Hotel|hotel
+w|Koffer|suitcase
+w|Flughafen|airport
+w|Reise|trip
+w|Ankunft|arrival
+w|Abfahrt|departure
+g|Der Zug fährt um sieben.|The train leaves at seven.|Fahren is irregular: er fährt.
+S|In use|Move through a station without guessing.
+p|Eine Fahrkarte für den Zug, bitte.|A train ticket, please.
+p|Das Hotel ist nah.|The hotel is nearby.
+p|Mein Koffer ist klein.|My suitcase is small.
+p|Ich fahre zum Flughafen.|I'm going to the airport.
+p|Die Reise dauert zwei Stunden.|The trip takes two hours.
+p|Die Ankunft ist um sechs Uhr.|Arrival is at six.
+l|Um wie viel Uhr ist die Abfahrt?|What time is departure?
+l|Um sieben Uhr, Tor vier.|At seven, gate four.
+
+U|u11|A2|Past weekend|Say what you did and how it felt.
+S|Key words|The forms you will reuse in the past.
+w|gestern|yesterday
+w|Film|film
+w|gegangen|gone
+w|gemacht|done
+w|gesehen|seen
+w|gegessen|eaten
+w|müde|tired
+w|war|was
+g|Ich bin ins Kino gegangen.|I went to the cinema.|The perfect tense uses haben or sein plus a participle.
+S|In use|Tell a short story about the weekend.
+p|Gestern bin ich ins Kino gegangen.|Yesterday I went to the cinema.
+p|Gestern Abend habe ich einen Film gesehen.|Last night I watched a film.
+p|Ich habe Essen gemacht.|I made food.
+p|Ich habe mit Freunden gegessen.|I ate with friends.
+p|Ich war den ganzen Tag müde.|I was tired all day.
+p|Es war ein lustiges Wochenende.|It was a fun weekend.
+l|Was hast du am Samstag gemacht?|What did you do on Saturday?
+l|Nichts Besonderes, ich habe mich ausgeruht.|Nothing special, I rested.
+
+U|u12|A2|Health and pharmacy|Describe a symptom and ask for help.
+S|Key words|The body, the symptoms, and the places that treat them.
+w|Kopf|head
+w|Magen|stomach
+w|Fieber|fever
+w|Schmerz|pain
+w|Arzt|doctor
+w|Apotheke|pharmacy
+w|Tablette|pill
+w|Ruhe|rest
+g|Ich habe Kopfschmerzen.|I have a headache.|German often builds body-part pain into one compound noun.
+S|In use|Say what hurts and what you need.
+p|Mir tut der Kopf weh.|My head hurts.
+p|Mir tut der Magen weh.|My stomach hurts.
+p|Ich habe Fieber.|I have a fever.
+p|Ich brauche eine Tablette gegen den Schmerz.|I need a pill for the pain.
+p|Ich gehe zum Arzt.|I'm going to the doctor.
+p|Die Apotheke ist nah.|The pharmacy is nearby.
+l|Du brauchst Ruhe.|You need rest.
+l|Trink Wasser und schlaf.|Drink water and sleep.
+
+U|u13|A2|Work and study|Talk about a job, a course, and what you are learning.
+S|Key words|The nouns and verbs of work and study.
+w|Büro|office
+w|Chef|boss
+w|Besprechung|meeting
+w|Studium|degree
+w|Prüfung|exam
+w|studiere|study
+w|lernen|to learn
+w|Beruf|profession
+g|Ich studiere an der Universität.|I study at university.|Studieren is regular: ich studiere, du studierst.
+S|In use|Answer the two questions everyone asks at a new job.
+p|Ich arbeite in einem Büro.|I work in an office.
+p|Mein Chef ist nett.|My boss is friendly.
+p|Ich habe um zehn Uhr eine Besprechung.|I have a meeting at ten.
+p|Ich mache ein Studium.|I'm doing a degree.
+p|Ich habe morgen eine Prüfung.|I have an exam tomorrow.
+p|Ich möchte mehr lernen.|I want to learn more.
+l|Was ist dein Beruf?|What is your profession?
+l|Ich studiere und arbeite gleichzeitig.|I study and work at the same time.
+
+U|u14|A2|Home and chores|Describe where you live and what has to be done.
+S|Key words|Rooms, furniture and the verbs of keeping house.
+w|Haus|house
+w|Küche|kitchen
+w|Schlafzimmer|bedroom
+w|Wohnzimmer|living room
+w|Sofa|sofa
+w|sauber|clean
+w|wasche|wash
+w|Teller|plates
+g|Ich putze das Bad.|I clean the bathroom.|Putzen is regular: ich putze, du putzt.
+S|In use|Talk about your home and share the chores.
+p|Mein Haus ist klein.|My house is small.
+p|Die Küche ist sauber.|The kitchen is clean.
+p|Das Schlafzimmer hat ein Bett.|The bedroom has a bed.
+p|Im Wohnzimmer gibt es ein Sofa.|In the living room there's a sofa.
+p|Ich wasche die Teller.|I wash the plates.
+p|Ich putze am Samstag das Bad.|I clean the bathroom on Saturday.
+l|Kannst du mir helfen?|Can you help me?
+l|Ja, ich wasche die Wäsche.|Yes, I'll wash the laundry.
+
+U|u15|A2|Opinions and feelings|Say what you think, like, prefer, and agree with.
+S|Key words|The verbs that turn a fact into an opinion.
+w|glaube|believe
+w|denke|think
+w|gefällt|pleases
+w|liebe|love
+w|besser|better
+w|schlimmer|worse
+w|Meinung|opinion
+w|einverstanden|agreed
+g|Das gefällt mir.|I like that.|Gefallen works like gefallen plus dative: das gefällt mir.
+S|In use|Give an opinion and check whether someone agrees.
+p|Ich glaube, das ist eine gute Idee.|I think that's a good idea.
+p|Ich denke, das ist schwierig.|I think that's difficult.
+p|Der Kaffee gefällt mir.|I like the coffee.
+p|Ich liebe dieses Lied.|I love this song.
+p|Es ist besser zu ruhen.|It's better to rest.
+p|Es ist schlimmer zu warten.|It's worse to wait.
+l|Bist du einverstanden?|Do you agree?
+l|Ja, meiner Meinung nach ja.|Yes, in my opinion, yes.
+
+U|u16|A2|Invitations and plans|Invite someone, accept, decline, and make a plan.
+S|Key words|The words that move a plan from idea to calendar.
+w|Pläne|plans
+w|Party|party
+w|Abendessen|dinner
+w|treffen|meet
+w|gehen|go
+w|kann|can
+w|Freitag|Friday
+w|Lust|desire
+g|Ich lade dich ein.|I'm inviting you.|Einladen is separable: ich lade ... ein.
+S|In use|Make an invitation without sounding like a textbook.
+p|Hast du am Freitag Pläne?|Do you have plans on Friday?
+p|Am Samstag gibt es eine Party.|There's a party on Saturday.
+p|Ich lade dich zum Abendessen ein.|I'm inviting you to dinner.
+p|Treffen wir uns um acht?|Shall we meet at eight?
+p|Wir gehen ins Kino.|We're going to the cinema.
+p|Hast du Lust mitzukommen?|Do you want to come along?
+l|Ich würde gern, danke.|I'd love to, thanks.
+l|Tut mir leid, ich kann nicht.|Sorry, I can't.
+
+U|u17|A2|Clothes and shopping|Ask for a size, try something on, and talk about colour and price.
+S|Key words|The shop, the fit, and the adjective that follows.
+w|Geschäft|shop
+w|Größe|size
+w|Umkleidekabine|fitting room
+w|Hemd|shirt
+w|Hose|trousers
+w|blau|blue
+w|günstig|cheap
+w|anprobieren|to try on
+g|Das Hemd ist blau.|The shirt is blue.|Colours follow the noun and take no ending after sein: das Hemd ist blau.
+S|In use|Shop without pointing at everything.
+p|Ich gehe ins Geschäft.|I'm going to the shop.
+p|Hast du eine größere Größe?|Do you have a bigger size?
+p|Die Umkleidekabine ist dort.|The fitting room is there.
+p|Mir gefällt dieses Hemd.|I like this shirt.
+p|Diese Hose ist blau.|These trousers are blue.
+p|Das ist günstig.|That's cheap.
+l|Kann ich es anprobieren?|Can I try it on?
+l|Natürlich, die Umkleidekabine ist hinten.|Of course, the fitting room is at the back.
+
+U|u18|A2|Telling a story|Put past events in order and say how they ended.
+S|Key words|The signposts of a story.
+w|zuerst|first
+w|schließlich|finally
+w|während|while
+w|als|when
+w|begann|began
+w|endete|ended
+w|Geschichte|story
+w|passiert|happened
+g|Es hat angefangen zu regnen.|It started to rain.|The perfect tense puts the participle at the end: hat ... angefangen.
+S|In use|Tell a small story with a beginning, middle and end.
+p|Zuerst sind wir zum Markt gegangen.|First we went to the market.
+p|Dann sind wir durch das Zentrum gelaufen.|Then we walked through the centre.
+p|Schließlich haben wir das Museum gefunden.|Finally we found the museum.
+p|Während wir liefen, hat es geregnet.|While we were walking, it rained.
+p|Als wir ankamen, war es geschlossen.|When we arrived, it was closed.
+p|Die Geschichte begann so.|The story began like this.
+l|Und was ist dann passiert?|And then what happened?
+l|Es endete gut, zum Glück.|It ended well, luckily.

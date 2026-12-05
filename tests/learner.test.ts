@@ -15,7 +15,8 @@ import {
   todayKey,
 } from "@/lib/learner/state";
 
-const exercise = { lang: "es" as const, skillId: "greetings" };
+const exercise = { lang: "es" as const, skillId: "u01-core" };
+const frExercise = { lang: "fr" as const, skillId: "u01-core" };
 const now = new Date("2026-12-04T18:00:00Z");
 
 describe("learner state", () => {
@@ -69,24 +70,24 @@ describe("learner state", () => {
     expect(getNextSkill(base)?.isReview).toBe(false);
 
     const answered = applyAnswer(base, exercise, true, 1_000, now).state;
-    const key = progressKey("es", "greetings");
+    const key = progressKey("es", "u01-core");
     answered.progress[key].card.due = new Date(now.getTime() - 86_400_000).toISOString();
     const due = getDueSkills(answered, now);
     expect(due).toHaveLength(1);
-    expect(due[0].skillId).toBe("greetings");
+    expect(due[0].skillId).toBe("u01-core");
     expect(getNextSkill(answered)?.isReview).toBe(true);
   });
 
   it("merges a guest's history into an account without subtracting progress", () => {
     const guest = applyAnswer(createInitialState(now), exercise, true, 1_000, now).state;
-    const account = applyAnswer(createInitialState(now), { lang: "fr", skillId: "greetings" }, true, 1_000, now).state;
+    const account = applyAnswer(createInitialState(now), frExercise, true, 1_000, now).state;
     account.xp = 50;
     account.activeDays = [addDays(todayKey(now), -3)];
 
     const merged = mergeStates(account, guest, now);
     expect(merged.xp).toBe(50);
     expect(Object.keys(merged.progress)).toEqual(
-      expect.arrayContaining([progressKey("es", "greetings"), progressKey("fr", "greetings")]),
+      expect.arrayContaining([progressKey("es", "u01-core"), progressKey("fr", "u01-core")]),
     );
     expect(merged.activeDays).toEqual(expect.arrayContaining([addDays(todayKey(now), -3), todayKey(now)]));
   });

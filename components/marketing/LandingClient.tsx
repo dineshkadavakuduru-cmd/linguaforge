@@ -541,7 +541,7 @@ export default function LandingClient() {
             </p>
             <p className="mt-4 inline-flex items-center gap-2 text-xs text-muted">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              {corpusSize} hand-authored phrases and counting
+              {corpusSize} checked curriculum phrases
             </p>
           </div>
           <nav aria-label="Learn" className="text-sm">
@@ -569,7 +569,10 @@ export default function LandingClient() {
         <div className="border-t border-line">
           <div className="mx-auto flex max-w-page flex-col gap-2 px-4 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
             <p>© {new Date().getFullYear()} LinguaForge. No account required.</p>
-            <p>Made for people who want to actually speak.</p>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link className="inline-flex min-h-8 items-center hover:text-ink" href="/credits">Credits &amp; licences</Link>
+              <p>Made for people who want to actually speak.</p>
+            </div>
           </div>
         </div>
       </footer>

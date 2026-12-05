@@ -1,4 +1,5 @@
 import {
+  getNextSkillId,
   getPack,
   getSkill,
   languageList,
@@ -253,9 +254,13 @@ export function buildSession(options: {
   for (let index = 0; index < size; index += 1) {
     const phrase = phrases[index % phrases.length];
     let kind = sequence[index % sequence.length];
-    if (pack.romanized && (kind === "wordbank" || kind === "translate")) {
-      // Japanese has no spaces, so a word bank and English→kana typing are unfair at A1.
-      kind = kind === "wordbank" ? "match" : "choice";
+    if (pack.romanized && kind === "translate") {
+      // English→kana typing is unfair at A1; listening already covers production in romaji.
+      kind = "choice";
+    }
+    if (kind === "wordbank" && phrase.target.split(/\s+/).filter(Boolean).length < 2) {
+      // A one-token sentence is not a word bank; ask for recognition instead.
+      kind = "choice";
     }
     if (kind === "match") {
       exercises.push(makeMatch(pack, skill, phrases, random, index));
@@ -280,6 +285,35 @@ export function getDemoExercise(lang: string = "es", skillId?: string) {
   const skill = skillId ? getSkill(lang, skillId) : pack?.skills[0];
   if (!pack || !skill) return null;
   return buildSession({ lang, skillId: skill.id, seed: 7, size: 1 })[0];
+}
+
+/**
+ * A review that also introduces the next unseen skill. Half the questions keep the
+ * due material alive; half move the course forward. Each exercise keeps its own
+ * skillId, so FSRS schedules the two skills independently.
+ */
+export function buildMixedSession(options: {
+  lang: string;
+  skillId: string;
+  seed?: number;
+  size?: number;
+}): Exercise[] {
+  const size = options.size ?? 8;
+  const seed = options.seed ?? hashString(`${options.lang}:${options.skillId}:mix`);
+  const nextId = getNextSkillId(options.lang, options.skillId);
+  if (!nextId || nextId === options.skillId) {
+    return buildSession({ ...options, size });
+  }
+  const dueSize = Math.ceil(size / 2);
+  const freshSize = size - dueSize;
+  const due = buildSession({ lang: options.lang, skillId: options.skillId, size: dueSize, seed });
+  const fresh = buildSession({ lang: options.lang, skillId: nextId, size: freshSize, seed: seed + 104_729 });
+  const mixed: Exercise[] = [];
+  for (let index = 0; index < Math.max(due.length, fresh.length); index += 1) {
+    if (due[index]) mixed.push(due[index]);
+    if (fresh[index]) mixed.push(fresh[index]);
+  }
+  return mixed.slice(0, size);
 }
 
 export function allSkills(lang: string) {

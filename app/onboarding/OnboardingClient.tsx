@@ -9,6 +9,7 @@ import { ThemeToggle } from "@/components/app/ThemeToggle";
 import { useAuth, useRequireAuth } from "@/components/providers/AuthProvider";
 import { useLearner } from "@/components/providers/LearnerProvider";
 import { PageSkeleton } from "@/components/ui/PageSkeleton";
+import { buildSession, isAnswerCorrect, type Exercise } from "@/lib/content/exercises";
 import { getPack, languageList, type LanguageId } from "@/lib/content/packs";
 import type { LevelChoice } from "@/lib/learner/state";
 import { cn } from "@/lib/utils";
@@ -38,6 +39,10 @@ export default function OnboardingClient() {
   const [name, setName] = useState("");
   const [saving, setSaving] = useState(false);
   const [guestStarting, setGuestStarting] = useState(false);
+  const [placementUnit, setPlacementUnit] = useState<number | null>(null);
+  const [questionIndex, setQuestionIndex] = useState(0);
+  const [placementScore, setPlacementScore] = useState(0);
+  const [picked, setPicked] = useState<string | null>(null);
 
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get("lang");
@@ -52,6 +57,34 @@ export default function OnboardingClient() {
 
   const primary = useMemo(() => getPack(languages[0] ?? "es"), [languages]);
   const preview = primary?.skills[0]?.phrases[languages.length > 1 ? 1 : 0];
+
+  // Six anchored questions from units 1, 3, 5, 8, 11 and 15. A correct answer is
+  // evidence for a later starting unit; it is not a grade and never locks content.
+  const placementSkills = useMemo(() => {
+    const pack = getPack(languages[0] ?? "es");
+    return [1, 3, 5, 8, 11, 15]
+      .map((index) => pack?.units.find((unit) => unit.index === index)?.skills[0]?.id)
+      .filter((id): id is string => Boolean(id));
+  }, [languages]);
+  const placementQuestions = useMemo(
+    () =>
+      placementSkills
+        .map((id, index) => buildSession({ lang: languages[0] ?? "es", skillId: id, size: 1, seed: 4100 + index * 97 })[0])
+        .filter((question): question is Exercise => Boolean(question)),
+    [languages, placementSkills],
+  );
+  const testResultUnit = [1, 1, 3, 5, 8, 11, 15][Math.min(placementScore, 6)];
+  const needsCheck = level !== "beginner";
+  const steps = needsCheck ? ["Language", "Starting point", "Quick check", "Daily rhythm"] : ["Language", "Starting point", "Daily rhythm"];
+  const rhythmStep = needsCheck ? 3 : 2;
+  const startUnit = placementUnit ?? (level === "beginner" ? 1 : level === "some" ? 5 : 9);
+
+  function resetPlacement() {
+    setPlacementUnit(null);
+    setQuestionIndex(0);
+    setPlacementScore(0);
+    setPicked(null);
+  }
 
   if (loading || !ready) return <PageSkeleton label="Preparing your course" />;
 
@@ -88,6 +121,7 @@ export default function OnboardingClient() {
       }
       return [...current, id];
     });
+    resetPlacement();
   }
 
   async function finish() {
@@ -96,13 +130,13 @@ export default function OnboardingClient() {
       name: name.trim() || "Learner",
       activeLanguages: languages,
       level,
+      placementUnit: placementUnit ?? (level === "beginner" ? 1 : level === "some" ? 5 : 9),
       dailyGoalXp: goal,
       onboardingComplete: true,
     });
     router.push("/dashboard");
   }
 
-  const steps = ["Language", "Starting point", "Daily rhythm"];
 
   return (
     <div className="min-h-dvh bg-canvas">
@@ -196,7 +230,17 @@ export default function OnboardingClient() {
                       type="button"
                       role="radio"
                       aria-checked={active}
-                      onClick={() => setLevel(item.id)}
+                      onClick={() => {
+                        setLevel(item.id);
+                        if (item.id === "beginner") {
+                          setPlacementUnit(1);
+                          setQuestionIndex(0);
+                          setPlacementScore(0);
+                          setPicked(null);
+                        } else {
+                          resetPlacement();
+                        }
+                      }}
                       className={cn(
                         "flex min-h-[88px] items-start gap-4 rounded-lg border p-4 text-left transition-colors",
                         active ? "border-accent bg-surface" : "border-line bg-surface/60 hover:border-ink/30",
@@ -216,9 +260,116 @@ export default function OnboardingClient() {
             </div>
           ) : null}
 
-          {step === 2 ? (
+          {step === 2 && needsCheck ? (
             <div className="mt-8">
               <p className="eyebrow">Step three</p>
+              <h1 className="display mt-2 text-4xl sm:text-5xl">Six quick questions.</h1>
+              <p className="mt-4 max-w-[54ch] text-[15px] leading-7 text-muted">
+                No timer and no penalty. Each right answer is evidence for a later starting unit;
+                a wrong one simply keeps the path earlier. You can change this later.
+              </p>
+
+              {placementQuestions.length === 0 || !placementQuestions[questionIndex] ? (
+                <p className="mt-8 rounded-sm bg-elevated px-4 py-3 text-sm text-muted">
+                  No placement questions are available for this course. We will start at unit{" "}
+                  {level === "confident" ? 9 : 5}.
+                </p>
+              ) : (
+                <div className="mt-8 rounded-lg bg-surface p-5 sm:p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-xs font-bold text-muted">
+                      Question {questionIndex + 1} of {placementQuestions.length}
+                    </p>
+                    <p className="text-xs font-semibold text-muted">{placementScore} right so far</p>
+                  </div>
+                  <p className="mt-3 font-display text-2xl font-semibold leading-snug">
+                    {placementQuestions[questionIndex].prompt}
+                  </p>
+                  {placementQuestions[questionIndex].detail ? (
+                    <p className="mt-1 text-sm text-muted">{placementQuestions[questionIndex].detail}</p>
+                  ) : null}
+
+                  <div className="mt-5 grid gap-2" role="group" aria-label="Answer options">
+                    {(placementQuestions[questionIndex].options ?? []).map((option) => {
+                      const answered = picked !== null;
+                      const right = option === placementQuestions[questionIndex].answer;
+                      const chosen = picked === option;
+                      return (
+                        <button
+                          key={option}
+                          type="button"
+                          disabled={answered}
+                          aria-pressed={chosen}
+                          onClick={() => {
+                            setPicked(option);
+                            if (isAnswerCorrect(placementQuestions[questionIndex], option)) {
+                              setPlacementScore((value) => value + 1);
+                            }
+                          }}
+                          className={cn(
+                            "flex min-h-[52px] items-center justify-between gap-3 rounded-sm border px-4 py-3 text-left text-[15px] transition-colors",
+                            !answered && "border-line bg-canvas hover:border-ink/30",
+                            answered && right && "border-correct bg-correct-soft text-correct",
+                            answered && chosen && !right && "border-wrong bg-wrong-soft text-wrong",
+                            answered && !right && !chosen && "border-line bg-canvas text-muted",
+                          )}
+                        >
+                          <span>{option}</span>
+                          {answered && right ? <Check className="h-4 w-4 shrink-0" aria-hidden="true" /> : null}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {picked ? (
+                    <div className="mt-4">
+                      <p className="text-sm leading-6 text-muted">
+                        {isAnswerCorrect(placementQuestions[questionIndex], picked)
+                          ? "Correct. That unit is fair game."
+                          : `Not quite — the answer is “${placementQuestions[questionIndex].answer}”.`}
+                      </p>
+                      <div className="mt-3 flex flex-wrap items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (questionIndex + 1 >= placementQuestions.length) {
+                              setPlacementUnit(testResultUnit);
+                              setStep(rhythmStep);
+                            } else {
+                              setQuestionIndex((value) => value + 1);
+                              setPicked(null);
+                            }
+                          }}
+                          className="btn btn-primary"
+                        >
+                          {questionIndex + 1 >= placementQuestions.length
+                            ? `Start at unit ${String(testResultUnit).padStart(2, "0")}`
+                            : "Next question"}
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </button>
+                        <p className="text-xs text-muted">Answers are never sent anywhere.</p>
+                      </div>
+                    </div>
+                  ) : null}
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPlacementUnit(level === "confident" ? 9 : 5);
+                      setStep(rhythmStep);
+                    }}
+                    className="mt-4 inline-flex min-h-9 items-center text-sm font-bold text-muted underline underline-offset-4 hover:text-ink"
+                  >
+                    Skip the check and start at unit {level === "confident" ? "09" : "05"}
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : null}
+
+          {step === rhythmStep ? (
+            <div className="mt-8">
+              <p className="eyebrow">Step {needsCheck ? "four" : "three"}</p>
               <h1 className="display mt-2 text-4xl sm:text-5xl">How much is realistic?</h1>
               <p className="mt-4 max-w-[54ch] text-[15px] leading-7 text-muted">
                 Choose a goal you can meet on a bad week. Missing a day does not punish you here.
@@ -273,9 +424,9 @@ export default function OnboardingClient() {
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back
             </button>
-            {step < 2 ? (
+            {step < rhythmStep ? (
               <button type="button" onClick={() => setStep((current) => current + 1)} className="btn btn-primary">
-                Continue <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                {step === 1 && needsCheck ? "Check my level" : "Continue"} <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             ) : (
               <button type="button" onClick={finish} disabled={saving} className="btn btn-primary px-6">
@@ -300,7 +451,7 @@ export default function OnboardingClient() {
             <div className="mt-6 rounded-sm bg-canvas p-4 text-sm leading-6 text-muted">
               <p className="font-bold text-ink">{languages.length === 1 ? "One course" : `${languages.length} courses`}</p>
               <p className="mt-1">{languages.map((id) => getPack(id)?.name).filter(Boolean).join(", ")}</p>
-              <p className="mt-3">{goal} XP a day · {level === "beginner" ? "from the beginning" : level === "some" ? "with some experience" : "refreshing what you know"}</p>
+              <p className="mt-3">{goal} XP a day · starts at unit {String(startUnit).padStart(2, "0")}</p>
             </div>
             <p className="mt-4 text-xs leading-5 text-muted">
               Everything is free. No card, no trial, no upsell at the end.

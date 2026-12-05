@@ -60,7 +60,7 @@ export default function ReviewClient() {
             <p className="text-sm text-muted">
               Average mastery in this queue: <span className="font-bold text-ink">{averageMastery}%</span>
             </p>
-            <Link href={`/learn/${dueSkills[0].lang}/${dueSkills[0].skillId}`} className="btn btn-primary px-5">
+            <Link href={`/learn/${dueSkills[0].lang}/${dueSkills[0].skillId}?mix=1`} className="btn btn-primary px-5">
               Review the most overdue <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

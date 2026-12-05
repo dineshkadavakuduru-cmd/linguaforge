@@ -1,8 +1,26 @@
 import { createEmptyCard, fsrs, Rating, type Card } from "ts-fsrs";
-import { getPack, languageList, type LanguageId } from "@/lib/content/packs";
+import { getPack, languageList, placementSkillId, skillUnitIndex, type LanguageId } from "@/lib/content/packs";
 import type { Exercise } from "@/lib/content/exercises";
 
 export const LEARNER_VERSION = 1;
+
+/** Units before the placement point are open for review, not forced. */
+export function placementStartUnit(level: LevelChoice, placementUnit?: number): number {
+  if (typeof placementUnit === "number" && Number.isFinite(placementUnit)) {
+    return Math.max(1, Math.min(18, Math.round(placementUnit)));
+  }
+  if (level === "some") return 5;
+  if (level === "confident") return 9;
+  return 1;
+}
+
+/** Old four-skill demo ids map into the new 18-unit course. */
+const legacySkillMap: Record<LanguageId, Record<string, string>> = {
+  es: { greetings: "u01-core", "ser-estar": "u02-core", "present-verbs": "u08-core", numbers: "u04-core" },
+  ja: { greetings: "u01-core", hiragana: "u01-core", particles: "u02-core", numbers: "u04-core" },
+  fr: { greetings: "u01-core", "etre-avoir": "u02-core", "present-verbs": "u08-core", articles: "u03-core" },
+  de: { greetings: "u01-core", "sein-haben": "u02-core", "present-verbs": "u08-core", articles: "u03-core" },
+};
 
 export interface StoredCard {
   due: string;
@@ -33,6 +51,8 @@ export interface LearnerSettings {
   name: string;
   activeLanguages: LanguageId[];
   level: LevelChoice;
+  /** Unit number chosen by the placement check, 1–18. Falls back to the level. */
+  placementUnit?: number;
   dailyGoalXp: number;
   onboardingComplete: boolean;
 }
@@ -52,6 +72,8 @@ export interface LearnerState {
   activeDays: string[];
   progress: Record<string, SkillProgress>;
   lessonsCompleted: number;
+  /** Seconds spent inside lesson screens. Local only; never sent to analytics. */
+  timeSpentSeconds: number;
   firstLessonAt: string | null;
   daily: DailyProgress;
   createdAt: string;
@@ -85,6 +107,7 @@ export function createInitialState(now = new Date()): LearnerState {
     activeDays: [],
     progress: {},
     lessonsCompleted: 0,
+    timeSpentSeconds: 0,
     firstLessonAt: null,
     daily: { date: todayKey(now), xp: 0, answered: 0, correct: 0 },
     createdAt: now.toISOString(),
@@ -209,7 +232,7 @@ export function applyAnswer(
   };
 }
 
-export function applyLessonComplete(state: LearnerState, now = new Date()) {
+export function applyLessonComplete(state: LearnerState, now = new Date(), secondsSpent = 0) {
   const today = todayKey(now);
   const activeDays = state.activeDays.includes(today) ? state.activeDays : [...state.activeDays, today].slice(-400);
   const streak = computeStreak(activeDays, now);
@@ -218,6 +241,7 @@ export function applyLessonComplete(state: LearnerState, now = new Date()) {
     ...state,
     xp: state.xp + 20,
     lessonsCompleted: state.lessonsCompleted + 1,
+    timeSpentSeconds: state.timeSpentSeconds + Math.max(0, Math.round(secondsSpent)),
     firstLessonAt: state.firstLessonAt ?? now.toISOString(),
     freezes: earnedFreeze ? Math.min(2, state.freezes + 1) : state.freezes,
     activeDays,
@@ -279,10 +303,12 @@ export function getDueSkills(state: LearnerState, now = new Date()): ReviewItem[
 
 export function getNewSkills(state: LearnerState, limit = 4): ReviewItem[] {
   const items: ReviewItem[] = [];
+  const start = placementStartUnit(state.settings.level, state.settings.placementUnit);
   for (const lang of state.settings.activeLanguages) {
     const pack = getPack(lang);
     if (!pack) continue;
     for (const skill of pack.skills) {
+      if (skillUnitIndex(skill.id) < start) continue;
       if (state.progress[progressKey(lang, skill.id)]) continue;
       items.push({ lang, skillId: skill.id, title: skill.title, mastery: 0, due: "", overdueDays: 0 });
       if (items.length >= limit) return items;
@@ -296,10 +322,11 @@ export function getNextSkill(state: LearnerState) {
   if (due.length > 0) return { ...due[0], isReview: true };
   const fresh = getNewSkills(state, 1);
   if (fresh.length > 0) return { ...fresh[0], isReview: false };
-  const first = getPack(state.settings.activeLanguages[0])?.skills[0];
+  const lang = state.settings.activeLanguages[0];
+  const firstId = placementSkillId(lang, state.settings.level, state.settings.placementUnit);  const first = firstId ? getPack(lang)?.skills.find((skill) => skill.id === firstId) : undefined;
   if (!first) return null;
   return {
-    lang: state.settings.activeLanguages[0],
+    lang,
     skillId: first.id,
     title: first.title,
     mastery: 0,
@@ -344,6 +371,7 @@ export function mergeStates(current: LearnerState, incoming: LearnerState, now =
     xp: Math.max(incoming.xp, current.xp),
     freezes: Math.max(incoming.freezes, current.freezes),
     lessonsCompleted: Math.max(incoming.lessonsCompleted, current.lessonsCompleted),
+    timeSpentSeconds: Math.max(incoming.timeSpentSeconds ?? 0, current.timeSpentSeconds ?? 0),
     firstLessonAt: incoming.firstLessonAt ?? current.firstLessonAt,
     activeDays,
     daily: sameDay
@@ -367,6 +395,8 @@ export function sanitizeState(value: unknown): LearnerState | null {
   const validLanguages = candidate.settings.activeLanguages.filter((lang): lang is LanguageId =>
     languageList.some((pack) => pack.id === lang),
   );
+  const rawProgress =
+    candidate.progress && typeof candidate.progress === "object" ? candidate.progress : {};
   return {
     ...createInitialState(),
     ...candidate,
@@ -375,8 +405,28 @@ export function sanitizeState(value: unknown): LearnerState | null {
       ...candidate.settings,
       activeLanguages: validLanguages.length > 0 ? validLanguages : ["es"],
     },
-    progress: candidate.progress && typeof candidate.progress === "object" ? candidate.progress : {},
+    progress: migrateLegacyProgress(rawProgress),
     activeDays: Array.isArray(candidate.activeDays) ? candidate.activeDays.filter((day) => typeof day === "string") : [],
     daily: candidate.daily && typeof candidate.daily === "object" ? candidate.daily : createInitialState().daily,
   };
+}
+
+/** Rename demo-era progress keys, keeping the stronger entry when two old skills merge. */
+export function migrateLegacyProgress(progress: Record<string, SkillProgress>): Record<string, SkillProgress> {
+  const next: Record<string, SkillProgress> = { ...progress };
+  for (const [key, entry] of Object.entries(progress)) {
+    const slash = key.indexOf("/");
+    if (slash <= 0) continue;
+    const lang = key.slice(0, slash) as LanguageId;
+    const skillId = key.slice(slash + 1);
+    const mapped = legacySkillMap[lang]?.[skillId];
+    if (!mapped) continue;
+    const newKey = `${lang}/${mapped}`;
+    const existing = next[newKey];
+    if (!existing || (entry.mastery ?? 0) > (existing.mastery ?? 0)) {
+      next[newKey] = { ...entry, skillId: mapped, lang };
+    }
+    if (newKey !== key) delete next[key];
+  }
+  return next;
 }

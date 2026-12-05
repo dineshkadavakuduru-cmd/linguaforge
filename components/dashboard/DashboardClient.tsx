@@ -97,7 +97,10 @@ export default function DashboardClient() {
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             {nextSkill ? (
-              <Link href={`/learn/${nextSkill.lang}/${nextSkill.skillId}`} className="btn btn-primary h-12 px-6 text-base">
+              <Link
+                href={`/learn/${nextSkill.lang}/${nextSkill.skillId}${nextSkill.isReview ? "?mix=1" : ""}`}
+                className="btn btn-primary h-12 px-6 text-base"
+              >
                 {nextSkill.isReview ? "Start review" : "Start lesson"}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
@@ -177,7 +180,9 @@ export default function DashboardClient() {
         <section aria-labelledby="languages-title">
           <div className="flex items-end justify-between gap-3">
             <h2 id="languages-title" className="font-display text-2xl font-semibold">Your courses</h2>
-            <Link href="/profile" className="inline-flex min-h-9 items-center text-sm font-bold text-accent-strong hover:underline hover:underline-offset-4">Manage</Link>
+            <Link href={`/course/${state.settings.activeLanguages[0] ?? "es"}`} className="inline-flex min-h-9 items-center text-sm font-bold text-accent-strong hover:underline hover:underline-offset-4">
+              Course path
+            </Link>
           </div>
           <div className="mt-4 grid gap-3">
             {state.settings.activeLanguages.map((lang) => {
@@ -199,7 +204,7 @@ export default function DashboardClient() {
                       {pack.skills.filter((skill) => state.progress[progressKey(lang, skill.id)]).length} of {pack.skills.length} skills started
                     </p>
                   </div>
-                  <Link href={`/learn/${lang}/${pack.skills[0]?.id}`} className="btn btn-ghost h-11 shrink-0 px-3" aria-label={`Open ${pack.name}`}>
+                  <Link href={`/course/${lang}`} className="btn btn-ghost h-11 shrink-0 px-3" aria-label={`Open ${pack.name}`}>
                     <BookOpen className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </article>
