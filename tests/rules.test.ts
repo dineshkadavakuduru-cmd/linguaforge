@@ -23,10 +23,10 @@ describe("firestore rules", () => {
     expect(rules).not.toMatch(/allow write: if signedIn\(\)/);
   });
 
-  it("keeps flags write-only and tied to the reporter", () => {
+  it("requires flags to go through the rate-limited server route", () => {
     expect(rules).toMatch(/match \/flags\/\{flagId\}/);
-    expect(rules).toMatch(/allow create: if signedIn\(\) && request\.resource\.data\.uid == request\.auth\.uid/);
-    expect(rules).toMatch(/allow read, update, delete: if false/);
+    expect(rules).toMatch(/allow read, write: if false/);
+    expect(rules).not.toMatch(/allow create: if signedIn\(\) && request\.resource\.data\.uid == request\.auth\.uid/);
   });
 
   it("requires a matching uid on user creation", () => {

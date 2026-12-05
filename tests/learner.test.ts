@@ -20,6 +20,11 @@ const frExercise = { lang: "fr" as const, skillId: "u01-core" };
 const now = new Date("2026-12-04T18:00:00Z");
 
 describe("learner state", () => {
+  it("does not award mastery for repeated wrong answers", () => {
+    let state = createInitialState(now);
+    for (let index = 0; index < 20; index++) state = applyAnswer(state, exercise, false, 5000, now).state;
+    expect(state.progress["es/u01-core"].mastery).toBe(0);
+  });
   it("creates an empty, versioned state", () => {
     const state = createInitialState(now);
     expect(state.version).toBe(1);

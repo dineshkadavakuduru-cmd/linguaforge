@@ -14,6 +14,12 @@ other third-party corpus text were copied into this repository.
 - Checks: `scripts/content-check.mjs` (schema, duplicates, examples, ranks).
 - Review: every item is marked `needs-native-review` in JSON and listed in
   `docs/REVIEW-QUEUE.md`. A native speaker has not signed the course off yet.
+- Original curriculum text in `content/source/` and `content/curriculum/` is made
+  available under **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
+  Attribute “LinguaForge curriculum contributors”, link to this project's credits,
+  and indicate changes. Licence: https://creativecommons.org/licenses/by/4.0/
+  (legal code: https://creativecommons.org/licenses/by/4.0/legalcode).
+  This grant covers curriculum text only, not third-party software or branding.
 
 Because no third-party corpus text is included, there is no Tatoeba CC BY or
 Wiktionary attribution obligation to satisfy for the current build. If a future

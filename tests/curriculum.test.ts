@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { buildMixedSession, buildSession } from "@/lib/content/exercises";
 import { courses } from "@/lib/content/curriculum";
 import { getPack, languageList } from "@/lib/content/packs";
-import { applyLessonComplete, createInitialState, placementStartUnit, progressKey, sanitizeState } from "@/lib/learner/state";
-import { unitProgress } from "@/lib/learner/units";
+import { applyAnswer, applyLessonComplete, createInitialState, mergeStates, placementStartUnit, progressKey, sanitizeState } from "@/lib/learner/state";
+import { learnerStats, unitProgress } from "@/lib/learner/units";
 
 describe("curriculum", () => {
   it("ships 18 ordered units and at least 300 items per language", () => {
@@ -57,6 +57,19 @@ describe("curriculum", () => {
 });
 
 describe("course path and placement", () => {
+  it("counts only unique correctly answered items, not the whole skill", () => {
+    const base = createInitialState();
+    const exercise = buildSession({ lang: "es", skillId: "u01-core", seed: 1 })[0];
+    const wrong = applyAnswer(base, exercise, false, 5000).state;
+    expect(learnerStats(wrong).wordsLearned).toBe(0);
+    const right = applyAnswer(wrong, exercise, true, 5000).state;
+    expect(learnerStats(right).wordsLearned).toBe(1);
+    const repeated = applyAnswer(right, exercise, true, 5000).state;
+    expect(learnerStats(repeated).wordsLearned).toBe(1);
+    expect(learnerStats(sanitizeState(repeated)!).wordsLearned).toBe(1);
+    expect(learnerStats(mergeStates(right, repeated)).wordsLearned).toBe(1);
+  });
+
   it("maps placement levels to the first open unit", () => {
     expect(placementStartUnit("beginner")).toBe(1);
     expect(placementStartUnit("some")).toBe(5);

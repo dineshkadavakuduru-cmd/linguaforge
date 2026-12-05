@@ -1,25 +1,6 @@
 "use client";
 
-import {
-  browserLocalPersistence,
-  createUserWithEmailAndPassword,
-  EmailAuthProvider,
-  GoogleAuthProvider,
-  OAuthProvider,
-  onAuthStateChanged,
-  sendPasswordResetEmail,
-  setPersistence,
-  signInAnonymously,
-  signInWithCredential,
-  signInWithEmailAndPassword,
-  signInWithPopup,
-  signOut as firebaseSignOut,
-  linkWithCredential,
-  linkWithPopup,
-  type AuthCredential,
-  type User as FirebaseUser,
-} from "firebase/auth";
-import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
+import type { AuthCredential, User as FirebaseUser } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import {
   createContext,
@@ -105,9 +86,10 @@ function setupError(): unknown {
 }
 
 async function ensureUserProfile(user: FirebaseUser) {
-  const db = getFirebaseDb();
-  if (!db) return;
   try {
+    const db = await getFirebaseDb();
+    if (!db) return;
+    const { doc, getDoc, setDoc, serverTimestamp } = await import("firebase/firestore");
     const reference = doc(db, "users", user.uid);
     const existing = await getDoc(reference);
     if (existing.exists()) return;
@@ -135,69 +117,85 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
   const router = useRouter();
 
   useEffect(() => {
-    const auth = getFirebaseAuth();
-    if (!auth) {
-      let active = true;
-      try {
-        const signedIn = window.localStorage.getItem(DEMO_SESSION_KEY) === "1";
-        if (signedIn && active) setUser(demoUser());
-      } catch {
-        // Storage can be unavailable; the sign-in page still works.
-      }
-      setLoading(false);
-      return () => {
-        active = false;
-      };
-    }
-
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
     let timeoutId: ReturnType<typeof setTimeout> | undefined;
-    setLoading(true);
-    setError(null);
-    void setPersistence(auth, browserLocalPersistence).catch(() => undefined);
 
-    timeoutId = setTimeout(() => {
-      setLoading(false);
-      setError("Sign-in is taking longer than expected. Check your connection, then retry. Guest mode is still available.");
-    }, AUTH_INIT_TIMEOUT_MS);
+    async function start() {
+      const auth = await getFirebaseAuth();
+      if (cancelled) return;
 
-    const unsubscribe = onAuthStateChanged(
-      auth,
-      (nextUser) => {
-        if (timeoutId) clearTimeout(timeoutId);
-        if (nextUser) {
-          setUser(mapFirebaseUser(nextUser));
-          void ensureUserProfile(nextUser);
-        } else {
-          setUser(null);
+      if (!auth) {
+        try {
+          const signedIn = window.localStorage.getItem(DEMO_SESSION_KEY) === "1";
+          if (signedIn && !cancelled) setUser(demoUser());
+        } catch {
+          // Storage can be unavailable; the sign-in page still works.
         }
         setLoading(false);
-        setError(null);
-      },
-      (authError) => {
-        if (timeoutId) clearTimeout(timeoutId);
+        return;
+      }
+
+      const { browserLocalPersistence, onAuthStateChanged, setPersistence } = await import("firebase/auth");
+      if (cancelled) return;
+
+      setLoading(true);
+      setError(null);
+      void setPersistence(auth, browserLocalPersistence).catch(() => undefined);
+
+      timeoutId = setTimeout(() => {
         setLoading(false);
-        setError(toFriendlyAuthError(authError).message);
-      },
-    );
+        setError("Sign-in is taking longer than expected. Check your connection, then retry. Guest mode is still available.");
+      }, AUTH_INIT_TIMEOUT_MS);
+
+      unsubscribe = onAuthStateChanged(
+        auth,
+        (nextUser) => {
+          if (timeoutId) clearTimeout(timeoutId);
+          if (nextUser) {
+            setUser(mapFirebaseUser(nextUser));
+            void ensureUserProfile(nextUser);
+          } else {
+            setUser(null);
+          }
+          setLoading(false);
+          setError(null);
+        },
+        (authError) => {
+          if (timeoutId) clearTimeout(timeoutId);
+          setLoading(false);
+          setError(toFriendlyAuthError(authError).message);
+        },
+      );
+    }
+
+    void start().catch((initError: unknown) => {
+      if (cancelled) return;
+      setLoading(false);
+      setError(toFriendlyAuthError(initError).message);
+    });
 
     return () => {
+      cancelled = true;
       if (timeoutId) clearTimeout(timeoutId);
-      unsubscribe();
+      unsubscribe?.();
     };
   }, [attempt]);
 
   const retry = useCallback(() => setAttempt((current) => current + 1), []);
 
   const signIn = useCallback(async (email: string, password: string) => {
-    const auth = getFirebaseAuth();
+    const auth = await getFirebaseAuth();
     if (!auth) throw setupError();
+    const { signInWithEmailAndPassword } = await import("firebase/auth");
     const credential = await signInWithEmailAndPassword(auth, email.trim(), password);
     await ensureUserProfile(credential.user);
   }, []);
 
   const signUp = useCallback(async (email: string, password: string, displayName: string) => {
-    const auth = getFirebaseAuth();
+    const auth = await getFirebaseAuth();
     if (!auth) throw setupError();
+    const { createUserWithEmailAndPassword } = await import("firebase/auth");
     const credential = await createUserWithEmailAndPassword(auth, email.trim(), password);
     await ensureUserProfile(credential.user);
     if (displayName.trim()) {
@@ -212,8 +210,9 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
   }, []);
 
   const signInWithGoogle = useCallback(async () => {
-    const auth = getFirebaseAuth();
+    const auth = await getFirebaseAuth();
     if (!auth) throw setupError();
+    const { GoogleAuthProvider, signInWithPopup } = await import("firebase/auth");
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
     const credential = await signInWithPopup(auth, provider);
@@ -221,11 +220,12 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
   }, []);
 
   const signInWithApple = useCallback(async () => {
-    const auth = getFirebaseAuth();
+    const auth = await getFirebaseAuth();
     if (!auth) throw setupError();
     if (!APPLE_ENABLED) {
       throw Object.assign(new Error("Apple sign-in is turned off on this deployment."), { code: "auth/operation-not-allowed" });
     }
+    const { OAuthProvider, signInWithPopup } = await import("firebase/auth");
     const credential = await signInWithPopup(auth, new OAuthProvider("apple.com"));
     await ensureUserProfile(credential.user);
   }, []);
@@ -236,23 +236,26 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
       setUser(demoUser());
       return;
     }
-    const auth = getFirebaseAuth();
+    const auth = await getFirebaseAuth();
     if (!auth) throw setupError();
+    const { signInAnonymously } = await import("firebase/auth");
     const credential = await signInAnonymously(auth);
     guestUidBeforeUpgrade.current = credential.user.uid;
     await ensureUserProfile(credential.user);
   }, []);
 
   const resetPassword = useCallback(async (email: string) => {
-    const auth = getFirebaseAuth();
+    const auth = await getFirebaseAuth();
     if (!auth) throw setupError();
+    const { sendPasswordResetEmail } = await import("firebase/auth");
     await sendPasswordResetEmail(auth, email.trim());
   }, []);
 
   const upgradeGuestWithGoogle = useCallback(async () => {
-    const auth = getFirebaseAuth();
+    const auth = await getFirebaseAuth();
     if (!auth?.currentUser) throw setupError();
     guestUidBeforeUpgrade.current = auth.currentUser.uid;
+    const { GoogleAuthProvider, linkWithPopup } = await import("firebase/auth");
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
     try {
@@ -274,9 +277,10 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
   }, []);
 
   const upgradeGuestWithEmail = useCallback(async (email: string, password: string) => {
-    const auth = getFirebaseAuth();
+    const auth = await getFirebaseAuth();
     if (!auth?.currentUser) throw setupError();
     guestUidBeforeUpgrade.current = auth.currentUser.uid;
+    const { EmailAuthProvider, linkWithCredential } = await import("firebase/auth");
     const credential = EmailAuthProvider.credential(email.trim(), password);
     try {
       await linkWithCredential(auth.currentUser, credential);
@@ -298,9 +302,10 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
   }, []);
 
   const resolveConflictWithExisting = useCallback(async () => {
-    const auth = getFirebaseAuth();
+    const auth = await getFirebaseAuth();
     const credential = pendingCredential.current;
     if (!auth || !credential || !conflict) return;
+    const { signInWithCredential, signOut: firebaseSignOut } = await import("firebase/auth");
     const guestUid = conflict.guestUid;
     await firebaseSignOut(auth);
     const result = await signInWithCredential(auth, credential);
@@ -322,8 +327,11 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
       setUser(null);
       return;
     }
-    const auth = getFirebaseAuth();
-    if (auth) await firebaseSignOut(auth);
+    const auth = await getFirebaseAuth();
+    if (auth) {
+      const { signOut: firebaseSignOut } = await import("firebase/auth");
+      await firebaseSignOut(auth);
+    }
     setUser(null);
   }, []);
 

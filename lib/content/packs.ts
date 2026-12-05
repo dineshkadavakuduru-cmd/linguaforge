@@ -112,7 +112,9 @@ function toUnit(unit: CurriculumUnit): UnitView {
   const byId = new Map(unit.items.map((item) => [item.id, item]));
   const skills: Skill[] = unit.skills.map((skill) => ({
     id: skill.id,
-    title: skill.title,
+    // Skill titles repeat across units ("Key words"), so the unit title is part
+    // of the visible name anywhere a skill is listed on its own.
+    title: `${unit.title}: ${skill.title}`,
     level: unit.cefr,
     summary: skill.summary,
     unitId: unit.id,

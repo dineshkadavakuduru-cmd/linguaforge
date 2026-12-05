@@ -123,7 +123,7 @@ export function CourseClient({ lang }: { lang: string }) {
                   <div className="mt-2 h-1.5 max-w-sm overflow-hidden rounded-full bg-elevated">
                     <div
                       className={cn("h-full rounded-full", status === "completed" ? "bg-forest" : "bg-accent")}
-                      style={{ width: `${Math.max(2, Math.round(mastery * 100))}%` }}
+                      style={{ width: `${Math.round(mastery * 100)}%` }}
                     />
                   </div>
 
@@ -156,7 +156,7 @@ export function CourseClient({ lang }: { lang: string }) {
                       className={cn("btn h-11 px-4", status === "current" ? "btn-primary" : "btn-quiet border border-line")}
                     >
                       <BookOpen className="h-4 w-4" aria-hidden="true" />
-                      {status === "completed" ? "Practise again" : `Start ${nextSkill.title}`}
+                      {status === "completed" ? "Practise again" : "Start next lesson"}
                     </Link>
                     {status === "current" ? (
                       <Link href="/review" className="btn btn-ghost h-11 px-4">

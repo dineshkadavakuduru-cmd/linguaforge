@@ -72,16 +72,16 @@ export interface LearnerStats {
 export function learnerStats(state: LearnerState): LearnerStats {
   const words = new Set<string>();
   const phrases = new Set<string>();
+  const learned = new Set(state.learnedItemIds ?? []);
   let unitsCompleted = 0;
 
   for (const lang of state.settings.activeLanguages) {
     for (const entry of unitProgress(state, lang)) {
       if (entry.status === "completed") unitsCompleted += 1;
       for (const skill of entry.unit.skills) {
-        const progress = state.progress[progressKey(lang, skill.id)];
-        if (!progress || progress.mastery <= 0) continue;
         for (const phrase of skill.phrases) {
           const key = phrase.itemId ?? `${lang}:${phrase.target}`;
+          if (!learned.has(key)) continue;
           if (phrase.kind === "word") words.add(key);
           else phrases.add(key);
         }

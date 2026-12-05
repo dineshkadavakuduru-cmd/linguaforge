@@ -20,6 +20,8 @@ export interface Exercise {
   id: string;
   lang: LanguageId;
   skillId: string;
+  /** Static curriculum items actually tested, never distractors. */
+  itemIds?: string[];
   kind: ExerciseKind;
   prompt: string;
   detail?: string;
@@ -276,7 +278,13 @@ export function buildSession(options: {
       exercises.push(makeChoice(pack, skill, phrase, random, index));
     }
   }
-  return exercises;
+  return exercises.map((exercise, index) => ({
+    ...exercise,
+    itemIds: exercise.kind === "match"
+      ? phrases.filter((phrase) => exercise.pairs?.some((pair) => pair.target === phrase.target))
+          .flatMap((phrase) => phrase.itemId ? [phrase.itemId] : [])
+      : phrases[index % phrases.length].itemId ? [phrases[index % phrases.length].itemId!] : [],
+  }));
 }
 
 /** One-shot exercise for the landing hero. Fixed seed so server and client agree. */

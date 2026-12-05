@@ -1,6 +1,5 @@
 "use client";
 
-import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { getFirebaseDb } from "@/lib/firebase/client";
@@ -27,7 +26,7 @@ interface LearnerContextValue {
   ready: boolean;
   syncing: "idle" | "syncing" | "synced" | "error";
   isGuest: boolean;
-  recordAnswer: (exercise: Pick<Exercise, "lang" | "skillId">, correct: boolean, responseTimeMs: number) => void;
+  recordAnswer: (exercise: Pick<Exercise, "lang" | "skillId" | "itemIds">, correct: boolean, responseTimeMs: number) => void;
   finishLesson: (secondsSpent?: number) => void;
   updateSettings: (settings: Partial<LearnerSettings>) => void;
   toggleLanguage: (lang: LanguageId) => void;
@@ -80,12 +79,10 @@ export function LearnerProvider({ children }: Readonly<{ children: React.ReactNo
         if (active) setReady(true);
         return;
       }
-      const db = getFirebaseDb();
-      if (!db) {
-        if (active) setReady(true);
-        return;
-      }
       try {
+        const db = await getFirebaseDb();
+        if (!db) return;
+        const { doc, getDoc } = await import("firebase/firestore");
         const snapshot = await getDoc(doc(db, "users", activeUser.uid));
         const cloud = sanitizeState(snapshot.data()?.learner);
         if (active && cloud) {
@@ -120,22 +117,34 @@ export function LearnerProvider({ children }: Readonly<{ children: React.ReactNo
       setSyncing("idle");
       return;
     }
-    const db = getFirebaseDb();
-    if (!db) return;
-    setSyncing("syncing");
-    const timeout = setTimeout(() => {
-      void setDoc(
-        doc(db, "users", user.uid),
-        { learner: state, updatedAt: serverTimestamp() },
-        { merge: true },
-      )
-        .then(() => setSyncing("synced"))
-        .catch(() => setSyncing("error"));
-    }, 1200);
-    return () => clearTimeout(timeout);
+    let cancelled = false;
+    let timeout: ReturnType<typeof setTimeout> | undefined;
+    void (async () => {
+      const db = await getFirebaseDb();
+      if (!db || cancelled) return;
+      setSyncing("syncing");
+      timeout = setTimeout(() => {
+        void import("firebase/firestore")
+          .then(({ doc, setDoc, serverTimestamp }) =>
+            setDoc(
+              doc(db, "users", user.uid),
+              { learner: state, updatedAt: serverTimestamp() },
+              { merge: true },
+            ),
+          )
+          .then(() => setSyncing("synced"))
+          .catch(() => setSyncing("error"));
+      }, 1200);
+    })().catch(() => {
+      if (!cancelled) setSyncing("error");
+    });
+    return () => {
+      cancelled = true;
+      if (timeout) clearTimeout(timeout);
+    };
   }, [state, ready, user]);
 
-  const recordAnswer = useCallback((exercise: Pick<Exercise, "lang" | "skillId">, correct: boolean, responseTimeMs: number) => {
+  const recordAnswer = useCallback((exercise: Pick<Exercise, "lang" | "skillId" | "itemIds">, correct: boolean, responseTimeMs: number) => {
     setState((current) => applyAnswer(current, exercise, correct, responseTimeMs).state);
   }, []);
 

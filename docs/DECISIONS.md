@@ -3,6 +3,57 @@
 Newest first. Each entry records a decision made autonomously, with the reason and the alternative
 that was rejected.
 
+## 2026-12-05 — Round 2 closeout: measured progress, not inferred achievement
+
+**Decision:** Persist `learnedItemIds`, populated only by correctly answered exercise
+items (matching records its tested pairs, never distractors). Count unique known word
+and phrase ids on Progress. Old saves start with no item history rather than inferring
+that all eight words were learned from one answer. Merge unions the item ids.
+
+**Decision:** Unit mastery is an accuracy-weighted successful-answer score, separate
+from the FSRS schedule. FSRS repetitions include failures; using repetitions as mastery
+allowed 20 wrong answers to reach 98%. A regression test now requires zero mastery for
+that case. FSRS still schedules each skill independently.
+
+**Decision:** Handle missing/throwing Web Speech engines and rejected lazy Firebase
+imports explicitly. Keep Firebase lazy and remove the unused MotionProvider; no
+Firebase module is required for local guest practice.
+
+**Decision:** Give the original curriculum text an explicit CC BY 4.0 grant in
+`CREDITS.md` and `/credits`, as requested for openly reusable course material.
+Every item remains `needs-native-review`; generated romaji and CEFR tags are not
+native-speaker certification. The ranks are editorial introduction order, not
+empirically measured corpus-frequency ranks.
+
+**Rejected:** Whole-skill vocabulary estimates labelled as learned words; fabricated
+mastery in an E2E; silently treating an SDK loading error as permanent loading.
+
+## 2026-12-05 — Phase E scope and security limits
+
+**Decision:** Keep the existing Field Notes intro and lazy Three.js field; defer the
+optional new cinematic treatment. A failed `content-visibility` experiment was removed
+because it blanked full-page captures. Do not present warm-run scores as guaranteed
+90+ mobile performance; retain three final-build Lighthouse runs including low scores.
+
+**Decision:** Use the separate correct-answer full-unit browser test for completion,
+and the existing low-accuracy guest smoke for recovery/flow. The full-unit test also
+answers all six placement questions and checks the saved starting unit.
+
+**Decision:** Apply non-major `npm audit fix` updates, not `--force`. Major Next,
+Firebase and Zod migrations conflict with this task's no-stack-migration rule and
+remain an explicit release blocker. Add Puppeteer Core as a dev-only dependency for
+the reproducible Lighthouse user flow; no runtime service or key is added.
+
+**Decision:** Deny direct client writes to `/flags`; reports must go through the
+authenticated, quota-limited `/api/flag` Admin path. Previously Firestore writes could
+bypass that route's quota. Owner must deploy the rules; local static tests are not a
+live Firebase authorization test.
+
+**Review limits:** Both delegated code reviewers failed at the provider quota.
+Local source review replaces neither an independent review nor a full security audit.
+The security skill's OS-isolated exploit sandbox is unavailable; no exploit testing
+or complete-security-coverage claim is made. Details in `docs/ROUND2-REVIEW.md`.
+
 ## 2026-12-04 — Colour tokens expose RGB channels so opacity modifiers actually work
 
 **Decision:** Every theme token is defined twice: `--ink-rgb: 23 26 22` for Tailwind and

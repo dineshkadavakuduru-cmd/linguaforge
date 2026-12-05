@@ -49,6 +49,7 @@ export default function CreditsPage() {
             definitions, textbook pages or other third-party corpus text were copied in.
           </p>
           <ul className="mt-4 grid list-disc gap-2 pl-5 text-sm leading-6 text-muted">
+            <li>Original curriculum: <a href="https://creativecommons.org/licenses/by/4.0/" className="font-bold underline">CC BY 4.0</a>. Attribute “LinguaForge curriculum contributors”, link to these credits, and indicate changes.</li>
             <li>Source of truth: <code className="rounded-xs bg-elevated px-1.5 py-0.5">content/source/*.txt</code></li>
             <li>Compiled output: <code className="rounded-xs bg-elevated px-1.5 py-0.5">content/curriculum/*.json</code></li>
             <li>Validation: <code className="rounded-xs bg-elevated px-1.5 py-0.5">npm run content:check</code></li>

@@ -11,7 +11,8 @@ import { useLearner } from "@/components/providers/LearnerProvider";
 import { PageSkeleton } from "@/components/ui/PageSkeleton";
 import { getPack } from "@/lib/content/packs";
 import { addDays, computeStreak, todayKey } from "@/lib/learner/state";
-import { formatDuration, learnerStats, unitProgress } from "@/lib/learner/units";import { cn } from "@/lib/utils";
+import { formatDuration, learnerStats, unitProgress } from "@/lib/learner/units";
+import { cn } from "@/lib/utils";
 
 function streakGrid(activeDays: string[]) {
   const today = todayKey();
@@ -97,7 +98,7 @@ export function ProgressClient() {
             </div>
             <CalendarDays className="h-5 w-5 text-muted" aria-hidden="true" />
           </div>
-          <div className="mt-5 grid grid-cols-7 gap-1.5" role="img" aria-label={`${state.activeDays.length} active days in the last eight weeks`}>
+          <div className="mt-5 grid grid-cols-7 gap-1.5" role="img" aria-label={`${days.filter((day) => day.active).length} active days in the last eight weeks`}>
             {days.map((day) => (
               <span
                 key={day.date}
@@ -130,7 +131,7 @@ export function ProgressClient() {
                     <span className="tabular text-xs font-semibold text-muted">{completed}/{total} units</span>
                   </div>
                   <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-elevated">
-                    <div className="h-full rounded-full bg-forest" style={{ width: `${Math.max(2, Math.round((completed / Math.max(1, total)) * 100))}%` }} />
+                    <div className="h-full rounded-full bg-forest" style={{ width: `${Math.round((completed / Math.max(1, total)) * 100)}%` }} />
                   </div>
                   <p className="mt-2 text-xs text-muted">
                     {started} of {total} units started · {stats.phrasesLearned > 0 ? `${stats.wordsLearned} words and ${stats.phrasesLearned} phrases met across active courses` : "No phrases met yet"}
@@ -150,8 +151,9 @@ export function ProgressClient() {
           <div>
             <h2 className="font-display text-2xl font-semibold">What counts</h2>
             <p className="mt-1 max-w-[70ch] text-sm leading-6 text-muted">
-              “Words learned” counts unique vocabulary items from skills you have answered, not
-              page views. Time is measured inside a lesson and rounded to the nearest minute here.
+              “Words learned” counts unique vocabulary items you answered correctly, not whole skills or
+              page views. Older saves without item history start at zero. Accuracy includes all practice
+              answers. Time is measured inside completed lessons.
             </p>
           </div>
           <div className="flex items-center gap-2 text-sm font-semibold text-muted">

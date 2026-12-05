@@ -42,11 +42,10 @@ service cloud.firestore {
       allow write: if false;
     }
 
-    // Learner reports are write-only for the reporter; only the owner can create
-    // one, nobody can read them back from the client.
+    // Reports go through /api/flag, which verifies the token and applies quotas.
+    // Admin SDK writes bypass these rules; direct client writes must not bypass quotas.
     match /flags/{flagId} {
-      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
-      allow read, update, delete: if false;
+      allow read, write: if false;
     }
   }
 }

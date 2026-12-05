@@ -3,7 +3,6 @@ import { Fraunces, Manrope } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import { LearnerProvider } from "@/components/providers/LearnerProvider";
-import { MotionProvider } from "@/components/providers/MotionProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { PwaRegister } from "@/components/providers/PwaRegister";
 import "./globals.css";
@@ -79,9 +78,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </a>
         <AuthProvider>
           <LearnerProvider>
-            <ThemeProvider>
-              <MotionProvider>{children}</MotionProvider>
-            </ThemeProvider>
+            <ThemeProvider>{children}</ThemeProvider>
           </LearnerProvider>
         </AuthProvider>
         <PwaRegister />

@@ -84,7 +84,7 @@ function LiveExercise() {
   const [picked, setPicked] = useState<string | null>(null);
   const [audioOff, setAudioOff] = useState(false);
   const exercise = useMemo<Exercise | undefined>(
-    () => buildSession({ lang: "es", skillId: "greetings", seed: 7 + round * 13, size: 1 })[0],
+    () => buildSession({ lang: "es", skillId: "u01-core", seed: 7 + round * 13, size: 1 })[0],
     [round],
   );
 
@@ -219,7 +219,7 @@ const faqs = [
   {
     question: "Which languages are available?",
     answer:
-      "Spanish, Japanese, French, and German at A1, with four skills each: greetings, core verbs and particles, and numbers or articles. Every phrase is hand-authored with a short explanation rather than machine-translated filler.",
+      "Spanish, Japanese, French, and German, from A1 into A2: 18 units each, 306 checked items per language, with a core vocabulary skill and a real-use skill in every unit. Every item is authored for this project with a short explanation rather than machine-translated filler.",
   },
   {
     question: "How is this different from Duolingo?",

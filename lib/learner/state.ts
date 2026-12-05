@@ -71,6 +71,8 @@ export interface LearnerState {
   freezes: number;
   activeDays: string[];
   progress: Record<string, SkillProgress>;
+  /** Unique static items answered correctly. Older saves start empty, not guessed. */
+  learnedItemIds?: string[];
   lessonsCompleted: number;
   /** Seconds spent inside lesson screens. Local only; never sent to analytics. */
   timeSpentSeconds: number;
@@ -106,6 +108,7 @@ export function createInitialState(now = new Date()): LearnerState {
     freezes: 0,
     activeDays: [],
     progress: {},
+    learnedItemIds: [],
     lessonsCompleted: 0,
     timeSpentSeconds: 0,
     firstLessonAt: null,
@@ -183,7 +186,7 @@ const correctXp = 10;
  */
 export function applyAnswer(
   state: LearnerState,
-  exercise: Pick<Exercise, "lang" | "skillId">,
+  exercise: Pick<Exercise, "lang" | "skillId" | "itemIds">,
   correct: boolean,
   responseTimeMs: number,
   now = new Date(),
@@ -194,14 +197,18 @@ export function applyAnswer(
   const rating = correct ? (responseTimeMs < 3_500 ? Rating.Easy : responseTimeMs > 10_000 ? Rating.Hard : Rating.Good) : Rating.Again;
   const scheduler = fsrs({ enable_fuzz: false });
   const nextCard = scheduler.repeat(priorCard, now)[rating].card;
-  const mastery = Math.max(0, Math.min(0.98, nextCard.reps * 0.12 - nextCard.lapses * 0.06));
+  const attempts = (existing?.attempts ?? 0) + 1;
+  const correctAnswers = (existing?.correct ?? 0) + (correct ? 1 : 0);
+  // FSRS repetitions include failures. Unlocking a unit must reflect successful
+  // retrieval, not merely pressing Continue repeatedly.
+  const mastery = Math.min(0.98, correctAnswers * 0.12) * (correctAnswers / attempts);
   const progress: SkillProgress = {
     lang: exercise.lang as LanguageId,
     skillId: exercise.skillId,
     card: serializeCard(nextCard),
     mastery,
-    attempts: (existing?.attempts ?? 0) + 1,
-    correct: (existing?.correct ?? 0) + (correct ? 1 : 0),
+    attempts,
+    correct: correctAnswers,
     lastReviewedAt: now.toISOString(),
     firstSeenAt: existing?.firstSeenAt ?? now.toISOString(),
   };
@@ -222,6 +229,9 @@ export function applyAnswer(
       ...state,
       xp: state.xp + xpEarned,
       progress: { ...state.progress, [key]: progress },
+      learnedItemIds: correct
+        ? Array.from(new Set([...(state.learnedItemIds ?? []), ...(exercise.itemIds ?? [])]))
+        : state.learnedItemIds ?? [],
       daily: nextDaily,
       activeDays,
       savedAt: now.toISOString(),
@@ -368,6 +378,7 @@ export function mergeStates(current: LearnerState, incoming: LearnerState, now =
       onboardingComplete: incoming.settings.onboardingComplete || current.settings.onboardingComplete,
     },
     progress,
+    learnedItemIds: Array.from(new Set([...(incoming.learnedItemIds ?? []), ...(current.learnedItemIds ?? [])])),
     xp: Math.max(incoming.xp, current.xp),
     freezes: Math.max(incoming.freezes, current.freezes),
     lessonsCompleted: Math.max(incoming.lessonsCompleted, current.lessonsCompleted),
@@ -406,6 +417,9 @@ export function sanitizeState(value: unknown): LearnerState | null {
       activeLanguages: validLanguages.length > 0 ? validLanguages : ["es"],
     },
     progress: migrateLegacyProgress(rawProgress),
+    learnedItemIds: Array.isArray(candidate.learnedItemIds)
+      ? Array.from(new Set(candidate.learnedItemIds.filter((id) => typeof id === "string" && id.length < 100)))
+      : [],
     activeDays: Array.isArray(candidate.activeDays) ? candidate.activeDays.filter((day) => typeof day === "string") : [],
     daily: candidate.daily && typeof candidate.daily === "object" ? candidate.daily : createInitialState().daily,
   };
