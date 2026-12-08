@@ -1,0 +1,899 @@
+{
+  "generatedBy": "npm run content:generate",
+  "corpusSize": 1152,
+  "languages": {
+    "es": {
+      "sample": {
+        "target": "noches"
+      },
+      "skills": [
+        {
+          "id": "u01-core",
+          "title": "First hellos: Key words",
+          "level": "A1",
+          "unitId": "u01"
+        },
+        {
+          "id": "u01-use",
+          "title": "First hellos: In use",
+          "level": "A1",
+          "unitId": "u01"
+        },
+        {
+          "id": "u02-core",
+          "title": "Names and origins: Key words",
+          "level": "A1",
+          "unitId": "u02"
+        },
+        {
+          "id": "u02-use",
+          "title": "Names and origins: In use",
+          "level": "A1",
+          "unitId": "u02"
+        },
+        {
+          "id": "u03-core",
+          "title": "Family and people: Key words",
+          "level": "A1",
+          "unitId": "u03"
+        },
+        {
+          "id": "u03-use",
+          "title": "Family and people: In use",
+          "level": "A1",
+          "unitId": "u03"
+        },
+        {
+          "id": "u04-core",
+          "title": "Numbers and prices: Key words",
+          "level": "A1",
+          "unitId": "u04"
+        },
+        {
+          "id": "u04-use",
+          "title": "Numbers and prices: In use",
+          "level": "A1",
+          "unitId": "u04"
+        },
+        {
+          "id": "u05-core",
+          "title": "Café and food: Key words",
+          "level": "A1",
+          "unitId": "u05"
+        },
+        {
+          "id": "u05-use",
+          "title": "Café and food: In use",
+          "level": "A1",
+          "unitId": "u05"
+        },
+        {
+          "id": "u06-core",
+          "title": "Days and time: Key words",
+          "level": "A1",
+          "unitId": "u06"
+        },
+        {
+          "id": "u06-use",
+          "title": "Days and time: In use",
+          "level": "A1",
+          "unitId": "u06"
+        },
+        {
+          "id": "u07-core",
+          "title": "Town and directions: Key words",
+          "level": "A1",
+          "unitId": "u07"
+        },
+        {
+          "id": "u07-use",
+          "title": "Town and directions: In use",
+          "level": "A1",
+          "unitId": "u07"
+        },
+        {
+          "id": "u08-core",
+          "title": "Daily routine: Key words",
+          "level": "A1",
+          "unitId": "u08"
+        },
+        {
+          "id": "u08-use",
+          "title": "Daily routine: In use",
+          "level": "A1",
+          "unitId": "u08"
+        },
+        {
+          "id": "u09-core",
+          "title": "Weather and clothes: Key words",
+          "level": "A1",
+          "unitId": "u09"
+        },
+        {
+          "id": "u09-use",
+          "title": "Weather and clothes: In use",
+          "level": "A1",
+          "unitId": "u09"
+        },
+        {
+          "id": "u10-core",
+          "title": "Travel and tickets: Key words",
+          "level": "A1",
+          "unitId": "u10"
+        },
+        {
+          "id": "u10-use",
+          "title": "Travel and tickets: In use",
+          "level": "A1",
+          "unitId": "u10"
+        },
+        {
+          "id": "u11-core",
+          "title": "Past weekend: Key words",
+          "level": "A2",
+          "unitId": "u11"
+        },
+        {
+          "id": "u11-use",
+          "title": "Past weekend: In use",
+          "level": "A2",
+          "unitId": "u11"
+        },
+        {
+          "id": "u12-core",
+          "title": "Health and pharmacy: Key words",
+          "level": "A2",
+          "unitId": "u12"
+        },
+        {
+          "id": "u12-use",
+          "title": "Health and pharmacy: In use",
+          "level": "A2",
+          "unitId": "u12"
+        },
+        {
+          "id": "u13-core",
+          "title": "Work and study: Key words",
+          "level": "A2",
+          "unitId": "u13"
+        },
+        {
+          "id": "u13-use",
+          "title": "Work and study: In use",
+          "level": "A2",
+          "unitId": "u13"
+        },
+        {
+          "id": "u14-core",
+          "title": "Home and chores: Key words",
+          "level": "A2",
+          "unitId": "u14"
+        },
+        {
+          "id": "u14-use",
+          "title": "Home and chores: In use",
+          "level": "A2",
+          "unitId": "u14"
+        },
+        {
+          "id": "u15-core",
+          "title": "Opinions and feelings: Key words",
+          "level": "A2",
+          "unitId": "u15"
+        },
+        {
+          "id": "u15-use",
+          "title": "Opinions and feelings: In use",
+          "level": "A2",
+          "unitId": "u15"
+        },
+        {
+          "id": "u16-core",
+          "title": "Invitations and plans: Key words",
+          "level": "A2",
+          "unitId": "u16"
+        },
+        {
+          "id": "u16-use",
+          "title": "Invitations and plans: In use",
+          "level": "A2",
+          "unitId": "u16"
+        },
+        {
+          "id": "u17-core",
+          "title": "Clothes and shopping: Key words",
+          "level": "A2",
+          "unitId": "u17"
+        },
+        {
+          "id": "u17-use",
+          "title": "Clothes and shopping: In use",
+          "level": "A2",
+          "unitId": "u17"
+        },
+        {
+          "id": "u18-core",
+          "title": "Telling a story: Key words",
+          "level": "A2",
+          "unitId": "u18"
+        },
+        {
+          "id": "u18-use",
+          "title": "Telling a story: In use",
+          "level": "A2",
+          "unitId": "u18"
+        }
+      ]
+    },
+    "ja": {
+      "sample": {
+        "target": "さようなら",
+        "romanization": "sayounara"
+      },
+      "skills": [
+        {
+          "id": "u01-core",
+          "title": "First hellos: Key words",
+          "level": "A1",
+          "unitId": "u01"
+        },
+        {
+          "id": "u01-use",
+          "title": "First hellos: In use",
+          "level": "A1",
+          "unitId": "u01"
+        },
+        {
+          "id": "u02-core",
+          "title": "Names and origins: Key words",
+          "level": "A1",
+          "unitId": "u02"
+        },
+        {
+          "id": "u02-use",
+          "title": "Names and origins: In use",
+          "level": "A1",
+          "unitId": "u02"
+        },
+        {
+          "id": "u03-core",
+          "title": "Family and people: Key words",
+          "level": "A1",
+          "unitId": "u03"
+        },
+        {
+          "id": "u03-use",
+          "title": "Family and people: In use",
+          "level": "A1",
+          "unitId": "u03"
+        },
+        {
+          "id": "u04-core",
+          "title": "Numbers and prices: Key words",
+          "level": "A1",
+          "unitId": "u04"
+        },
+        {
+          "id": "u04-use",
+          "title": "Numbers and prices: In use",
+          "level": "A1",
+          "unitId": "u04"
+        },
+        {
+          "id": "u05-core",
+          "title": "Café and food: Key words",
+          "level": "A1",
+          "unitId": "u05"
+        },
+        {
+          "id": "u05-use",
+          "title": "Café and food: In use",
+          "level": "A1",
+          "unitId": "u05"
+        },
+        {
+          "id": "u06-core",
+          "title": "Days and time: Key words",
+          "level": "A1",
+          "unitId": "u06"
+        },
+        {
+          "id": "u06-use",
+          "title": "Days and time: In use",
+          "level": "A1",
+          "unitId": "u06"
+        },
+        {
+          "id": "u07-core",
+          "title": "Town and directions: Key words",
+          "level": "A1",
+          "unitId": "u07"
+        },
+        {
+          "id": "u07-use",
+          "title": "Town and directions: In use",
+          "level": "A1",
+          "unitId": "u07"
+        },
+        {
+          "id": "u08-core",
+          "title": "Daily routine: Key words",
+          "level": "A1",
+          "unitId": "u08"
+        },
+        {
+          "id": "u08-use",
+          "title": "Daily routine: In use",
+          "level": "A1",
+          "unitId": "u08"
+        },
+        {
+          "id": "u09-core",
+          "title": "Weather and clothes: Key words",
+          "level": "A1",
+          "unitId": "u09"
+        },
+        {
+          "id": "u09-use",
+          "title": "Weather and clothes: In use",
+          "level": "A1",
+          "unitId": "u09"
+        },
+        {
+          "id": "u10-core",
+          "title": "Travel and tickets: Key words",
+          "level": "A1",
+          "unitId": "u10"
+        },
+        {
+          "id": "u10-use",
+          "title": "Travel and tickets: In use",
+          "level": "A1",
+          "unitId": "u10"
+        },
+        {
+          "id": "u11-core",
+          "title": "Past weekend: Key words",
+          "level": "A2",
+          "unitId": "u11"
+        },
+        {
+          "id": "u11-use",
+          "title": "Past weekend: In use",
+          "level": "A2",
+          "unitId": "u11"
+        },
+        {
+          "id": "u12-core",
+          "title": "Health and pharmacy: Key words",
+          "level": "A2",
+          "unitId": "u12"
+        },
+        {
+          "id": "u12-use",
+          "title": "Health and pharmacy: In use",
+          "level": "A2",
+          "unitId": "u12"
+        },
+        {
+          "id": "u13-core",
+          "title": "Work and study: Key words",
+          "level": "A2",
+          "unitId": "u13"
+        },
+        {
+          "id": "u13-use",
+          "title": "Work and study: In use",
+          "level": "A2",
+          "unitId": "u13"
+        },
+        {
+          "id": "u14-core",
+          "title": "Home and chores: Key words",
+          "level": "A2",
+          "unitId": "u14"
+        },
+        {
+          "id": "u14-use",
+          "title": "Home and chores: In use",
+          "level": "A2",
+          "unitId": "u14"
+        },
+        {
+          "id": "u15-core",
+          "title": "Opinions and feelings: Key words",
+          "level": "A2",
+          "unitId": "u15"
+        },
+        {
+          "id": "u15-use",
+          "title": "Opinions and feelings: In use",
+          "level": "A2",
+          "unitId": "u15"
+        },
+        {
+          "id": "u16-core",
+          "title": "Invitations and plans: Key words",
+          "level": "A2",
+          "unitId": "u16"
+        },
+        {
+          "id": "u16-use",
+          "title": "Invitations and plans: In use",
+          "level": "A2",
+          "unitId": "u16"
+        },
+        {
+          "id": "u17-core",
+          "title": "Clothes and shopping: Key words",
+          "level": "A2",
+          "unitId": "u17"
+        },
+        {
+          "id": "u17-use",
+          "title": "Clothes and shopping: In use",
+          "level": "A2",
+          "unitId": "u17"
+        },
+        {
+          "id": "u18-core",
+          "title": "Telling a story: Key words",
+          "level": "A2",
+          "unitId": "u18"
+        },
+        {
+          "id": "u18-use",
+          "title": "Telling a story: In use",
+          "level": "A2",
+          "unitId": "u18"
+        }
+      ]
+    },
+    "fr": {
+      "sample": {
+        "target": "revoir"
+      },
+      "skills": [
+        {
+          "id": "u01-core",
+          "title": "First hellos: Key words",
+          "level": "A1",
+          "unitId": "u01"
+        },
+        {
+          "id": "u01-use",
+          "title": "First hellos: In use",
+          "level": "A1",
+          "unitId": "u01"
+        },
+        {
+          "id": "u02-core",
+          "title": "Names and origins: Key words",
+          "level": "A1",
+          "unitId": "u02"
+        },
+        {
+          "id": "u02-use",
+          "title": "Names and origins: In use",
+          "level": "A1",
+          "unitId": "u02"
+        },
+        {
+          "id": "u03-core",
+          "title": "Family and people: Key words",
+          "level": "A1",
+          "unitId": "u03"
+        },
+        {
+          "id": "u03-use",
+          "title": "Family and people: In use",
+          "level": "A1",
+          "unitId": "u03"
+        },
+        {
+          "id": "u04-core",
+          "title": "Numbers and prices: Key words",
+          "level": "A1",
+          "unitId": "u04"
+        },
+        {
+          "id": "u04-use",
+          "title": "Numbers and prices: In use",
+          "level": "A1",
+          "unitId": "u04"
+        },
+        {
+          "id": "u05-core",
+          "title": "Café and food: Key words",
+          "level": "A1",
+          "unitId": "u05"
+        },
+        {
+          "id": "u05-use",
+          "title": "Café and food: In use",
+          "level": "A1",
+          "unitId": "u05"
+        },
+        {
+          "id": "u06-core",
+          "title": "Days and time: Key words",
+          "level": "A1",
+          "unitId": "u06"
+        },
+        {
+          "id": "u06-use",
+          "title": "Days and time: In use",
+          "level": "A1",
+          "unitId": "u06"
+        },
+        {
+          "id": "u07-core",
+          "title": "Town and directions: Key words",
+          "level": "A1",
+          "unitId": "u07"
+        },
+        {
+          "id": "u07-use",
+          "title": "Town and directions: In use",
+          "level": "A1",
+          "unitId": "u07"
+        },
+        {
+          "id": "u08-core",
+          "title": "Daily routine: Key words",
+          "level": "A1",
+          "unitId": "u08"
+        },
+        {
+          "id": "u08-use",
+          "title": "Daily routine: In use",
+          "level": "A1",
+          "unitId": "u08"
+        },
+        {
+          "id": "u09-core",
+          "title": "Weather and clothes: Key words",
+          "level": "A1",
+          "unitId": "u09"
+        },
+        {
+          "id": "u09-use",
+          "title": "Weather and clothes: In use",
+          "level": "A1",
+          "unitId": "u09"
+        },
+        {
+          "id": "u10-core",
+          "title": "Travel and tickets: Key words",
+          "level": "A1",
+          "unitId": "u10"
+        },
+        {
+          "id": "u10-use",
+          "title": "Travel and tickets: In use",
+          "level": "A1",
+          "unitId": "u10"
+        },
+        {
+          "id": "u11-core",
+          "title": "Past weekend: Key words",
+          "level": "A2",
+          "unitId": "u11"
+        },
+        {
+          "id": "u11-use",
+          "title": "Past weekend: In use",
+          "level": "A2",
+          "unitId": "u11"
+        },
+        {
+          "id": "u12-core",
+          "title": "Health and pharmacy: Key words",
+          "level": "A2",
+          "unitId": "u12"
+        },
+        {
+          "id": "u12-use",
+          "title": "Health and pharmacy: In use",
+          "level": "A2",
+          "unitId": "u12"
+        },
+        {
+          "id": "u13-core",
+          "title": "Work and study: Key words",
+          "level": "A2",
+          "unitId": "u13"
+        },
+        {
+          "id": "u13-use",
+          "title": "Work and study: In use",
+          "level": "A2",
+          "unitId": "u13"
+        },
+        {
+          "id": "u14-core",
+          "title": "Home and chores: Key words",
+          "level": "A2",
+          "unitId": "u14"
+        },
+        {
+          "id": "u14-use",
+          "title": "Home and chores: In use",
+          "level": "A2",
+          "unitId": "u14"
+        },
+        {
+          "id": "u15-core",
+          "title": "Opinions and feelings: Key words",
+          "level": "A2",
+          "unitId": "u15"
+        },
+        {
+          "id": "u15-use",
+          "title": "Opinions and feelings: In use",
+          "level": "A2",
+          "unitId": "u15"
+        },
+        {
+          "id": "u16-core",
+          "title": "Invitations and plans: Key words",
+          "level": "A2",
+          "unitId": "u16"
+        },
+        {
+          "id": "u16-use",
+          "title": "Invitations and plans: In use",
+          "level": "A2",
+          "unitId": "u16"
+        },
+        {
+          "id": "u17-core",
+          "title": "Clothes and shopping: Key words",
+          "level": "A2",
+          "unitId": "u17"
+        },
+        {
+          "id": "u17-use",
+          "title": "Clothes and shopping: In use",
+          "level": "A2",
+          "unitId": "u17"
+        },
+        {
+          "id": "u18-core",
+          "title": "Telling a story: Key words",
+          "level": "A2",
+          "unitId": "u18"
+        },
+        {
+          "id": "u18-use",
+          "title": "Telling a story: In use",
+          "level": "A2",
+          "unitId": "u18"
+        }
+      ]
+    },
+    "de": {
+      "sample": {
+        "target": "nacht"
+      },
+      "skills": [
+        {
+          "id": "u01-core",
+          "title": "First hellos: Key words",
+          "level": "A1",
+          "unitId": "u01"
+        },
+        {
+          "id": "u01-use",
+          "title": "First hellos: In use",
+          "level": "A1",
+          "unitId": "u01"
+        },
+        {
+          "id": "u02-core",
+          "title": "Names and origins: Key words",
+          "level": "A1",
+          "unitId": "u02"
+        },
+        {
+          "id": "u02-use",
+          "title": "Names and origins: In use",
+          "level": "A1",
+          "unitId": "u02"
+        },
+        {
+          "id": "u03-core",
+          "title": "Family and people: Key words",
+          "level": "A1",
+          "unitId": "u03"
+        },
+        {
+          "id": "u03-use",
+          "title": "Family and people: In use",
+          "level": "A1",
+          "unitId": "u03"
+        },
+        {
+          "id": "u04-core",
+          "title": "Numbers and prices: Key words",
+          "level": "A1",
+          "unitId": "u04"
+        },
+        {
+          "id": "u04-use",
+          "title": "Numbers and prices: In use",
+          "level": "A1",
+          "unitId": "u04"
+        },
+        {
+          "id": "u05-core",
+          "title": "Café and food: Key words",
+          "level": "A1",
+          "unitId": "u05"
+        },
+        {
+          "id": "u05-use",
+          "title": "Café and food: In use",
+          "level": "A1",
+          "unitId": "u05"
+        },
+        {
+          "id": "u06-core",
+          "title": "Days and time: Key words",
+          "level": "A1",
+          "unitId": "u06"
+        },
+        {
+          "id": "u06-use",
+          "title": "Days and time: In use",
+          "level": "A1",
+          "unitId": "u06"
+        },
+        {
+          "id": "u07-core",
+          "title": "Town and directions: Key words",
+          "level": "A1",
+          "unitId": "u07"
+        },
+        {
+          "id": "u07-use",
+          "title": "Town and directions: In use",
+          "level": "A1",
+          "unitId": "u07"
+        },
+        {
+          "id": "u08-core",
+          "title": "Daily routine: Key words",
+          "level": "A1",
+          "unitId": "u08"
+        },
+        {
+          "id": "u08-use",
+          "title": "Daily routine: In use",
+          "level": "A1",
+          "unitId": "u08"
+        },
+        {
+          "id": "u09-core",
+          "title": "Weather and clothes: Key words",
+          "level": "A1",
+          "unitId": "u09"
+        },
+        {
+          "id": "u09-use",
+          "title": "Weather and clothes: In use",
+          "level": "A1",
+          "unitId": "u09"
+        },
+        {
+          "id": "u10-core",
+          "title": "Travel and tickets: Key words",
+          "level": "A1",
+          "unitId": "u10"
+        },
+        {
+          "id": "u10-use",
+          "title": "Travel and tickets: In use",
+          "level": "A1",
+          "unitId": "u10"
+        },
+        {
+          "id": "u11-core",
+          "title": "Past weekend: Key words",
+          "level": "A2",
+          "unitId": "u11"
+        },
+        {
+          "id": "u11-use",
+          "title": "Past weekend: In use",
+          "level": "A2",
+          "unitId": "u11"
+        },
+        {
+          "id": "u12-core",
+          "title": "Health and pharmacy: Key words",
+          "level": "A2",
+          "unitId": "u12"
+        },
+        {
+          "id": "u12-use",
+          "title": "Health and pharmacy: In use",
+          "level": "A2",
+          "unitId": "u12"
+        },
+        {
+          "id": "u13-core",
+          "title": "Work and study: Key words",
+          "level": "A2",
+          "unitId": "u13"
+        },
+        {
+          "id": "u13-use",
+          "title": "Work and study: In use",
+          "level": "A2",
+          "unitId": "u13"
+        },
+        {
+          "id": "u14-core",
+          "title": "Home and chores: Key words",
+          "level": "A2",
+          "unitId": "u14"
+        },
+        {
+          "id": "u14-use",
+          "title": "Home and chores: In use",
+          "level": "A2",
+          "unitId": "u14"
+        },
+        {
+          "id": "u15-core",
+          "title": "Opinions and feelings: Key words",
+          "level": "A2",
+          "unitId": "u15"
+        },
+        {
+          "id": "u15-use",
+          "title": "Opinions and feelings: In use",
+          "level": "A2",
+          "unitId": "u15"
+        },
+        {
+          "id": "u16-core",
+          "title": "Invitations and plans: Key words",
+          "level": "A2",
+          "unitId": "u16"
+        },
+        {
+          "id": "u16-use",
+          "title": "Invitations and plans: In use",
+          "level": "A2",
+          "unitId": "u16"
+        },
+        {
+          "id": "u17-core",
+          "title": "Clothes and shopping: Key words",
+          "level": "A2",
+          "unitId": "u17"
+        },
+        {
+          "id": "u17-use",
+          "title": "Clothes and shopping: In use",
+          "level": "A2",
+          "unitId": "u17"
+        },
+        {
+          "id": "u18-core",
+          "title": "Telling a story: Key words",
+          "level": "A2",
+          "unitId": "u18"
+        },
+        {
+          "id": "u18-use",
+          "title": "Telling a story: In use",
+          "level": "A2",
+          "unitId": "u18"
+        }
+      ]
+    }
+  }
+}

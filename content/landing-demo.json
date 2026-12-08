@@ -1,0 +1,183 @@
+{
+  "generatedBy": "scripts/landing-demo.ts",
+  "language": "es",
+  "skillId": "u01-core",
+  "exercises": [
+    {
+      "id": "es-u01-core-choice-0-561",
+      "lang": "es",
+      "skillId": "u01-core",
+      "kind": "choice",
+      "prompt": "How do you say “hello” in Spanish?",
+      "answer": "hola",
+      "accepted": [
+        "hola"
+      ],
+      "options": [
+        "calor",
+        "Me gusta esta camisa.",
+        "¿Tienes una talla más grande?",
+        "hola"
+      ],
+      "audioText": "hola",
+      "explanation": "The example shows this word in a real sentence.",
+      "itemIds": [
+        "es-u01-01"
+      ]
+    },
+    {
+      "id": "es-u01-core-choice-0-561",
+      "lang": "es",
+      "skillId": "u01-core",
+      "kind": "choice",
+      "prompt": "How do you say “hello” in Spanish?",
+      "answer": "hola",
+      "accepted": [
+        "hola"
+      ],
+      "options": [
+        "Estudio y trabajo a la vez.",
+        "planes",
+        "puedo",
+        "hola"
+      ],
+      "audioText": "hola",
+      "explanation": "The example shows this word in a real sentence.",
+      "itemIds": [
+        "es-u01-01"
+      ]
+    },
+    {
+      "id": "es-u01-core-choice-0-561",
+      "lang": "es",
+      "skillId": "u01-core",
+      "kind": "choice",
+      "prompt": "How do you say “hello” in Spanish?",
+      "answer": "hola",
+      "accepted": [
+        "hola"
+      ],
+      "options": [
+        "hola",
+        "desayuno",
+        "Como a la una.",
+        "El viaje dura dos horas."
+      ],
+      "audioText": "hola",
+      "explanation": "The example shows this word in a real sentence.",
+      "itemIds": [
+        "es-u01-01"
+      ]
+    },
+    {
+      "id": "es-u01-core-choice-0-561",
+      "lang": "es",
+      "skillId": "u01-core",
+      "kind": "choice",
+      "prompt": "How do you say “hello” in Spanish?",
+      "answer": "hola",
+      "accepted": [
+        "hola"
+      ],
+      "options": [
+        "Buenos días.",
+        "oficina",
+        "¿Tienes planes para el viernes?",
+        "hola"
+      ],
+      "audioText": "hola",
+      "explanation": "The example shows this word in a real sentence.",
+      "itemIds": [
+        "es-u01-01"
+      ]
+    },
+    {
+      "id": "es-u01-core-choice-0-561",
+      "lang": "es",
+      "skillId": "u01-core",
+      "kind": "choice",
+      "prompt": "How do you say “hello” in Spanish?",
+      "answer": "hola",
+      "accepted": [
+        "hola"
+      ],
+      "options": [
+        "agua",
+        "Es barato.",
+        "cuenta",
+        "hola"
+      ],
+      "audioText": "hola",
+      "explanation": "The example shows this word in a real sentence.",
+      "itemIds": [
+        "es-u01-01"
+      ]
+    },
+    {
+      "id": "es-u01-core-choice-0-561",
+      "lang": "es",
+      "skillId": "u01-core",
+      "kind": "choice",
+      "prompt": "How do you say “hello” in Spanish?",
+      "answer": "hola",
+      "accepted": [
+        "hola"
+      ],
+      "options": [
+        "hola",
+        "mejor",
+        "Hay lluvia por la tarde.",
+        "doce"
+      ],
+      "audioText": "hola",
+      "explanation": "The example shows this word in a real sentence.",
+      "itemIds": [
+        "es-u01-01"
+      ]
+    },
+    {
+      "id": "es-u01-core-choice-0-561",
+      "lang": "es",
+      "skillId": "u01-core",
+      "kind": "choice",
+      "prompt": "How do you say “hello” in Spanish?",
+      "answer": "hola",
+      "accepted": [
+        "hola"
+      ],
+      "options": [
+        "café",
+        "hola",
+        "derecha",
+        "Me duele la cabeza."
+      ],
+      "audioText": "hola",
+      "explanation": "The example shows this word in a real sentence.",
+      "itemIds": [
+        "es-u01-01"
+      ]
+    },
+    {
+      "id": "es-u01-core-choice-0-561",
+      "lang": "es",
+      "skillId": "u01-core",
+      "kind": "choice",
+      "prompt": "How do you say “hello” in Spanish?",
+      "answer": "hola",
+      "accepted": [
+        "hola"
+      ],
+      "options": [
+        "lavo",
+        "cuenta",
+        "pienso",
+        "hola"
+      ],
+      "audioText": "hola",
+      "explanation": "The example shows this word in a real sentence.",
+      "itemIds": [
+        "es-u01-01"
+      ]
+    }
+  ]
+}

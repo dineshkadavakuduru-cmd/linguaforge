@@ -1,6 +1,6 @@
 # Native review queue
 
-Generated 2026-12-05 by `npm run content:generate`.
+Generated 2026-12-08 by `npm run content:generate`.
 
 Every item in the static curriculum is marked `needs-native-review` in JSON. The
 course was composed from authored seeds by a deterministic script (examples,

@@ -1,6 +1,7 @@
 import { courses, getUnitGrammar, type CefrLevel, type CurriculumUnit, type ItemKind } from "@/lib/content/curriculum";
+import { languageMeta, type LanguageId } from "@/lib/content/languages";
 
-export type LanguageId = "es" | "ja" | "fr" | "de";
+export type { LanguageId };
 
 export interface Phrase {
   /** English meaning. Always natural English, not a literal gloss. */
@@ -55,44 +56,7 @@ export interface LanguagePack {
   units: UnitView[];
 }
 
-const meta: Record<LanguageId, Omit<LanguagePack, "skills" | "units">> = {
-  es: {
-    id: "es",
-    name: "Spanish",
-    nativeName: "Español",
-    code: "ES",
-    tagline: "Warm, widely spoken, and forgiving of mistakes.",
-    speechLocale: "es-ES",
-    romanized: false,
-  },
-  ja: {
-    id: "ja",
-    name: "Japanese",
-    nativeName: "日本語",
-    code: "JA",
-    tagline: "Start with sounds and politeness, not kanji overload.",
-    speechLocale: "ja-JP",
-    romanized: true,
-  },
-  fr: {
-    id: "fr",
-    name: "French",
-    nativeName: "Français",
-    code: "FR",
-    tagline: "Elegant patterns, tiny sounds, and a lot of overlap with English.",
-    speechLocale: "fr-FR",
-    romanized: false,
-  },
-  de: {
-    id: "de",
-    name: "German",
-    nativeName: "Deutsch",
-    code: "DE",
-    tagline: "Clear rules, compound words, and a surprisingly regular core.",
-    speechLocale: "de-DE",
-    romanized: false,
-  },
-};
+const meta: Record<LanguageId, Omit<LanguagePack, "skills" | "units">> = languageMeta;
 
 function toPhrase(item: CurriculumUnit["items"][number]): Phrase {
   return {

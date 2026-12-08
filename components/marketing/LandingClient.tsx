@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   Check,
@@ -18,10 +18,13 @@ import { BrandMark, Wordmark } from "@/components/brand/Brand";
 import { ForgeField } from "@/components/marketing/ForgeField";
 import { ThemeToggle } from "@/components/app/ThemeToggle";
 import { useAuth } from "@/components/providers/AuthProvider";
-import { buildSession, type Exercise } from "@/lib/content/exercises";
-import { corpusSize, languageList } from "@/lib/content/packs";
+import type { Exercise } from "@/lib/content/exercises";
+import { corpusSize, languageCatalog } from "@/lib/content/catalog";
+import landingDemo from "@/content/landing-demo.json";
 import { speak } from "@/lib/speech";
 import { cn } from "@/lib/utils";
+
+const demoExercises = landingDemo.exercises as Exercise[];
 
 const navLinks = [
   { href: "#method", label: "Method" },
@@ -83,10 +86,7 @@ function LiveExercise() {
   const [round, setRound] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [audioOff, setAudioOff] = useState(false);
-  const exercise = useMemo<Exercise | undefined>(
-    () => buildSession({ lang: "es", skillId: "u01-core", seed: 7 + round * 13, size: 1 })[0],
-    [round],
-  );
+  const exercise = demoExercises[round % demoExercises.length];
 
   if (!exercise) return null;
   const answered = picked !== null;
@@ -366,7 +366,7 @@ export default function LandingClient() {
                 </div>
                 <div>
                   <dt className="text-xs font-semibold text-muted">Languages</dt>
-                  <dd className="tabular mt-1 font-display text-2xl font-semibold">{languageList.length}</dd>
+                  <dd className="tabular mt-1 font-display text-2xl font-semibold">{languageCatalog.length}</dd>
                 </div>
                 <div>
                   <dt className="text-xs font-semibold text-muted">Price</dt>
@@ -402,7 +402,7 @@ export default function LandingClient() {
               </p>
             </div>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {languageList.map((pack) => (
+              {languageCatalog.map((pack) => (
                 <LanguageCard
                   key={pack.id}
                   id={pack.id}
@@ -410,8 +410,8 @@ export default function LandingClient() {
                   nativeName={pack.nativeName}
                   code={pack.code}
                   tagline={pack.tagline}
-                  sample={pack.skills[0]?.phrases[3]?.target ?? ""}
-                  romanization={pack.skills[0]?.phrases[3]?.romanization}
+                  sample={pack.sample?.target ?? ""}
+                  romanization={pack.sample?.romanization}
                 />
               ))}
             </div>
@@ -548,7 +548,7 @@ export default function LandingClient() {
           <nav aria-label="Learn" className="text-sm">
             <p className="font-bold">Learn</p>
             <ul className="mt-3 grid gap-2 text-muted">
-              {languageList.map((pack) => (
+              {languageCatalog.map((pack) => (
                 <li key={pack.id}>
                   <Link className="inline-flex min-h-8 items-center hover:text-ink" href={`/onboarding?lang=${pack.id}`}>
                     {pack.name}

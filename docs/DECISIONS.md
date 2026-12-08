@@ -3,6 +3,27 @@
 Newest first. Each entry records a decision made autonomously, with the reason and the alternative
 that was rejected.
 
+## 2026-12-08 — Round 3 Phase A: split the content catalog off the route bundle
+
+**Decision:** Add `content/catalog.json` (generated) plus `lib/content/catalog.ts` containing only
+language names, taglines, one real sample phrase per language, corpus size and skill ids/titles. The
+landing page and `lib/learner/state.ts` use the catalog instead of `lib/content/packs.ts`, which still
+imports all four compiled courses. Precompute eight deterministic landing exercises into
+`content/landing-demo.json` from the real exercise engine instead of building them in the browser.
+
+**Why:** The production baseline loaded a 559 KB raw / 67 KB transfer chunk of all four curricula on
+every route. On `/` it was only needed for four sample phrases, a count, and one demo question, and
+`LearnerProvider` pulled it through `lib/learner/state.ts` on every page. First-load JS on `/` fell
+from 193 kB to 133 kB; mobile Lighthouse rose from a 70 baseline to 96–97 without a visual change.
+
+**Honesty:** Corpus size (1,152 quizzable items) is still measured from the curriculum by
+`content:generate`; `content:check` now fails if the catalog or demo drifts from the compiled course.
+The demo is real curriculum content, not invented marketing data. Screenshots at 390/768/1440 are
+pixel-comparable to Round 2.
+
+**Rejected:** Loading only `es.json` on the landing page (still ~50 KB and leaves three courses in the
+shared graph), or removing the live demo (loses the product's strongest proof point).
+
 ## 2026-12-05 — Round 2 closeout: measured progress, not inferred achievement
 
 **Decision:** Persist `learnedItemIds`, populated only by correctly answered exercise

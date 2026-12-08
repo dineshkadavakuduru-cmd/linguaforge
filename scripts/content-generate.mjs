@@ -348,6 +348,49 @@ function writeReviewQueue() {
   fs.writeFileSync(path.join(root, "docs", "REVIEW-QUEUE.md"), lines.join("\n"), "utf8");
 }
 
+/**
+ * A small catalog so the marketing page and learner state can show language names,
+ * counts, samples and skill titles without shipping all four compiled courses.
+ * It is generated from the same JSON the app imports, so the counts are measured,
+ * never hand-written.
+ */
+function writeCatalog() {
+  const languages = {};
+  let corpusSize = 0;
+  for (const language of allLanguages) {
+    const file = path.join(outDir, `${language}.json`);
+    if (!fs.existsSync(file)) continue;
+    const course = JSON.parse(fs.readFileSync(file, "utf8"));
+    const byId = new Map(course.units.flatMap((unit) => unit.items.map((item) => [item.id, item])));
+    const skills = [];
+    for (const unit of course.units) {
+      for (const skill of unit.skills) {
+        skills.push({
+          id: skill.id,
+          title: `${unit.title}: ${skill.title}`,
+          level: unit.cefr,
+          unitId: unit.id,
+        });
+        for (const itemId of skill.itemIds) {
+          if (byId.get(itemId)?.kind !== "grammar") corpusSize += 1;
+        }
+      }
+    }
+    const firstSkill = course.units[0]?.skills[0];
+    const sampleItems = (firstSkill?.itemIds ?? [])
+      .map((itemId) => byId.get(itemId))
+      .filter((item) => item && item.kind !== "grammar");
+    const sample = sampleItems[3] ?? sampleItems[0];
+    languages[language] = {
+      sample: sample ? { target: sample.target, ...(sample.romanization ? { romanization: sample.romanization } : {}) } : null,
+      skills,
+    };
+  }
+  const catalog = { generatedBy: "npm run content:generate", corpusSize, languages };
+  fs.writeFileSync(path.join(root, "content", "catalog.json"), `${JSON.stringify(catalog, null, 2)}\n`, "utf8");
+  console.log(`✓ content/catalog.json (corpus ${corpusSize})`);
+}
+
 /* ------------------------------------------------------------------ */
 
 function main() {
@@ -375,6 +418,7 @@ function main() {
 
   writeReviewQueue();
   console.log("✓ docs/REVIEW-QUEUE.md");
+  writeCatalog();
 }
 
 main();

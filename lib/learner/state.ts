@@ -1,5 +1,6 @@
 import { createEmptyCard, fsrs, Rating, type Card } from "ts-fsrs";
-import { getPack, languageList, placementSkillId, skillUnitIndex, type LanguageId } from "@/lib/content/packs";
+import { catalogSkills, placementSkillId, skillUnitIndex } from "@/lib/content/catalog";
+import { languageIds, type LanguageId } from "@/lib/content/languages";
 import type { Exercise } from "@/lib/content/exercises";
 
 export const LEARNER_VERSION = 1;
@@ -289,9 +290,8 @@ export interface ReviewItem {
 export function getDueSkills(state: LearnerState, now = new Date()): ReviewItem[] {
   const items: ReviewItem[] = [];
   for (const lang of state.settings.activeLanguages) {
-    const pack = getPack(lang);
-    if (!pack) continue;
-    for (const skill of pack.skills) {
+    const skills = catalogSkills(lang);
+    for (const skill of skills) {
       const progress = state.progress[progressKey(lang, skill.id)];
       if (!progress) continue;
       const due = new Date(progress.card.due);
@@ -315,9 +315,8 @@ export function getNewSkills(state: LearnerState, limit = 4): ReviewItem[] {
   const items: ReviewItem[] = [];
   const start = placementStartUnit(state.settings.level, state.settings.placementUnit);
   for (const lang of state.settings.activeLanguages) {
-    const pack = getPack(lang);
-    if (!pack) continue;
-    for (const skill of pack.skills) {
+    const skills = catalogSkills(lang);
+    for (const skill of skills) {
       if (skillUnitIndex(skill.id) < start) continue;
       if (state.progress[progressKey(lang, skill.id)]) continue;
       items.push({ lang, skillId: skill.id, title: skill.title, mastery: 0, due: "", overdueDays: 0 });
@@ -333,7 +332,8 @@ export function getNextSkill(state: LearnerState) {
   const fresh = getNewSkills(state, 1);
   if (fresh.length > 0) return { ...fresh[0], isReview: false };
   const lang = state.settings.activeLanguages[0];
-  const firstId = placementSkillId(lang, state.settings.level, state.settings.placementUnit);  const first = firstId ? getPack(lang)?.skills.find((skill) => skill.id === firstId) : undefined;
+  const firstId = placementSkillId(lang, state.settings.level, state.settings.placementUnit);
+  const first = firstId ? catalogSkills(lang).find((skill) => skill.id === firstId) : undefined;
   if (!first) return null;
   return {
     lang,
@@ -347,10 +347,10 @@ export function getNextSkill(state: LearnerState) {
 }
 
 export function languageProgress(state: LearnerState, lang: LanguageId) {
-  const pack = getPack(lang);
-  if (!pack || pack.skills.length === 0) return 0;
-  const scores = pack.skills.map((skill) => state.progress[progressKey(lang, skill.id)]?.mastery ?? 0);
-  return scores.reduce((total, score) => total + score, 0) / pack.skills.length;
+  const skills = catalogSkills(lang);
+  if (skills.length === 0) return 0;
+  const scores = skills.map((skill) => state.progress[progressKey(lang, skill.id)]?.mastery ?? 0);
+  return scores.reduce((total, score) => total + score, 0) / skills.length;
 }
 
 /** Union-merge two states for a guest → existing-account upgrade. Never subtracts progress. */
@@ -404,7 +404,7 @@ export function sanitizeState(value: unknown): LearnerState | null {
   if (!candidate.settings || typeof candidate.settings !== "object") return null;
   if (!Array.isArray(candidate.settings.activeLanguages)) return null;
   const validLanguages = candidate.settings.activeLanguages.filter((lang): lang is LanguageId =>
-    languageList.some((pack) => pack.id === lang),
+    languageIds.some((id) => id === lang),
   );
   const rawProgress =
     candidate.progress && typeof candidate.progress === "object" ? candidate.progress : {};
