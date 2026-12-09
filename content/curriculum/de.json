@@ -20,7 +20,8 @@
           "audioText": "hallo",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 1,
+          "courseOrder": 1,
+          "corpusRank": 164,
           "tags": [
             "u01",
             "a1-word",
@@ -39,7 +40,8 @@
           "audioText": "tag",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 2,
+          "courseOrder": 2,
+          "corpusRank": 184,
           "tags": [
             "u01",
             "a1-word",
@@ -58,7 +60,8 @@
           "audioText": "abend",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 3,
+          "courseOrder": 3,
+          "corpusRank": 254,
           "tags": [
             "u01",
             "a1-word",
@@ -77,7 +80,8 @@
           "audioText": "nacht",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 4,
+          "courseOrder": 4,
+          "corpusRank": 219,
           "tags": [
             "u01",
             "a1-word",
@@ -96,7 +100,8 @@
           "audioText": "danke",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 5,
+          "courseOrder": 5,
+          "corpusRank": 98,
           "tags": [
             "u01",
             "a1-word",
@@ -115,7 +120,8 @@
           "audioText": "später",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 6,
+          "courseOrder": 6,
+          "corpusRank": 32923,
           "tags": [
             "u01",
             "a1-word",
@@ -134,7 +140,8 @@
           "audioText": "tschüss",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 7,
+          "courseOrder": 7,
+          "corpusRank": null,
           "tags": [
             "u01",
             "a1-word",
@@ -153,7 +160,8 @@
           "audioText": "geht",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 8,
+          "courseOrder": 8,
+          "corpusRank": 81,
           "tags": [
             "u01",
             "a1-word",
@@ -172,7 +180,8 @@
           "audioText": "Wie geht es dir?",
           "note": "Dir is informal; use Ihnen in a formal situation.",
           "difficulty": "A1",
-          "frequencyRank": 9,
+          "courseOrder": 9,
+          "corpusRank": null,
           "tags": [
             "u01",
             "a1-grammar",
@@ -191,7 +200,8 @@
           "audioText": "Guten Tag.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 10,
+          "courseOrder": 10,
+          "corpusRank": 184,
           "tags": [
             "u01",
             "a1-phrase",
@@ -210,7 +220,8 @@
           "audioText": "Guten Abend.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 11,
+          "courseOrder": 11,
+          "corpusRank": 254,
           "tags": [
             "u01",
             "a1-phrase",
@@ -229,7 +240,8 @@
           "audioText": "Gute Nacht.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 12,
+          "courseOrder": 12,
+          "corpusRank": 219,
           "tags": [
             "u01",
             "a1-phrase",
@@ -248,7 +260,8 @@
           "audioText": "Wie geht es Ihnen?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 13,
+          "courseOrder": 13,
+          "corpusRank": 8,
           "tags": [
             "u01",
             "a1-phrase",
@@ -267,7 +280,8 @@
           "audioText": "Freut mich, danke.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 14,
+          "courseOrder": 14,
+          "corpusRank": 22,
           "tags": [
             "u01",
             "a1-phrase",
@@ -286,7 +300,8 @@
           "audioText": "Bis später.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 15,
+          "courseOrder": 15,
+          "corpusRank": 155,
           "tags": [
             "u01",
             "a1-phrase",
@@ -305,7 +320,8 @@
           "audioText": "Hallo, wie geht's?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 16,
+          "courseOrder": 16,
+          "corpusRank": 20,
           "tags": [
             "u01",
             "a1-line",
@@ -324,7 +340,8 @@
           "audioText": "Tschüss, sehr gut.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 17,
+          "courseOrder": 17,
+          "corpusRank": 52,
           "tags": [
             "u01",
             "a1-line",
@@ -385,7 +402,8 @@
           "audioText": "heiße",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 18,
+          "courseOrder": 18,
+          "corpusRank": 1108,
           "tags": [
             "u02",
             "a1-word",
@@ -404,7 +422,8 @@
           "audioText": "bin",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 19,
+          "courseOrder": 19,
+          "corpusRank": 41,
           "tags": [
             "u02",
             "a1-word",
@@ -423,7 +442,8 @@
           "audioText": "komme",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 20,
+          "courseOrder": 20,
+          "corpusRank": 358,
           "tags": [
             "u02",
             "a1-word",
@@ -442,7 +462,8 @@
           "audioText": "kommst",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 21,
+          "courseOrder": 21,
+          "corpusRank": 466,
           "tags": [
             "u02",
             "a1-word",
@@ -461,7 +482,8 @@
           "audioText": "Deutschland",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 22,
+          "courseOrder": 22,
+          "corpusRank": 2625,
           "tags": [
             "u02",
             "a1-word",
@@ -480,7 +502,8 @@
           "audioText": "Spanisch",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 23,
+          "courseOrder": 23,
+          "corpusRank": 3755,
           "tags": [
             "u02",
             "a1-word",
@@ -499,7 +522,8 @@
           "audioText": "Englisch",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 24,
+          "courseOrder": 24,
+          "corpusRank": 2246,
           "tags": [
             "u02",
             "a1-word",
@@ -518,7 +542,8 @@
           "audioText": "woher",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 25,
+          "courseOrder": 25,
+          "corpusRank": 449,
           "tags": [
             "u02",
             "a1-word",
@@ -537,7 +562,8 @@
           "audioText": "Ich bin aus Deutschland.",
           "note": "Origin uses sein plus aus: ich bin aus Deutschland.",
           "difficulty": "A1",
-          "frequencyRank": 26,
+          "courseOrder": 26,
+          "corpusRank": null,
           "tags": [
             "u02",
             "a1-grammar",
@@ -556,7 +582,8 @@
           "audioText": "Ich heiße Ana.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 27,
+          "courseOrder": 27,
+          "corpusRank": 1,
           "tags": [
             "u02",
             "a1-phrase",
@@ -575,7 +602,8 @@
           "audioText": "Wie heißt du?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 28,
+          "courseOrder": 28,
+          "corpusRank": 5,
           "tags": [
             "u02",
             "a1-phrase",
@@ -594,7 +622,8 @@
           "audioText": "Ich komme aus Deutschland.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 29,
+          "courseOrder": 29,
+          "corpusRank": 1,
           "tags": [
             "u02",
             "a1-phrase",
@@ -613,7 +642,8 @@
           "audioText": "Woher kommst du?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 30,
+          "courseOrder": 30,
+          "corpusRank": 5,
           "tags": [
             "u02",
             "a1-phrase",
@@ -632,7 +662,8 @@
           "audioText": "Ich spreche Spanisch.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 31,
+          "courseOrder": 31,
+          "corpusRank": 1,
           "tags": [
             "u02",
             "a1-phrase",
@@ -651,7 +682,8 @@
           "audioText": "Sprichst du Englisch?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 32,
+          "courseOrder": 32,
+          "corpusRank": 5,
           "tags": [
             "u02",
             "a1-phrase",
@@ -670,7 +702,8 @@
           "audioText": "Freut mich, ich bin Carlos.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 33,
+          "courseOrder": 33,
+          "corpusRank": 1,
           "tags": [
             "u02",
             "a1-line",
@@ -689,7 +722,8 @@
           "audioText": "Ich komme aus Berlin, und du?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 34,
+          "courseOrder": 34,
+          "corpusRank": 1,
           "tags": [
             "u02",
             "a1-line",
@@ -750,7 +784,8 @@
           "audioText": "Mutter",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 35,
+          "courseOrder": 35,
+          "corpusRank": 197,
           "tags": [
             "u03",
             "a1-word",
@@ -769,7 +804,8 @@
           "audioText": "Vater",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 36,
+          "courseOrder": 36,
+          "corpusRank": 178,
           "tags": [
             "u03",
             "a1-word",
@@ -788,7 +824,8 @@
           "audioText": "Bruder",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 37,
+          "courseOrder": 37,
+          "corpusRank": 341,
           "tags": [
             "u03",
             "a1-word",
@@ -807,7 +844,8 @@
           "audioText": "Schwester",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 38,
+          "courseOrder": 38,
+          "corpusRank": 432,
           "tags": [
             "u03",
             "a1-word",
@@ -826,7 +864,8 @@
           "audioText": "Familie",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 39,
+          "courseOrder": 39,
+          "corpusRank": 303,
           "tags": [
             "u03",
             "a1-word",
@@ -845,7 +884,8 @@
           "audioText": "Jahre",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 40,
+          "courseOrder": 40,
+          "corpusRank": 308,
           "tags": [
             "u03",
             "a1-word",
@@ -864,7 +904,8 @@
           "audioText": "Sohn",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 41,
+          "courseOrder": 41,
+          "corpusRank": 311,
           "tags": [
             "u03",
             "a1-word",
@@ -883,7 +924,8 @@
           "audioText": "habe",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 42,
+          "courseOrder": 42,
+          "corpusRank": 39,
           "tags": [
             "u03",
             "a1-word",
@@ -902,7 +944,8 @@
           "audioText": "Ich habe zwei Brüder.",
           "note": "Haben is irregular: ich habe, du hast, er hat.",
           "difficulty": "A1",
-          "frequencyRank": 43,
+          "courseOrder": 43,
+          "corpusRank": null,
           "tags": [
             "u03",
             "a1-grammar",
@@ -921,7 +964,8 @@
           "audioText": "Das ist meine Mutter.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 44,
+          "courseOrder": 44,
+          "corpusRank": 3,
           "tags": [
             "u03",
             "a1-phrase",
@@ -940,7 +984,8 @@
           "audioText": "Mein Vater heißt Luis.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 45,
+          "courseOrder": 45,
+          "corpusRank": 66,
           "tags": [
             "u03",
             "a1-phrase",
@@ -959,7 +1004,8 @@
           "audioText": "Ich habe einen Bruder.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 46,
+          "courseOrder": 46,
+          "corpusRank": 1,
           "tags": [
             "u03",
             "a1-phrase",
@@ -978,7 +1024,8 @@
           "audioText": "Meine Schwester ist zwanzig Jahre alt.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 47,
+          "courseOrder": 47,
+          "corpusRank": 4,
           "tags": [
             "u03",
             "a1-phrase",
@@ -997,7 +1044,8 @@
           "audioText": "Wir sind eine kleine Familie.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 48,
+          "courseOrder": 48,
+          "corpusRank": 11,
           "tags": [
             "u03",
             "a1-phrase",
@@ -1016,7 +1064,8 @@
           "audioText": "Mein Sohn ist zwei Jahre alt.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 49,
+          "courseOrder": 49,
+          "corpusRank": 4,
           "tags": [
             "u03",
             "a1-phrase",
@@ -1035,7 +1084,8 @@
           "audioText": "Hast du Geschwister?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 50,
+          "courseOrder": 50,
+          "corpusRank": 5,
           "tags": [
             "u03",
             "a1-line",
@@ -1054,7 +1104,8 @@
           "audioText": "Ja, eine Schwester und einen Bruder.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 51,
+          "courseOrder": 51,
+          "corpusRank": 9,
           "tags": [
             "u03",
             "a1-line",
@@ -1115,7 +1166,8 @@
           "audioText": "drei",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 52,
+          "courseOrder": 52,
+          "corpusRank": 258,
           "tags": [
             "u04",
             "a1-word",
@@ -1134,7 +1186,8 @@
           "audioText": "zwölf",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 53,
+          "courseOrder": 53,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-word",
@@ -1153,7 +1206,8 @@
           "audioText": "acht",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 54,
+          "courseOrder": 54,
+          "corpusRank": 903,
           "tags": [
             "u04",
             "a1-word",
@@ -1172,7 +1226,8 @@
           "audioText": "zwanzig",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 55,
+          "courseOrder": 55,
+          "corpusRank": 5321,
           "tags": [
             "u04",
             "a1-word",
@@ -1191,7 +1246,8 @@
           "audioText": "vier",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 56,
+          "courseOrder": 56,
+          "corpusRank": 515,
           "tags": [
             "u04",
             "a1-word",
@@ -1210,7 +1266,8 @@
           "audioText": "fünf",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 57,
+          "courseOrder": 57,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-word",
@@ -1229,7 +1286,8 @@
           "audioText": "Euro",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 58,
+          "courseOrder": 58,
+          "corpusRank": 3526,
           "tags": [
             "u04",
             "a1-word",
@@ -1248,7 +1306,8 @@
           "audioText": "kostet",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 59,
+          "courseOrder": 59,
+          "corpusRank": 1554,
           "tags": [
             "u04",
             "a1-word",
@@ -1267,7 +1326,8 @@
           "audioText": "Das kostet zwei Euro.",
           "note": "Kosten is regular: das kostet, sie kosten.",
           "difficulty": "A1",
-          "frequencyRank": 60,
+          "courseOrder": 60,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-grammar",
@@ -1286,7 +1346,8 @@
           "audioText": "Ich habe drei Bücher.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 61,
+          "courseOrder": 61,
+          "corpusRank": 1,
           "tags": [
             "u04",
             "a1-phrase",
@@ -1305,7 +1366,8 @@
           "audioText": "Es gibt zwölf Stühle.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 62,
+          "courseOrder": 62,
+          "corpusRank": 8,
           "tags": [
             "u04",
             "a1-phrase",
@@ -1324,7 +1386,8 @@
           "audioText": "Das kostet acht Euro.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 63,
+          "courseOrder": 63,
+          "corpusRank": 3,
           "tags": [
             "u04",
             "a1-phrase",
@@ -1343,7 +1406,8 @@
           "audioText": "Das macht zwanzig Euro.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 64,
+          "courseOrder": 64,
+          "corpusRank": 3,
           "tags": [
             "u04",
             "a1-phrase",
@@ -1362,7 +1426,8 @@
           "audioText": "Wir brauchen vier Fahrkarten.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 65,
+          "courseOrder": 65,
+          "corpusRank": 11,
           "tags": [
             "u04",
             "a1-phrase",
@@ -1381,7 +1446,8 @@
           "audioText": "Mein Bruder ist fünfzehn Jahre alt.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 66,
+          "courseOrder": 66,
+          "corpusRank": 4,
           "tags": [
             "u04",
             "a1-phrase",
@@ -1400,7 +1466,8 @@
           "audioText": "Wie viel kostet das?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 67,
+          "courseOrder": 67,
+          "corpusRank": 3,
           "tags": [
             "u04",
             "a1-line",
@@ -1419,7 +1486,8 @@
           "audioText": "Fünf Euro fünfzig.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 68,
+          "courseOrder": 68,
+          "corpusRank": 3526,
           "tags": [
             "u04",
             "a1-line",
@@ -1480,7 +1548,8 @@
           "audioText": "Kaffee",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 69,
+          "courseOrder": 69,
+          "corpusRank": 706,
           "tags": [
             "u05",
             "a1-word",
@@ -1499,7 +1568,8 @@
           "audioText": "Wasser",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 70,
+          "courseOrder": 70,
+          "corpusRank": 491,
           "tags": [
             "u05",
             "a1-word",
@@ -1518,7 +1588,8 @@
           "audioText": "Brot",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 71,
+          "courseOrder": 71,
+          "corpusRank": 2535,
           "tags": [
             "u05",
             "a1-word",
@@ -1537,7 +1608,8 @@
           "audioText": "Wein",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 72,
+          "courseOrder": 72,
+          "corpusRank": 1248,
           "tags": [
             "u05",
             "a1-word",
@@ -1556,7 +1628,8 @@
           "audioText": "Rechnung",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 73,
+          "courseOrder": 73,
+          "corpusRank": 2275,
           "tags": [
             "u05",
             "a1-word",
@@ -1575,7 +1648,8 @@
           "audioText": "Tisch",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 74,
+          "courseOrder": 74,
+          "corpusRank": 926,
           "tags": [
             "u05",
             "a1-word",
@@ -1594,7 +1668,8 @@
           "audioText": "möchte",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 75,
+          "courseOrder": 75,
+          "corpusRank": 2230,
           "tags": [
             "u05",
             "a1-word",
@@ -1613,7 +1688,8 @@
           "audioText": "Glas",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 76,
+          "courseOrder": 76,
+          "corpusRank": 1389,
           "tags": [
             "u05",
             "a1-word",
@@ -1632,7 +1708,8 @@
           "audioText": "Ich möchte einen Kaffee.",
           "note": "Möchten is the polite form of mögen.",
           "difficulty": "A1",
-          "frequencyRank": 77,
+          "courseOrder": 77,
+          "corpusRank": null,
           "tags": [
             "u05",
             "a1-grammar",
@@ -1651,7 +1728,8 @@
           "audioText": "Einen Kaffee, bitte.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 78,
+          "courseOrder": 78,
+          "corpusRank": 47,
           "tags": [
             "u05",
             "a1-phrase",
@@ -1670,7 +1748,8 @@
           "audioText": "Ich möchte ein Glas Wasser.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 79,
+          "courseOrder": 79,
+          "corpusRank": 1,
           "tags": [
             "u05",
             "a1-phrase",
@@ -1689,7 +1768,8 @@
           "audioText": "Haben Sie Brot?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 80,
+          "courseOrder": 80,
+          "corpusRank": 2,
           "tags": [
             "u05",
             "a1-phrase",
@@ -1708,7 +1788,8 @@
           "audioText": "Ein Glas Wein, bitte.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 81,
+          "courseOrder": 81,
+          "corpusRank": 15,
           "tags": [
             "u05",
             "a1-phrase",
@@ -1727,7 +1808,8 @@
           "audioText": "Die Rechnung, bitte.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 82,
+          "courseOrder": 82,
+          "corpusRank": 7,
           "tags": [
             "u05",
             "a1-phrase",
@@ -1746,7 +1828,8 @@
           "audioText": "Einen Tisch für zwei, bitte.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 83,
+          "courseOrder": 83,
+          "corpusRank": 47,
           "tags": [
             "u05",
             "a1-phrase",
@@ -1765,7 +1848,8 @@
           "audioText": "Was möchtest du essen?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 84,
+          "courseOrder": 84,
+          "corpusRank": 5,
           "tags": [
             "u05",
             "a1-line",
@@ -1784,7 +1868,8 @@
           "audioText": "Etwas Leckeres, bitte.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 85,
+          "courseOrder": 85,
+          "corpusRank": 83,
           "tags": [
             "u05",
             "a1-line",
@@ -1845,7 +1930,8 @@
           "audioText": "Montag",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 86,
+          "courseOrder": 86,
+          "corpusRank": 2417,
           "tags": [
             "u06",
             "a1-word",
@@ -1864,7 +1950,8 @@
           "audioText": "Dienstag",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 87,
+          "courseOrder": 87,
+          "corpusRank": 3159,
           "tags": [
             "u06",
             "a1-word",
@@ -1883,7 +1970,8 @@
           "audioText": "Samstag",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 88,
+          "courseOrder": 88,
+          "corpusRank": 2365,
           "tags": [
             "u06",
             "a1-word",
@@ -1902,7 +1990,8 @@
           "audioText": "Sonntag",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 89,
+          "courseOrder": 89,
+          "corpusRank": 2267,
           "tags": [
             "u06",
             "a1-word",
@@ -1921,7 +2010,8 @@
           "audioText": "heute",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 90,
+          "courseOrder": 90,
+          "corpusRank": 142,
           "tags": [
             "u06",
             "a1-word",
@@ -1940,7 +2030,8 @@
           "audioText": "morgen",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 91,
+          "courseOrder": 91,
+          "corpusRank": 176,
           "tags": [
             "u06",
             "a1-word",
@@ -1959,7 +2050,8 @@
           "audioText": "Uhr",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 92,
+          "courseOrder": 92,
+          "corpusRank": 368,
           "tags": [
             "u06",
             "a1-word",
@@ -1978,7 +2070,8 @@
           "audioText": "morgens",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 93,
+          "courseOrder": 93,
+          "corpusRank": 1842,
           "tags": [
             "u06",
             "a1-word",
@@ -1997,7 +2090,8 @@
           "audioText": "Es ist drei Uhr.",
           "note": "Use es ist for the time: es ist drei Uhr.",
           "difficulty": "A1",
-          "frequencyRank": 94,
+          "courseOrder": 94,
+          "corpusRank": null,
           "tags": [
             "u06",
             "a1-grammar",
@@ -2016,7 +2110,8 @@
           "audioText": "Heute ist Montag.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 95,
+          "courseOrder": 95,
+          "corpusRank": 4,
           "tags": [
             "u06",
             "a1-phrase",
@@ -2035,7 +2130,8 @@
           "audioText": "Morgen ist Dienstag.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 96,
+          "courseOrder": 96,
+          "corpusRank": 4,
           "tags": [
             "u06",
             "a1-phrase",
@@ -2054,7 +2150,8 @@
           "audioText": "Am Samstag arbeite ich.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 97,
+          "courseOrder": 97,
+          "corpusRank": 1,
           "tags": [
             "u06",
             "a1-phrase",
@@ -2073,7 +2170,8 @@
           "audioText": "Am Sonntag ruhe ich mich aus.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 98,
+          "courseOrder": 98,
+          "corpusRank": 1,
           "tags": [
             "u06",
             "a1-phrase",
@@ -2092,7 +2190,8 @@
           "audioText": "Wie viel Uhr ist es?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 99,
+          "courseOrder": 99,
+          "corpusRank": 4,
           "tags": [
             "u06",
             "a1-phrase",
@@ -2111,7 +2210,8 @@
           "audioText": "Es ist drei Uhr nachmittags.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 100,
+          "courseOrder": 100,
+          "corpusRank": 4,
           "tags": [
             "u06",
             "a1-phrase",
@@ -2130,7 +2230,8 @@
           "audioText": "Um wie viel Uhr beginnt es?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 101,
+          "courseOrder": 101,
+          "corpusRank": 8,
           "tags": [
             "u06",
             "a1-line",
@@ -2149,7 +2250,8 @@
           "audioText": "Um acht Uhr morgens.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 102,
+          "courseOrder": 102,
+          "corpusRank": 63,
           "tags": [
             "u06",
             "a1-line",
@@ -2210,7 +2312,8 @@
           "audioText": "Straße",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 103,
+          "courseOrder": 103,
+          "corpusRank": 732,
           "tags": [
             "u07",
             "a1-word",
@@ -2229,7 +2332,8 @@
           "audioText": "Platz",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 104,
+          "courseOrder": 104,
+          "corpusRank": 614,
           "tags": [
             "u07",
             "a1-word",
@@ -2248,7 +2352,8 @@
           "audioText": "Bahnhof",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 105,
+          "courseOrder": 105,
+          "corpusRank": 3751,
           "tags": [
             "u07",
             "a1-word",
@@ -2267,7 +2372,8 @@
           "audioText": "Markt",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 106,
+          "courseOrder": 106,
+          "corpusRank": 3073,
           "tags": [
             "u07",
             "a1-word",
@@ -2286,7 +2392,8 @@
           "audioText": "nah",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 107,
+          "courseOrder": 107,
+          "corpusRank": 1512,
           "tags": [
             "u07",
             "a1-word",
@@ -2305,7 +2412,8 @@
           "audioText": "weit",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 108,
+          "courseOrder": 108,
+          "corpusRank": 397,
           "tags": [
             "u07",
             "a1-word",
@@ -2324,7 +2432,8 @@
           "audioText": "links",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 109,
+          "courseOrder": 109,
+          "corpusRank": 1177,
           "tags": [
             "u07",
             "a1-word",
@@ -2343,7 +2452,8 @@
           "audioText": "rechts",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 110,
+          "courseOrder": 110,
+          "corpusRank": 1286,
           "tags": [
             "u07",
             "a1-word",
@@ -2362,7 +2472,8 @@
           "audioText": "Der Bahnhof ist nah.",
           "note": "Sein describes where something is: er ist nah.",
           "difficulty": "A1",
-          "frequencyRank": 111,
+          "courseOrder": 111,
+          "corpusRank": null,
           "tags": [
             "u07",
             "a1-grammar",
@@ -2381,7 +2492,8 @@
           "audioText": "Wo ist der Bahnhof?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 112,
+          "courseOrder": 112,
+          "corpusRank": 4,
           "tags": [
             "u07",
             "a1-phrase",
@@ -2400,7 +2512,8 @@
           "audioText": "Der Platz ist nah.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 113,
+          "courseOrder": 113,
+          "corpusRank": 4,
           "tags": [
             "u07",
             "a1-phrase",
@@ -2419,7 +2532,8 @@
           "audioText": "Der Markt ist weit weg.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 114,
+          "courseOrder": 114,
+          "corpusRank": 4,
           "tags": [
             "u07",
             "a1-phrase",
@@ -2438,7 +2552,8 @@
           "audioText": "Gehen Sie nach links.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 115,
+          "courseOrder": 115,
+          "corpusRank": 2,
           "tags": [
             "u07",
             "a1-phrase",
@@ -2457,7 +2572,8 @@
           "audioText": "Gehen Sie nach rechts.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 116,
+          "courseOrder": 116,
+          "corpusRank": 2,
           "tags": [
             "u07",
             "a1-phrase",
@@ -2476,7 +2592,8 @@
           "audioText": "Folgen Sie dieser Straße.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 117,
+          "courseOrder": 117,
+          "corpusRank": 2,
           "tags": [
             "u07",
             "a1-phrase",
@@ -2495,7 +2612,8 @@
           "audioText": "Entschuldigung, wo ist das Museum?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 118,
+          "courseOrder": 118,
+          "corpusRank": 3,
           "tags": [
             "u07",
             "a1-line",
@@ -2514,7 +2632,8 @@
           "audioText": "Es ist fünf Minuten entfernt.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 119,
+          "courseOrder": 119,
+          "corpusRank": 4,
           "tags": [
             "u07",
             "a1-line",
@@ -2575,7 +2694,8 @@
           "audioText": "stehe",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 120,
+          "courseOrder": 120,
+          "corpusRank": 1467,
           "tags": [
             "u08",
             "a1-word",
@@ -2594,7 +2714,8 @@
           "audioText": "frühstücke",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 121,
+          "courseOrder": 121,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-word",
@@ -2613,7 +2734,8 @@
           "audioText": "arbeite",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 122,
+          "courseOrder": 122,
+          "corpusRank": 920,
           "tags": [
             "u08",
             "a1-word",
@@ -2632,7 +2754,8 @@
           "audioText": "esse",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 123,
+          "courseOrder": 123,
+          "corpusRank": 2595,
           "tags": [
             "u08",
             "a1-word",
@@ -2651,7 +2774,8 @@
           "audioText": "schlafe",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 124,
+          "courseOrder": 124,
+          "corpusRank": 2637,
           "tags": [
             "u08",
             "a1-word",
@@ -2670,7 +2794,8 @@
           "audioText": "immer",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 125,
+          "courseOrder": 125,
+          "corpusRank": 89,
           "tags": [
             "u08",
             "a1-word",
@@ -2689,7 +2814,8 @@
           "audioText": "danach",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 126,
+          "courseOrder": 126,
+          "corpusRank": 686,
           "tags": [
             "u08",
             "a1-word",
@@ -2708,7 +2834,8 @@
           "audioText": "auf",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 127,
+          "courseOrder": 127,
+          "corpusRank": 23,
           "tags": [
             "u08",
             "a1-word",
@@ -2727,7 +2854,8 @@
           "audioText": "Ich stehe früh auf.",
           "note": "Separable verbs split: ich stehe ... auf.",
           "difficulty": "A1",
-          "frequencyRank": 128,
+          "courseOrder": 128,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-grammar",
@@ -2746,7 +2874,8 @@
           "audioText": "Ich stehe um sieben Uhr auf.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 129,
+          "courseOrder": 129,
+          "corpusRank": 1,
           "tags": [
             "u08",
             "a1-phrase",
@@ -2765,7 +2894,8 @@
           "audioText": "Ich frühstücke Kaffee und Brot.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 130,
+          "courseOrder": 130,
+          "corpusRank": 1,
           "tags": [
             "u08",
             "a1-phrase",
@@ -2784,7 +2914,8 @@
           "audioText": "Ich arbeite von neun bis fünf.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 131,
+          "courseOrder": 131,
+          "corpusRank": 1,
           "tags": [
             "u08",
             "a1-phrase",
@@ -2803,7 +2934,8 @@
           "audioText": "Ich esse um ein Uhr.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 132,
+          "courseOrder": 132,
+          "corpusRank": 1,
           "tags": [
             "u08",
             "a1-phrase",
@@ -2822,7 +2954,8 @@
           "audioText": "Ich esse mit meiner Familie zu Abend.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 133,
+          "courseOrder": 133,
+          "corpusRank": 1,
           "tags": [
             "u08",
             "a1-phrase",
@@ -2841,7 +2974,8 @@
           "audioText": "Ich schlafe acht Stunden.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 134,
+          "courseOrder": 134,
+          "corpusRank": 1,
           "tags": [
             "u08",
             "a1-phrase",
@@ -2860,7 +2994,8 @@
           "audioText": "Ich frühstücke immer zu Hause.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 135,
+          "courseOrder": 135,
+          "corpusRank": 1,
           "tags": [
             "u08",
             "a1-line",
@@ -2879,7 +3014,8 @@
           "audioText": "Danach arbeite ich.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 136,
+          "courseOrder": 136,
+          "corpusRank": 1,
           "tags": [
             "u08",
             "a1-line",
@@ -2940,7 +3076,8 @@
           "audioText": "Sonne",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 137,
+          "courseOrder": 137,
+          "corpusRank": 1218,
           "tags": [
             "u09",
             "a1-word",
@@ -2959,7 +3096,8 @@
           "audioText": "Regen",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 138,
+          "courseOrder": 138,
+          "corpusRank": 2163,
           "tags": [
             "u09",
             "a1-word",
@@ -2978,7 +3116,8 @@
           "audioText": "kalt",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 139,
+          "courseOrder": 139,
+          "corpusRank": 1065,
           "tags": [
             "u09",
             "a1-word",
@@ -2997,7 +3136,8 @@
           "audioText": "warm",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 140,
+          "courseOrder": 140,
+          "corpusRank": 2074,
           "tags": [
             "u09",
             "a1-word",
@@ -3016,7 +3156,8 @@
           "audioText": "Mantel",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 141,
+          "courseOrder": 141,
+          "corpusRank": 2690,
           "tags": [
             "u09",
             "a1-word",
@@ -3035,7 +3176,8 @@
           "audioText": "T-Shirt",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 142,
+          "courseOrder": 142,
+          "corpusRank": 7331,
           "tags": [
             "u09",
             "a1-word",
@@ -3054,7 +3196,8 @@
           "audioText": "Schuhe",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 143,
+          "courseOrder": 143,
+          "corpusRank": 1375,
           "tags": [
             "u09",
             "a1-word",
@@ -3073,7 +3216,8 @@
           "audioText": "Regenschirm",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 144,
+          "courseOrder": 144,
+          "corpusRank": 16806,
           "tags": [
             "u09",
             "a1-word",
@@ -3092,7 +3236,8 @@
           "audioText": "Es ist kalt.",
           "note": "Weather uses es ist: es ist kalt, es ist warm.",
           "difficulty": "A1",
-          "frequencyRank": 145,
+          "courseOrder": 145,
+          "corpusRank": null,
           "tags": [
             "u09",
             "a1-grammar",
@@ -3111,7 +3256,8 @@
           "audioText": "Heute scheint die Sonne.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 146,
+          "courseOrder": 146,
+          "corpusRank": 7,
           "tags": [
             "u09",
             "a1-phrase",
@@ -3130,7 +3276,8 @@
           "audioText": "Am Nachmittag gibt es Regen.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 147,
+          "courseOrder": 147,
+          "corpusRank": 8,
           "tags": [
             "u09",
             "a1-phrase",
@@ -3149,7 +3296,8 @@
           "audioText": "Im Winter ist es kalt.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 148,
+          "courseOrder": 148,
+          "corpusRank": 4,
           "tags": [
             "u09",
             "a1-phrase",
@@ -3168,7 +3316,8 @@
           "audioText": "Im Sommer ist es warm.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 149,
+          "courseOrder": 149,
+          "corpusRank": 4,
           "tags": [
             "u09",
             "a1-phrase",
@@ -3187,7 +3336,8 @@
           "audioText": "Ich trage einen Mantel.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 150,
+          "courseOrder": 150,
+          "corpusRank": 1,
           "tags": [
             "u09",
             "a1-phrase",
@@ -3206,7 +3356,8 @@
           "audioText": "Ich trage ein T-Shirt und Schuhe.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 151,
+          "courseOrder": 151,
+          "corpusRank": 1,
           "tags": [
             "u09",
             "a1-phrase",
@@ -3225,7 +3376,8 @@
           "audioText": "Brauche ich einen Regenschirm?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 152,
+          "courseOrder": 152,
+          "corpusRank": 1,
           "tags": [
             "u09",
             "a1-line",
@@ -3244,7 +3396,8 @@
           "audioText": "Ja, es wird regnen.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 153,
+          "courseOrder": 153,
+          "corpusRank": 8,
           "tags": [
             "u09",
             "a1-line",
@@ -3305,7 +3458,8 @@
           "audioText": "Zug",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 154,
+          "courseOrder": 154,
+          "corpusRank": 1072,
           "tags": [
             "u10",
             "a1-word",
@@ -3324,7 +3478,8 @@
           "audioText": "Fahrkarte",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 155,
+          "courseOrder": 155,
+          "corpusRank": 10762,
           "tags": [
             "u10",
             "a1-word",
@@ -3343,7 +3498,8 @@
           "audioText": "Hotel",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 156,
+          "courseOrder": 156,
+          "corpusRank": 937,
           "tags": [
             "u10",
             "a1-word",
@@ -3362,7 +3518,8 @@
           "audioText": "Koffer",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 157,
+          "courseOrder": 157,
+          "corpusRank": 1884,
           "tags": [
             "u10",
             "a1-word",
@@ -3381,7 +3538,8 @@
           "audioText": "Flughafen",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 158,
+          "courseOrder": 158,
+          "corpusRank": 2171,
           "tags": [
             "u10",
             "a1-word",
@@ -3400,7 +3558,8 @@
           "audioText": "Reise",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 159,
+          "courseOrder": 159,
+          "corpusRank": 1049,
           "tags": [
             "u10",
             "a1-word",
@@ -3419,7 +3578,8 @@
           "audioText": "Ankunft",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 160,
+          "courseOrder": 160,
+          "corpusRank": 3947,
           "tags": [
             "u10",
             "a1-word",
@@ -3438,7 +3598,8 @@
           "audioText": "Abfahrt",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 161,
+          "courseOrder": 161,
+          "corpusRank": 9905,
           "tags": [
             "u10",
             "a1-word",
@@ -3457,7 +3618,8 @@
           "audioText": "Der Zug fährt um sieben.",
           "note": "Fahren is irregular: er fährt.",
           "difficulty": "A1",
-          "frequencyRank": 162,
+          "courseOrder": 162,
+          "corpusRank": null,
           "tags": [
             "u10",
             "a1-grammar",
@@ -3476,7 +3638,8 @@
           "audioText": "Eine Fahrkarte für den Zug, bitte.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 163,
+          "courseOrder": 163,
+          "corpusRank": 21,
           "tags": [
             "u10",
             "a1-phrase",
@@ -3495,7 +3658,8 @@
           "audioText": "Das Hotel ist nah.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 164,
+          "courseOrder": 164,
+          "corpusRank": 3,
           "tags": [
             "u10",
             "a1-phrase",
@@ -3514,7 +3678,8 @@
           "audioText": "Mein Koffer ist klein.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 165,
+          "courseOrder": 165,
+          "corpusRank": 4,
           "tags": [
             "u10",
             "a1-phrase",
@@ -3533,7 +3698,8 @@
           "audioText": "Ich fahre zum Flughafen.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 166,
+          "courseOrder": 166,
+          "corpusRank": 1,
           "tags": [
             "u10",
             "a1-phrase",
@@ -3552,7 +3718,8 @@
           "audioText": "Die Reise dauert zwei Stunden.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 167,
+          "courseOrder": 167,
+          "corpusRank": 7,
           "tags": [
             "u10",
             "a1-phrase",
@@ -3571,7 +3738,8 @@
           "audioText": "Die Ankunft ist um sechs Uhr.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 168,
+          "courseOrder": 168,
+          "corpusRank": 4,
           "tags": [
             "u10",
             "a1-phrase",
@@ -3590,7 +3758,8 @@
           "audioText": "Um wie viel Uhr ist die Abfahrt?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 169,
+          "courseOrder": 169,
+          "corpusRank": 4,
           "tags": [
             "u10",
             "a1-line",
@@ -3609,7 +3778,8 @@
           "audioText": "Um sieben Uhr, Tor vier.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 170,
+          "courseOrder": 170,
+          "corpusRank": 63,
           "tags": [
             "u10",
             "a1-line",
@@ -3670,7 +3840,8 @@
           "audioText": "gestern",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 171,
+          "courseOrder": 171,
+          "corpusRank": 475,
           "tags": [
             "u11",
             "a2-word",
@@ -3689,7 +3860,8 @@
           "audioText": "Film",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 172,
+          "courseOrder": 172,
+          "corpusRank": 674,
           "tags": [
             "u11",
             "a2-word",
@@ -3708,7 +3880,8 @@
           "audioText": "gegangen",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 173,
+          "courseOrder": 173,
+          "corpusRank": 752,
           "tags": [
             "u11",
             "a2-word",
@@ -3727,7 +3900,8 @@
           "audioText": "gemacht",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 174,
+          "courseOrder": 174,
+          "corpusRank": 199,
           "tags": [
             "u11",
             "a2-word",
@@ -3746,7 +3920,8 @@
           "audioText": "gesehen",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 175,
+          "courseOrder": 175,
+          "corpusRank": 185,
           "tags": [
             "u11",
             "a2-word",
@@ -3765,7 +3940,8 @@
           "audioText": "gegessen",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 176,
+          "courseOrder": 176,
+          "corpusRank": 1399,
           "tags": [
             "u11",
             "a2-word",
@@ -3784,7 +3960,8 @@
           "audioText": "müde",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 177,
+          "courseOrder": 177,
+          "corpusRank": null,
           "tags": [
             "u11",
             "a2-word",
@@ -3803,7 +3980,8 @@
           "audioText": "war",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 178,
+          "courseOrder": 178,
+          "corpusRank": 33,
           "tags": [
             "u11",
             "a2-word",
@@ -3822,7 +4000,8 @@
           "audioText": "Ich bin ins Kino gegangen.",
           "note": "The perfect tense uses haben or sein plus a participle.",
           "difficulty": "A2",
-          "frequencyRank": 179,
+          "courseOrder": 179,
+          "corpusRank": null,
           "tags": [
             "u11",
             "a2-grammar",
@@ -3841,7 +4020,8 @@
           "audioText": "Gestern bin ich ins Kino gegangen.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 180,
+          "courseOrder": 180,
+          "corpusRank": 1,
           "tags": [
             "u11",
             "a2-phrase",
@@ -3860,7 +4040,8 @@
           "audioText": "Gestern Abend habe ich einen Film gesehen.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 181,
+          "courseOrder": 181,
+          "corpusRank": 1,
           "tags": [
             "u11",
             "a2-phrase",
@@ -3879,7 +4060,8 @@
           "audioText": "Ich habe Essen gemacht.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 182,
+          "courseOrder": 182,
+          "corpusRank": 1,
           "tags": [
             "u11",
             "a2-phrase",
@@ -3898,7 +4080,8 @@
           "audioText": "Ich habe mit Freunden gegessen.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 183,
+          "courseOrder": 183,
+          "corpusRank": 1,
           "tags": [
             "u11",
             "a2-phrase",
@@ -3917,7 +4100,8 @@
           "audioText": "Ich war den ganzen Tag müde.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 184,
+          "courseOrder": 184,
+          "corpusRank": 1,
           "tags": [
             "u11",
             "a2-phrase",
@@ -3936,7 +4120,8 @@
           "audioText": "Es war ein lustiges Wochenende.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 185,
+          "courseOrder": 185,
+          "corpusRank": 8,
           "tags": [
             "u11",
             "a2-phrase",
@@ -3955,7 +4140,8 @@
           "audioText": "Was hast du am Samstag gemacht?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 186,
+          "courseOrder": 186,
+          "corpusRank": 5,
           "tags": [
             "u11",
             "a2-line",
@@ -3974,7 +4160,8 @@
           "audioText": "Nichts Besonderes, ich habe mich ausgeruht.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 187,
+          "courseOrder": 187,
+          "corpusRank": 1,
           "tags": [
             "u11",
             "a2-line",
@@ -4035,7 +4222,8 @@
           "audioText": "Kopf",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 188,
+          "courseOrder": 188,
+          "corpusRank": 375,
           "tags": [
             "u12",
             "a2-word",
@@ -4054,7 +4242,8 @@
           "audioText": "Magen",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 189,
+          "courseOrder": 189,
+          "corpusRank": 3064,
           "tags": [
             "u12",
             "a2-word",
@@ -4073,7 +4262,8 @@
           "audioText": "Fieber",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 190,
+          "courseOrder": 190,
+          "corpusRank": 3237,
           "tags": [
             "u12",
             "a2-word",
@@ -4092,7 +4282,8 @@
           "audioText": "Schmerz",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 191,
+          "courseOrder": 191,
+          "corpusRank": 1499,
           "tags": [
             "u12",
             "a2-word",
@@ -4111,7 +4302,8 @@
           "audioText": "Arzt",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 192,
+          "courseOrder": 192,
+          "corpusRank": 729,
           "tags": [
             "u12",
             "a2-word",
@@ -4130,7 +4322,8 @@
           "audioText": "Apotheke",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 193,
+          "courseOrder": 193,
+          "corpusRank": 7610,
           "tags": [
             "u12",
             "a2-word",
@@ -4149,7 +4342,8 @@
           "audioText": "Tablette",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 194,
+          "courseOrder": 194,
+          "corpusRank": 14139,
           "tags": [
             "u12",
             "a2-word",
@@ -4168,7 +4362,8 @@
           "audioText": "Ruhe",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 195,
+          "courseOrder": 195,
+          "corpusRank": 468,
           "tags": [
             "u12",
             "a2-word",
@@ -4187,7 +4382,8 @@
           "audioText": "Ich habe Kopfschmerzen.",
           "note": "German often builds body-part pain into one compound noun.",
           "difficulty": "A2",
-          "frequencyRank": 196,
+          "courseOrder": 196,
+          "corpusRank": null,
           "tags": [
             "u12",
             "a2-grammar",
@@ -4206,7 +4402,8 @@
           "audioText": "Mir tut der Kopf weh.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 197,
+          "courseOrder": 197,
+          "corpusRank": 10,
           "tags": [
             "u12",
             "a2-phrase",
@@ -4225,7 +4422,8 @@
           "audioText": "Mir tut der Magen weh.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 198,
+          "courseOrder": 198,
+          "corpusRank": 10,
           "tags": [
             "u12",
             "a2-phrase",
@@ -4244,7 +4442,8 @@
           "audioText": "Ich habe Fieber.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 199,
+          "courseOrder": 199,
+          "corpusRank": 1,
           "tags": [
             "u12",
             "a2-phrase",
@@ -4263,7 +4462,8 @@
           "audioText": "Ich brauche eine Tablette gegen den Schmerz.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 200,
+          "courseOrder": 200,
+          "corpusRank": 1,
           "tags": [
             "u12",
             "a2-phrase",
@@ -4282,7 +4482,8 @@
           "audioText": "Ich gehe zum Arzt.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 201,
+          "courseOrder": 201,
+          "corpusRank": 1,
           "tags": [
             "u12",
             "a2-phrase",
@@ -4301,7 +4502,8 @@
           "audioText": "Die Apotheke ist nah.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 202,
+          "courseOrder": 202,
+          "corpusRank": 4,
           "tags": [
             "u12",
             "a2-phrase",
@@ -4320,7 +4522,8 @@
           "audioText": "Du brauchst Ruhe.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 203,
+          "courseOrder": 203,
+          "corpusRank": 5,
           "tags": [
             "u12",
             "a2-line",
@@ -4339,7 +4542,8 @@
           "audioText": "Trink Wasser und schlaf.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 204,
+          "courseOrder": 204,
+          "corpusRank": 9,
           "tags": [
             "u12",
             "a2-line",
@@ -4400,7 +4604,8 @@
           "audioText": "Büro",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 205,
+          "courseOrder": 205,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-word",
@@ -4419,7 +4624,8 @@
           "audioText": "Chef",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 206,
+          "courseOrder": 206,
+          "corpusRank": 1036,
           "tags": [
             "u13",
             "a2-word",
@@ -4438,7 +4644,8 @@
           "audioText": "Besprechung",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 207,
+          "courseOrder": 207,
+          "corpusRank": 5820,
           "tags": [
             "u13",
             "a2-word",
@@ -4457,7 +4664,8 @@
           "audioText": "Studium",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 208,
+          "courseOrder": 208,
+          "corpusRank": 5821,
           "tags": [
             "u13",
             "a2-word",
@@ -4476,7 +4684,8 @@
           "audioText": "Prüfung",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 209,
+          "courseOrder": 209,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-word",
@@ -4495,7 +4704,8 @@
           "audioText": "studiere",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 210,
+          "courseOrder": 210,
+          "corpusRank": 10471,
           "tags": [
             "u13",
             "a2-word",
@@ -4514,7 +4724,8 @@
           "audioText": "lernen",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 211,
+          "courseOrder": 211,
+          "corpusRank": 689,
           "tags": [
             "u13",
             "a2-word",
@@ -4533,7 +4744,8 @@
           "audioText": "Beruf",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 212,
+          "courseOrder": 212,
+          "corpusRank": 2437,
           "tags": [
             "u13",
             "a2-word",
@@ -4552,7 +4764,8 @@
           "audioText": "Ich studiere an der Universität.",
           "note": "Studieren is regular: ich studiere, du studierst.",
           "difficulty": "A2",
-          "frequencyRank": 213,
+          "courseOrder": 213,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-grammar",
@@ -4571,7 +4784,8 @@
           "audioText": "Ich arbeite in einem Büro.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 214,
+          "courseOrder": 214,
+          "corpusRank": 1,
           "tags": [
             "u13",
             "a2-phrase",
@@ -4590,7 +4804,8 @@
           "audioText": "Mein Chef ist nett.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 215,
+          "courseOrder": 215,
+          "corpusRank": 4,
           "tags": [
             "u13",
             "a2-phrase",
@@ -4609,7 +4824,8 @@
           "audioText": "Ich habe um zehn Uhr eine Besprechung.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 216,
+          "courseOrder": 216,
+          "corpusRank": 1,
           "tags": [
             "u13",
             "a2-phrase",
@@ -4628,7 +4844,8 @@
           "audioText": "Ich mache ein Studium.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 217,
+          "courseOrder": 217,
+          "corpusRank": 1,
           "tags": [
             "u13",
             "a2-phrase",
@@ -4647,7 +4864,8 @@
           "audioText": "Ich habe morgen eine Prüfung.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 218,
+          "courseOrder": 218,
+          "corpusRank": 1,
           "tags": [
             "u13",
             "a2-phrase",
@@ -4666,7 +4884,8 @@
           "audioText": "Ich möchte mehr lernen.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 219,
+          "courseOrder": 219,
+          "corpusRank": 1,
           "tags": [
             "u13",
             "a2-phrase",
@@ -4685,7 +4904,8 @@
           "audioText": "Was ist dein Beruf?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 220,
+          "courseOrder": 220,
+          "corpusRank": 4,
           "tags": [
             "u13",
             "a2-line",
@@ -4704,7 +4924,8 @@
           "audioText": "Ich studiere und arbeite gleichzeitig.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 221,
+          "courseOrder": 221,
+          "corpusRank": 1,
           "tags": [
             "u13",
             "a2-line",
@@ -4765,7 +4986,8 @@
           "audioText": "Haus",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 222,
+          "courseOrder": 222,
+          "corpusRank": 255,
           "tags": [
             "u14",
             "a2-word",
@@ -4784,7 +5006,8 @@
           "audioText": "Küche",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 223,
+          "courseOrder": 223,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-word",
@@ -4803,7 +5026,8 @@
           "audioText": "Schlafzimmer",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 224,
+          "courseOrder": 224,
+          "corpusRank": 2458,
           "tags": [
             "u14",
             "a2-word",
@@ -4822,7 +5046,8 @@
           "audioText": "Wohnzimmer",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 225,
+          "courseOrder": 225,
+          "corpusRank": 3990,
           "tags": [
             "u14",
             "a2-word",
@@ -4841,7 +5066,8 @@
           "audioText": "Sofa",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 226,
+          "courseOrder": 226,
+          "corpusRank": 4838,
           "tags": [
             "u14",
             "a2-word",
@@ -4860,7 +5086,8 @@
           "audioText": "sauber",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 227,
+          "courseOrder": 227,
+          "corpusRank": 1315,
           "tags": [
             "u14",
             "a2-word",
@@ -4879,7 +5106,8 @@
           "audioText": "wasche",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 228,
+          "courseOrder": 228,
+          "corpusRank": 9985,
           "tags": [
             "u14",
             "a2-word",
@@ -4898,7 +5126,8 @@
           "audioText": "Teller",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 229,
+          "courseOrder": 229,
+          "corpusRank": 3595,
           "tags": [
             "u14",
             "a2-word",
@@ -4917,7 +5146,8 @@
           "audioText": "Ich putze das Bad.",
           "note": "Putzen is regular: ich putze, du putzt.",
           "difficulty": "A2",
-          "frequencyRank": 230,
+          "courseOrder": 230,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-grammar",
@@ -4936,7 +5166,8 @@
           "audioText": "Mein Haus ist klein.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 231,
+          "courseOrder": 231,
+          "corpusRank": 4,
           "tags": [
             "u14",
             "a2-phrase",
@@ -4955,7 +5186,8 @@
           "audioText": "Die Küche ist sauber.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 232,
+          "courseOrder": 232,
+          "corpusRank": 4,
           "tags": [
             "u14",
             "a2-phrase",
@@ -4974,7 +5206,8 @@
           "audioText": "Das Schlafzimmer hat ein Bett.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 233,
+          "courseOrder": 233,
+          "corpusRank": 3,
           "tags": [
             "u14",
             "a2-phrase",
@@ -4993,7 +5226,8 @@
           "audioText": "Im Wohnzimmer gibt es ein Sofa.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 234,
+          "courseOrder": 234,
+          "corpusRank": 8,
           "tags": [
             "u14",
             "a2-phrase",
@@ -5012,7 +5246,8 @@
           "audioText": "Ich wasche die Teller.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 235,
+          "courseOrder": 235,
+          "corpusRank": 1,
           "tags": [
             "u14",
             "a2-phrase",
@@ -5031,7 +5266,8 @@
           "audioText": "Ich putze am Samstag das Bad.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 236,
+          "courseOrder": 236,
+          "corpusRank": 1,
           "tags": [
             "u14",
             "a2-phrase",
@@ -5050,7 +5286,8 @@
           "audioText": "Kannst du mir helfen?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 237,
+          "courseOrder": 237,
+          "corpusRank": 5,
           "tags": [
             "u14",
             "a2-line",
@@ -5069,7 +5306,8 @@
           "audioText": "Ja, ich wasche die Wäsche.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 238,
+          "courseOrder": 238,
+          "corpusRank": 1,
           "tags": [
             "u14",
             "a2-line",
@@ -5130,7 +5368,8 @@
           "audioText": "glaube",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 239,
+          "courseOrder": 239,
+          "corpusRank": 180,
           "tags": [
             "u15",
             "a2-word",
@@ -5149,7 +5388,8 @@
           "audioText": "denke",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 240,
+          "courseOrder": 240,
+          "corpusRank": 256,
           "tags": [
             "u15",
             "a2-word",
@@ -5168,7 +5408,8 @@
           "audioText": "gefällt",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 241,
+          "courseOrder": 241,
+          "corpusRank": 30172,
           "tags": [
             "u15",
             "a2-word",
@@ -5187,7 +5428,8 @@
           "audioText": "liebe",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 242,
+          "courseOrder": 242,
+          "corpusRank": 188,
           "tags": [
             "u15",
             "a2-word",
@@ -5206,7 +5448,8 @@
           "audioText": "besser",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 243,
+          "courseOrder": 243,
+          "corpusRank": 204,
           "tags": [
             "u15",
             "a2-word",
@@ -5225,7 +5468,8 @@
           "audioText": "schlimmer",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 244,
+          "courseOrder": 244,
+          "corpusRank": 978,
           "tags": [
             "u15",
             "a2-word",
@@ -5244,7 +5488,8 @@
           "audioText": "Meinung",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 245,
+          "courseOrder": 245,
+          "corpusRank": 872,
           "tags": [
             "u15",
             "a2-word",
@@ -5263,7 +5508,8 @@
           "audioText": "einverstanden",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 246,
+          "courseOrder": 246,
+          "corpusRank": 1537,
           "tags": [
             "u15",
             "a2-word",
@@ -5282,7 +5528,8 @@
           "audioText": "Das gefällt mir.",
           "note": "Gefallen works like gefallen plus dative: das gefällt mir.",
           "difficulty": "A2",
-          "frequencyRank": 247,
+          "courseOrder": 247,
+          "corpusRank": null,
           "tags": [
             "u15",
             "a2-grammar",
@@ -5301,7 +5548,8 @@
           "audioText": "Ich glaube, das ist eine gute Idee.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 248,
+          "courseOrder": 248,
+          "corpusRank": 1,
           "tags": [
             "u15",
             "a2-phrase",
@@ -5320,7 +5568,8 @@
           "audioText": "Ich denke, das ist schwierig.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 249,
+          "courseOrder": 249,
+          "corpusRank": 1,
           "tags": [
             "u15",
             "a2-phrase",
@@ -5339,7 +5588,8 @@
           "audioText": "Der Kaffee gefällt mir.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 250,
+          "courseOrder": 250,
+          "corpusRank": 10,
           "tags": [
             "u15",
             "a2-phrase",
@@ -5358,7 +5608,8 @@
           "audioText": "Ich liebe dieses Lied.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 251,
+          "courseOrder": 251,
+          "corpusRank": 1,
           "tags": [
             "u15",
             "a2-phrase",
@@ -5377,7 +5628,8 @@
           "audioText": "Es ist besser zu ruhen.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 252,
+          "courseOrder": 252,
+          "corpusRank": 4,
           "tags": [
             "u15",
             "a2-phrase",
@@ -5396,7 +5648,8 @@
           "audioText": "Es ist schlimmer zu warten.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 253,
+          "courseOrder": 253,
+          "corpusRank": 4,
           "tags": [
             "u15",
             "a2-phrase",
@@ -5415,7 +5668,8 @@
           "audioText": "Bist du einverstanden?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 254,
+          "courseOrder": 254,
+          "corpusRank": 5,
           "tags": [
             "u15",
             "a2-line",
@@ -5434,7 +5688,8 @@
           "audioText": "Ja, meiner Meinung nach ja.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 255,
+          "courseOrder": 255,
+          "corpusRank": 17,
           "tags": [
             "u15",
             "a2-line",
@@ -5495,7 +5750,8 @@
           "audioText": "Pläne",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 256,
+          "courseOrder": 256,
+          "corpusRank": 8086,
           "tags": [
             "u16",
             "a2-word",
@@ -5514,7 +5770,8 @@
           "audioText": "Party",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 257,
+          "courseOrder": 257,
+          "corpusRank": 743,
           "tags": [
             "u16",
             "a2-word",
@@ -5533,7 +5790,8 @@
           "audioText": "Abendessen",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 258,
+          "courseOrder": 258,
+          "corpusRank": 1400,
           "tags": [
             "u16",
             "a2-word",
@@ -5552,7 +5810,8 @@
           "audioText": "treffen",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 259,
+          "courseOrder": 259,
+          "corpusRank": 415,
           "tags": [
             "u16",
             "a2-word",
@@ -5571,7 +5830,8 @@
           "audioText": "gehen",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 260,
+          "courseOrder": 260,
+          "corpusRank": 106,
           "tags": [
             "u16",
             "a2-word",
@@ -5590,7 +5850,8 @@
           "audioText": "kann",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 261,
+          "courseOrder": 261,
+          "corpusRank": 51,
           "tags": [
             "u16",
             "a2-word",
@@ -5609,7 +5870,8 @@
           "audioText": "Freitag",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 262,
+          "courseOrder": 262,
+          "corpusRank": 2097,
           "tags": [
             "u16",
             "a2-word",
@@ -5628,7 +5890,8 @@
           "audioText": "Lust",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 263,
+          "courseOrder": 263,
+          "corpusRank": 1259,
           "tags": [
             "u16",
             "a2-word",
@@ -5647,7 +5910,8 @@
           "audioText": "Ich lade dich ein.",
           "note": "Einladen is separable: ich lade ... ein.",
           "difficulty": "A2",
-          "frequencyRank": 264,
+          "courseOrder": 264,
+          "corpusRank": null,
           "tags": [
             "u16",
             "a2-grammar",
@@ -5666,7 +5930,8 @@
           "audioText": "Hast du am Freitag Pläne?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 265,
+          "courseOrder": 265,
+          "corpusRank": 5,
           "tags": [
             "u16",
             "a2-phrase",
@@ -5685,7 +5950,8 @@
           "audioText": "Am Samstag gibt es eine Party.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 266,
+          "courseOrder": 266,
+          "corpusRank": 8,
           "tags": [
             "u16",
             "a2-phrase",
@@ -5704,7 +5970,8 @@
           "audioText": "Ich lade dich zum Abendessen ein.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 267,
+          "courseOrder": 267,
+          "corpusRank": 1,
           "tags": [
             "u16",
             "a2-phrase",
@@ -5723,7 +5990,8 @@
           "audioText": "Treffen wir uns um acht?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 268,
+          "courseOrder": 268,
+          "corpusRank": 11,
           "tags": [
             "u16",
             "a2-phrase",
@@ -5742,7 +6010,8 @@
           "audioText": "Wir gehen ins Kino.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 269,
+          "courseOrder": 269,
+          "corpusRank": 11,
           "tags": [
             "u16",
             "a2-phrase",
@@ -5761,7 +6030,8 @@
           "audioText": "Hast du Lust mitzukommen?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 270,
+          "courseOrder": 270,
+          "corpusRank": 5,
           "tags": [
             "u16",
             "a2-phrase",
@@ -5780,7 +6050,8 @@
           "audioText": "Ich würde gern, danke.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 271,
+          "courseOrder": 271,
+          "corpusRank": 1,
           "tags": [
             "u16",
             "a2-line",
@@ -5799,7 +6070,8 @@
           "audioText": "Tut mir leid, ich kann nicht.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 272,
+          "courseOrder": 272,
+          "corpusRank": 1,
           "tags": [
             "u16",
             "a2-line",
@@ -5860,7 +6132,8 @@
           "audioText": "Geschäft",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 273,
+          "courseOrder": 273,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-word",
@@ -5879,7 +6152,8 @@
           "audioText": "Größe",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 274,
+          "courseOrder": 274,
+          "corpusRank": 462,
           "tags": [
             "u17",
             "a2-word",
@@ -5898,7 +6172,8 @@
           "audioText": "Umkleidekabine",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 275,
+          "courseOrder": 275,
+          "corpusRank": 38744,
           "tags": [
             "u17",
             "a2-word",
@@ -5917,7 +6192,8 @@
           "audioText": "Hemd",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 276,
+          "courseOrder": 276,
+          "corpusRank": 2548,
           "tags": [
             "u17",
             "a2-word",
@@ -5936,7 +6212,8 @@
           "audioText": "Hose",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 277,
+          "courseOrder": 277,
+          "corpusRank": 1797,
           "tags": [
             "u17",
             "a2-word",
@@ -5955,7 +6232,8 @@
           "audioText": "blau",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 278,
+          "courseOrder": 278,
+          "corpusRank": 2566,
           "tags": [
             "u17",
             "a2-word",
@@ -5974,7 +6252,8 @@
           "audioText": "günstig",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 279,
+          "courseOrder": 279,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-word",
@@ -5993,7 +6272,8 @@
           "audioText": "anprobieren",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 280,
+          "courseOrder": 280,
+          "corpusRank": 15751,
           "tags": [
             "u17",
             "a2-word",
@@ -6012,7 +6292,8 @@
           "audioText": "Das Hemd ist blau.",
           "note": "Colours follow the noun and take no ending after sein: das Hemd ist blau.",
           "difficulty": "A2",
-          "frequencyRank": 281,
+          "courseOrder": 281,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-grammar",
@@ -6031,7 +6312,8 @@
           "audioText": "Ich gehe ins Geschäft.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 282,
+          "courseOrder": 282,
+          "corpusRank": 1,
           "tags": [
             "u17",
             "a2-phrase",
@@ -6050,7 +6332,8 @@
           "audioText": "Hast du eine größere Größe?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 283,
+          "courseOrder": 283,
+          "corpusRank": 5,
           "tags": [
             "u17",
             "a2-phrase",
@@ -6069,7 +6352,8 @@
           "audioText": "Die Umkleidekabine ist dort.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 284,
+          "courseOrder": 284,
+          "corpusRank": 4,
           "tags": [
             "u17",
             "a2-phrase",
@@ -6088,7 +6372,8 @@
           "audioText": "Mir gefällt dieses Hemd.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 285,
+          "courseOrder": 285,
+          "corpusRank": 18,
           "tags": [
             "u17",
             "a2-phrase",
@@ -6107,7 +6392,8 @@
           "audioText": "Diese Hose ist blau.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 286,
+          "courseOrder": 286,
+          "corpusRank": 4,
           "tags": [
             "u17",
             "a2-phrase",
@@ -6126,7 +6412,8 @@
           "audioText": "Das ist günstig.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 287,
+          "courseOrder": 287,
+          "corpusRank": 3,
           "tags": [
             "u17",
             "a2-phrase",
@@ -6145,7 +6432,8 @@
           "audioText": "Kann ich es anprobieren?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 288,
+          "courseOrder": 288,
+          "corpusRank": 1,
           "tags": [
             "u17",
             "a2-line",
@@ -6164,7 +6452,8 @@
           "audioText": "Natürlich, die Umkleidekabine ist hinten.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 289,
+          "courseOrder": 289,
+          "corpusRank": 4,
           "tags": [
             "u17",
             "a2-line",
@@ -6225,7 +6514,8 @@
           "audioText": "zuerst",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 290,
+          "courseOrder": 290,
+          "corpusRank": 628,
           "tags": [
             "u18",
             "a2-word",
@@ -6244,7 +6534,8 @@
           "audioText": "schließlich",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 291,
+          "courseOrder": 291,
+          "corpusRank": 1506,
           "tags": [
             "u18",
             "a2-word",
@@ -6263,7 +6554,8 @@
           "audioText": "während",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 292,
+          "courseOrder": 292,
+          "corpusRank": null,
           "tags": [
             "u18",
             "a2-word",
@@ -6282,7 +6574,8 @@
           "audioText": "als",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 293,
+          "courseOrder": 293,
+          "corpusRank": 55,
           "tags": [
             "u18",
             "a2-word",
@@ -6301,7 +6594,8 @@
           "audioText": "begann",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 294,
+          "courseOrder": 294,
+          "corpusRank": 2195,
           "tags": [
             "u18",
             "a2-word",
@@ -6320,7 +6614,8 @@
           "audioText": "endete",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 295,
+          "courseOrder": 295,
+          "corpusRank": 6959,
           "tags": [
             "u18",
             "a2-word",
@@ -6339,7 +6634,8 @@
           "audioText": "Geschichte",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 296,
+          "courseOrder": 296,
+          "corpusRank": 496,
           "tags": [
             "u18",
             "a2-word",
@@ -6358,7 +6654,8 @@
           "audioText": "passiert",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 297,
+          "courseOrder": 297,
+          "corpusRank": 202,
           "tags": [
             "u18",
             "a2-word",
@@ -6377,7 +6674,8 @@
           "audioText": "Es hat angefangen zu regnen.",
           "note": "The perfect tense puts the participle at the end: hat ... angefangen.",
           "difficulty": "A2",
-          "frequencyRank": 298,
+          "courseOrder": 298,
+          "corpusRank": null,
           "tags": [
             "u18",
             "a2-grammar",
@@ -6396,7 +6694,8 @@
           "audioText": "Zuerst sind wir zum Markt gegangen.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 299,
+          "courseOrder": 299,
+          "corpusRank": 11,
           "tags": [
             "u18",
             "a2-phrase",
@@ -6415,7 +6714,8 @@
           "audioText": "Dann sind wir durch das Zentrum gelaufen.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 300,
+          "courseOrder": 300,
+          "corpusRank": 3,
           "tags": [
             "u18",
             "a2-phrase",
@@ -6434,7 +6734,8 @@
           "audioText": "Schließlich haben wir das Museum gefunden.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 301,
+          "courseOrder": 301,
+          "corpusRank": 3,
           "tags": [
             "u18",
             "a2-phrase",
@@ -6453,7 +6754,8 @@
           "audioText": "Während wir liefen, hat es geregnet.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 302,
+          "courseOrder": 302,
+          "corpusRank": 8,
           "tags": [
             "u18",
             "a2-phrase",
@@ -6472,7 +6774,8 @@
           "audioText": "Als wir ankamen, war es geschlossen.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 303,
+          "courseOrder": 303,
+          "corpusRank": 8,
           "tags": [
             "u18",
             "a2-phrase",
@@ -6491,7 +6794,8 @@
           "audioText": "Die Geschichte begann so.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 304,
+          "courseOrder": 304,
+          "corpusRank": 7,
           "tags": [
             "u18",
             "a2-phrase",
@@ -6510,7 +6814,8 @@
           "audioText": "Und was ist dann passiert?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 305,
+          "courseOrder": 305,
+          "corpusRank": 4,
           "tags": [
             "u18",
             "a2-line",
@@ -6529,7 +6834,8 @@
           "audioText": "Es endete gut, zum Glück.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 306,
+          "courseOrder": 306,
+          "corpusRank": 8,
           "tags": [
             "u18",
             "a2-line",

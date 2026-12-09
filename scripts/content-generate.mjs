@@ -197,8 +197,15 @@ function parseSource(language, text) {
   return units;
 }
 
+function loadFrequency(language) {
+  const file = path.join(root, "content", "frequency", `${language}.json`);
+  if (!fs.existsSync(file)) return { items: {} };
+  return JSON.parse(fs.readFileSync(file, "utf8"));
+}
+
 function buildCourse(language, units) {
   const used = new Set();
+  const frequency = loadFrequency(language);
   let rank = 0;
   let grammarCount = 0;
 
@@ -248,7 +255,8 @@ function buildCourse(language, units) {
           audioText: sourceItem.target.replace(/^[—–-]\s*/, ""),
           note,
           difficulty: unit.cefr,
-          frequencyRank: rank,
+          courseOrder: rank,
+          corpusRank: frequency.items?.[id] ?? null,
           tags: [unit.id, `${unit.cefr.toLowerCase()}-${sourceItem.kind}`, sourceItem.kind],
           reviewStatus: "needs-native-review",
           source: "linguaforge-authored-seed",
@@ -312,7 +320,7 @@ function writeReviewQueue() {
     "",
     "Every item in the static curriculum is marked `needs-native-review` in JSON. The",
     "course was composed from authored seeds by a deterministic script (examples,",
-    "romanization, ranks, tags); no native speaker has checked it yet. Treat it as a",
+    "romanization, ordering, tags); no native speaker has checked it yet. Treat it as a",
     "strong draft, not as a finished course.",
     "",
     "| Language | Units | Items | Flagged |",
@@ -337,7 +345,26 @@ function writeReviewQueue() {
     "- every item has a translation, example sentence, audio text, difficulty and tags",
     "- every Japanese item has romanization (generated from kana)",
     "- every word is used by a phrase in the same unit",
-    "- 12–20 items per unit, at least 300 per language, CEFR order, contiguous ranks",
+    "- 12–20 items per unit, at least 300 per language, CEFR order, a contiguous course order",
+    "- a corpus rank from an openly licensed list (es/fr/de); Japanese cannot be ranked this way",
+    "",
+    "## Ranks and licences",
+    "",
+    "- `courseOrder` is the authored teaching sequence. It claims nothing about real-world",
+    "  frequency; earlier units are simply taught first.",
+    "- `corpusRank` comes from Hermit Dave's FrequencyWords lists (OpenSubtitles 2018,",
+    "  CC BY-SA 4.0). It is the lowest rank among an item's tokens, so it is a rough",
+    "  frequency signal, not a lemma-level count. Items the list does not contain keep",
+    "  `null` rather than a guessed number. See `CREDITS.md`.",
+    "- Japanese items are all `null`: the open lists tokenise kanji, while this course is",
+    "  written in spaced kana. A rank would describe a different unit.",
+    "",
+    "## Automated back-translation",
+    "",
+    "`npm run content:crosscheck` can ask an LLM to back-translate sampled items and rank",
+    "the disagreements with the stored English. It is a triage aid that reduces the",
+    "native reviewer's reading load. It does not replace a native speaker, and it cannot",
+    "certify register, politeness or regional usage.",
     "",
     "## Licensing",
     "",
@@ -345,7 +372,16 @@ function writeReviewQueue() {
     "for this project. See `CREDITS.md`.",
     "",
   ];
-  fs.writeFileSync(path.join(root, "docs", "REVIEW-QUEUE.md"), lines.join("\n"), "utf8");
+  const target = path.join(root, "docs", "REVIEW-QUEUE.md");
+  // Keep a previously generated crosscheck section; it is expensive to re-run and
+  // should not be silently erased by a content regeneration.
+  let preserved = "";
+  if (fs.existsSync(target)) {
+    const previous = fs.readFileSync(target, "utf8");
+    const match = /<!-- crosscheck:start -->[\s\S]*?<!-- crosscheck:end -->/.exec(previous);
+    if (match) preserved = `\n${match[0]}\n`;
+  }
+  fs.writeFileSync(target, `${lines.join("\n")}${preserved}`, "utf8");
 }
 
 /**

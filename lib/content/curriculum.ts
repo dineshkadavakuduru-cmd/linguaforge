@@ -18,7 +18,9 @@ export interface CurriculumItem {
   audioText: string;
   note: string;
   difficulty: CefrLevel;
-  frequencyRank: number;
+  courseOrder: number;
+  /** Measured corpus rank from an openly licensed list, or null when none applies. */
+  corpusRank: number | null;
   tags: string[];
   reviewStatus: ReviewStatus;
   source: string;

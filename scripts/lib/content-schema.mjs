@@ -102,10 +102,13 @@ export function validateCourse(course, options = {}) {
       if (!REVIEW_STATUSES.has(item.reviewStatus)) errors.push(`${where}: bad reviewStatus.`);
       if (!item.source?.trim()) errors.push(`${where}: missing source.`);
       if (language === "ja" && !item.romanization?.trim()) errors.push(`${where}: Japanese item needs romanization.`);
-      if (typeof item.frequencyRank !== "number" || !Number.isInteger(item.frequencyRank)) {
-        errors.push(`${where}: frequencyRank must be an integer.`);
+      if (typeof item.courseOrder !== "number" || !Number.isInteger(item.courseOrder)) {
+        errors.push(`${where}: courseOrder must be an integer.`);
       } else {
-        ranks.push(item.frequencyRank);
+        ranks.push(item.courseOrder);
+      }
+      if (item.corpusRank !== null && (!Number.isInteger(item.corpusRank) || item.corpusRank < 1)) {
+        errors.push(`${where}: corpusRank must be null or a positive integer.`);
       }
       if (item.kind === "word" && item.target?.trim() && item.example?.trim()) {
         if (normalizedTarget(item.example) === normalizedTarget(item.target)) {
@@ -145,7 +148,7 @@ export function validateCourse(course, options = {}) {
   const sorted = [...ranks].sort((a, b) => a - b);
   for (let index = 0; index < sorted.length; index += 1) {
     if (sorted[index] !== index + 1) {
-      errors.push(`frequencyRank must run 1..${ranks.length} without gaps or repeats.`);
+      errors.push(`courseOrder must run 1..${ranks.length} without gaps or repeats.`);
       break;
     }
   }

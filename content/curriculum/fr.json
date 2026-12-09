@@ -20,7 +20,8 @@
           "audioText": "bonjour",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 1,
+          "courseOrder": 1,
+          "corpusRank": 206,
           "tags": [
             "u01",
             "a1-word",
@@ -39,7 +40,8 @@
           "audioText": "nuit",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 2,
+          "courseOrder": 2,
+          "corpusRank": 207,
           "tags": [
             "u01",
             "a1-word",
@@ -58,7 +60,8 @@
           "audioText": "plaisir",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 3,
+          "courseOrder": 3,
+          "corpusRank": 538,
           "tags": [
             "u01",
             "a1-word",
@@ -77,7 +80,8 @@
           "audioText": "revoir",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 4,
+          "courseOrder": 4,
+          "corpusRank": 343,
           "tags": [
             "u01",
             "a1-word",
@@ -96,7 +100,8 @@
           "audioText": "bien",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 5,
+          "courseOrder": 5,
+          "corpusRank": 37,
           "tags": [
             "u01",
             "a1-word",
@@ -115,7 +120,8 @@
           "audioText": "merci",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 6,
+          "courseOrder": 6,
+          "corpusRank": 95,
           "tags": [
             "u01",
             "a1-word",
@@ -134,7 +140,8 @@
           "audioText": "salut",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 7,
+          "courseOrder": 7,
+          "corpusRank": 202,
           "tags": [
             "u01",
             "a1-word",
@@ -153,7 +160,8 @@
           "audioText": "ça",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 8,
+          "courseOrder": 8,
+          "corpusRank": 185,
           "tags": [
             "u01",
             "a1-word",
@@ -172,7 +180,8 @@
           "audioText": "Comment allez-vous ?",
           "note": "Allez-vous is the polite vous form; use tu with friends.",
           "difficulty": "A1",
-          "frequencyRank": 9,
+          "courseOrder": 9,
+          "corpusRank": null,
           "tags": [
             "u01",
             "a1-grammar",
@@ -191,7 +200,8 @@
           "audioText": "Bonjour, madame.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 10,
+          "courseOrder": 10,
+          "corpusRank": 206,
           "tags": [
             "u01",
             "a1-phrase",
@@ -210,7 +220,8 @@
           "audioText": "Bonne nuit.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 11,
+          "courseOrder": 11,
+          "corpusRank": 172,
           "tags": [
             "u01",
             "a1-phrase",
@@ -229,7 +240,8 @@
           "audioText": "Au revoir.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 12,
+          "courseOrder": 12,
+          "corpusRank": 50,
           "tags": [
             "u01",
             "a1-phrase",
@@ -248,7 +260,8 @@
           "audioText": "Comment ça va ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 13,
+          "courseOrder": 13,
+          "corpusRank": 55,
           "tags": [
             "u01",
             "a1-phrase",
@@ -267,7 +280,8 @@
           "audioText": "Avec plaisir.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 14,
+          "courseOrder": 14,
+          "corpusRank": 44,
           "tags": [
             "u01",
             "a1-phrase",
@@ -286,7 +300,8 @@
           "audioText": "À bientôt.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 15,
+          "courseOrder": 15,
+          "corpusRank": 15515,
           "tags": [
             "u01",
             "a1-phrase",
@@ -305,7 +320,8 @@
           "audioText": "Salut, ça va ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 16,
+          "courseOrder": 16,
+          "corpusRank": 55,
           "tags": [
             "u01",
             "a1-line",
@@ -324,7 +340,8 @@
           "audioText": "Très bien, merci.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 17,
+          "courseOrder": 17,
+          "corpusRank": 37,
           "tags": [
             "u01",
             "a1-line",
@@ -385,7 +402,8 @@
           "audioText": "appelle",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 18,
+          "courseOrder": 18,
+          "corpusRank": 249,
           "tags": [
             "u02",
             "a1-word",
@@ -404,7 +422,8 @@
           "audioText": "suis",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 19,
+          "courseOrder": 19,
+          "corpusRank": 41,
           "tags": [
             "u02",
             "a1-word",
@@ -423,7 +442,8 @@
           "audioText": "habite",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 20,
+          "courseOrder": 20,
+          "corpusRank": 1899,
           "tags": [
             "u02",
             "a1-word",
@@ -442,7 +462,8 @@
           "audioText": "Paris",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 21,
+          "courseOrder": 21,
+          "corpusRank": 1059,
           "tags": [
             "u02",
             "a1-word",
@@ -461,7 +482,8 @@
           "audioText": "espagnol",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 22,
+          "courseOrder": 22,
+          "corpusRank": 3781,
           "tags": [
             "u02",
             "a1-word",
@@ -480,7 +502,8 @@
           "audioText": "anglais",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 23,
+          "courseOrder": 23,
+          "corpusRank": 1218,
           "tags": [
             "u02",
             "a1-word",
@@ -499,7 +522,8 @@
           "audioText": "où",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 24,
+          "courseOrder": 24,
+          "corpusRank": 91,
           "tags": [
             "u02",
             "a1-word",
@@ -518,7 +542,8 @@
           "audioText": "viens",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 25,
+          "courseOrder": 25,
+          "corpusRank": 158,
           "tags": [
             "u02",
             "a1-word",
@@ -537,7 +562,8 @@
           "audioText": "Je suis de France.",
           "note": "Origin uses être plus de: je suis de France.",
           "difficulty": "A1",
-          "frequencyRank": 26,
+          "courseOrder": 26,
+          "corpusRank": null,
           "tags": [
             "u02",
             "a1-grammar",
@@ -556,7 +582,8 @@
           "audioText": "Je m'appelle Ana.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 27,
+          "courseOrder": 27,
+          "corpusRank": 2,
           "tags": [
             "u02",
             "a1-phrase",
@@ -575,7 +602,8 @@
           "audioText": "Comment tu t'appelles ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 28,
+          "courseOrder": 28,
+          "corpusRank": 9,
           "tags": [
             "u02",
             "a1-phrase",
@@ -594,7 +622,8 @@
           "audioText": "J'habite à Paris.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 29,
+          "courseOrder": 29,
+          "corpusRank": 1059,
           "tags": [
             "u02",
             "a1-phrase",
@@ -613,7 +642,8 @@
           "audioText": "Tu viens d'où ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 30,
+          "courseOrder": 30,
+          "corpusRank": 9,
           "tags": [
             "u02",
             "a1-phrase",
@@ -632,7 +662,8 @@
           "audioText": "Je parle espagnol.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 31,
+          "courseOrder": 31,
+          "corpusRank": 2,
           "tags": [
             "u02",
             "a1-phrase",
@@ -651,7 +682,8 @@
           "audioText": "Tu parles anglais ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 32,
+          "courseOrder": 32,
+          "corpusRank": 9,
           "tags": [
             "u02",
             "a1-phrase",
@@ -670,7 +702,8 @@
           "audioText": "Enchanté, je suis Carlos.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 33,
+          "courseOrder": 33,
+          "corpusRank": 2,
           "tags": [
             "u02",
             "a1-line",
@@ -689,7 +722,8 @@
           "audioText": "Je suis de Paris, et toi ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 34,
+          "courseOrder": 34,
+          "corpusRank": 1,
           "tags": [
             "u02",
             "a1-line",
@@ -750,7 +784,8 @@
           "audioText": "mère",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 35,
+          "courseOrder": 35,
+          "corpusRank": 7758,
           "tags": [
             "u03",
             "a1-word",
@@ -769,7 +804,8 @@
           "audioText": "père",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 36,
+          "courseOrder": 36,
+          "corpusRank": 6099,
           "tags": [
             "u03",
             "a1-word",
@@ -788,7 +824,8 @@
           "audioText": "frère",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 37,
+          "courseOrder": 37,
+          "corpusRank": 11811,
           "tags": [
             "u03",
             "a1-word",
@@ -807,7 +844,8 @@
           "audioText": "sœur",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 38,
+          "courseOrder": 38,
+          "corpusRank": 783,
           "tags": [
             "u03",
             "a1-word",
@@ -826,7 +864,8 @@
           "audioText": "famille",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 39,
+          "courseOrder": 39,
+          "corpusRank": 236,
           "tags": [
             "u03",
             "a1-word",
@@ -845,7 +884,8 @@
           "audioText": "ans",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 40,
+          "courseOrder": 40,
+          "corpusRank": 164,
           "tags": [
             "u03",
             "a1-word",
@@ -864,7 +904,8 @@
           "audioText": "fils",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 41,
+          "courseOrder": 41,
+          "corpusRank": 229,
           "tags": [
             "u03",
             "a1-word",
@@ -883,7 +924,8 @@
           "audioText": "ai",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 42,
+          "courseOrder": 42,
+          "corpusRank": 28,
           "tags": [
             "u03",
             "a1-word",
@@ -902,7 +944,8 @@
           "audioText": "J'ai deux frères.",
           "note": "Avoir is irregular: j'ai, tu as, il a.",
           "difficulty": "A1",
-          "frequencyRank": 43,
+          "courseOrder": 43,
+          "corpusRank": null,
           "tags": [
             "u03",
             "a1-grammar",
@@ -921,7 +964,8 @@
           "audioText": "Voici ma mère.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 44,
+          "courseOrder": 44,
+          "corpusRank": 68,
           "tags": [
             "u03",
             "a1-phrase",
@@ -940,7 +984,8 @@
           "audioText": "Mon père s'appelle Louis.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 45,
+          "courseOrder": 45,
+          "corpusRank": 47,
           "tags": [
             "u03",
             "a1-phrase",
@@ -959,7 +1004,8 @@
           "audioText": "J'ai un frère.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 46,
+          "courseOrder": 46,
+          "corpusRank": 10,
           "tags": [
             "u03",
             "a1-phrase",
@@ -978,7 +1024,8 @@
           "audioText": "Ma sœur a vingt ans.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 47,
+          "courseOrder": 47,
+          "corpusRank": 68,
           "tags": [
             "u03",
             "a1-phrase",
@@ -997,7 +1044,8 @@
           "audioText": "Nous sommes une petite famille.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 48,
+          "courseOrder": 48,
+          "corpusRank": 23,
           "tags": [
             "u03",
             "a1-phrase",
@@ -1016,7 +1064,8 @@
           "audioText": "Mon fils a deux ans.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 49,
+          "courseOrder": 49,
+          "corpusRank": 47,
           "tags": [
             "u03",
             "a1-phrase",
@@ -1035,7 +1084,8 @@
           "audioText": "Tu as des frères ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 50,
+          "courseOrder": 50,
+          "corpusRank": 9,
           "tags": [
             "u03",
             "a1-line",
@@ -1054,7 +1104,8 @@
           "audioText": "Oui, une sœur et un frère.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 51,
+          "courseOrder": 51,
+          "corpusRank": 10,
           "tags": [
             "u03",
             "a1-line",
@@ -1115,7 +1166,8 @@
           "audioText": "trois",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 52,
+          "courseOrder": 52,
+          "corpusRank": 234,
           "tags": [
             "u04",
             "a1-word",
@@ -1134,7 +1186,8 @@
           "audioText": "douze",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 53,
+          "courseOrder": 53,
+          "corpusRank": 3838,
           "tags": [
             "u04",
             "a1-word",
@@ -1153,7 +1206,8 @@
           "audioText": "huit",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 54,
+          "courseOrder": 54,
+          "corpusRank": 1244,
           "tags": [
             "u04",
             "a1-word",
@@ -1172,7 +1226,8 @@
           "audioText": "vingt",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 55,
+          "courseOrder": 55,
+          "corpusRank": 2872,
           "tags": [
             "u04",
             "a1-word",
@@ -1191,7 +1246,8 @@
           "audioText": "quatre",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 56,
+          "courseOrder": 56,
+          "corpusRank": 523,
           "tags": [
             "u04",
             "a1-word",
@@ -1210,7 +1266,8 @@
           "audioText": "cinq",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 57,
+          "courseOrder": 57,
+          "corpusRank": 501,
           "tags": [
             "u04",
             "a1-word",
@@ -1229,7 +1286,8 @@
           "audioText": "euros",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 58,
+          "courseOrder": 58,
+          "corpusRank": 5086,
           "tags": [
             "u04",
             "a1-word",
@@ -1248,7 +1306,8 @@
           "audioText": "combien",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 59,
+          "courseOrder": 59,
+          "corpusRank": 283,
           "tags": [
             "u04",
             "a1-word",
@@ -1267,7 +1326,8 @@
           "audioText": "Ça coûte deux euros.",
           "note": "Coûter is regular: ça coûte, ils coûtent.",
           "difficulty": "A1",
-          "frequencyRank": 60,
+          "courseOrder": 60,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-grammar",
@@ -1286,7 +1346,8 @@
           "audioText": "J'ai trois livres.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 61,
+          "courseOrder": 61,
+          "corpusRank": 28,
           "tags": [
             "u04",
             "a1-phrase",
@@ -1305,7 +1366,8 @@
           "audioText": "Il y a douze chaises.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 62,
+          "courseOrder": 62,
+          "corpusRank": 14,
           "tags": [
             "u04",
             "a1-phrase",
@@ -1324,7 +1386,8 @@
           "audioText": "Ça coûte huit euros.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 63,
+          "courseOrder": 63,
+          "corpusRank": 185,
           "tags": [
             "u04",
             "a1-phrase",
@@ -1343,7 +1406,8 @@
           "audioText": "Ça fait vingt euros.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 64,
+          "courseOrder": 64,
+          "corpusRank": 51,
           "tags": [
             "u04",
             "a1-phrase",
@@ -1362,7 +1426,8 @@
           "audioText": "Nous avons besoin de quatre billets.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 65,
+          "courseOrder": 65,
+          "corpusRank": 1,
           "tags": [
             "u04",
             "a1-phrase",
@@ -1381,7 +1446,8 @@
           "audioText": "Mon frère a quinze ans.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 66,
+          "courseOrder": 66,
+          "corpusRank": 47,
           "tags": [
             "u04",
             "a1-phrase",
@@ -1400,7 +1466,8 @@
           "audioText": "Combien ça coûte ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 67,
+          "courseOrder": 67,
+          "corpusRank": 185,
           "tags": [
             "u04",
             "a1-line",
@@ -1419,7 +1486,8 @@
           "audioText": "Cinq euros cinquante.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 68,
+          "courseOrder": 68,
+          "corpusRank": 501,
           "tags": [
             "u04",
             "a1-line",
@@ -1480,7 +1548,8 @@
           "audioText": "café",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 69,
+          "courseOrder": 69,
+          "corpusRank": 22057,
           "tags": [
             "u05",
             "a1-word",
@@ -1499,7 +1568,8 @@
           "audioText": "eau",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 70,
+          "courseOrder": 70,
+          "corpusRank": 398,
           "tags": [
             "u05",
             "a1-word",
@@ -1518,7 +1588,8 @@
           "audioText": "pain",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 71,
+          "courseOrder": 71,
+          "corpusRank": 1741,
           "tags": [
             "u05",
             "a1-word",
@@ -1537,7 +1608,8 @@
           "audioText": "vin",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 72,
+          "courseOrder": 72,
+          "corpusRank": 1146,
           "tags": [
             "u05",
             "a1-word",
@@ -1556,7 +1628,8 @@
           "audioText": "addition",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 73,
+          "courseOrder": 73,
+          "corpusRank": 7028,
           "tags": [
             "u05",
             "a1-word",
@@ -1575,7 +1648,8 @@
           "audioText": "table",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 74,
+          "courseOrder": 74,
+          "corpusRank": 824,
           "tags": [
             "u05",
             "a1-word",
@@ -1594,7 +1668,8 @@
           "audioText": "veux",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 75,
+          "courseOrder": 75,
+          "corpusRank": 66,
           "tags": [
             "u05",
             "a1-word",
@@ -1613,7 +1688,8 @@
           "audioText": "délicieux",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 76,
+          "courseOrder": 76,
+          "corpusRank": null,
           "tags": [
             "u05",
             "a1-word",
@@ -1632,7 +1708,8 @@
           "audioText": "Je voudrais un café.",
           "note": "Voudrais is the polite conditional of vouloir.",
           "difficulty": "A1",
-          "frequencyRank": 77,
+          "courseOrder": 77,
+          "corpusRank": null,
           "tags": [
             "u05",
             "a1-grammar",
@@ -1651,7 +1728,8 @@
           "audioText": "Un café, s'il vous plaît.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 78,
+          "courseOrder": 78,
+          "corpusRank": 8,
           "tags": [
             "u05",
             "a1-phrase",
@@ -1670,7 +1748,8 @@
           "audioText": "Je voudrais un verre d'eau.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 79,
+          "courseOrder": 79,
+          "corpusRank": 2,
           "tags": [
             "u05",
             "a1-phrase",
@@ -1689,7 +1768,8 @@
           "audioText": "Vous avez du pain ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 80,
+          "courseOrder": 80,
+          "corpusRank": 8,
           "tags": [
             "u05",
             "a1-phrase",
@@ -1708,7 +1788,8 @@
           "audioText": "Un verre de vin, s'il vous plaît.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 81,
+          "courseOrder": 81,
+          "corpusRank": 1,
           "tags": [
             "u05",
             "a1-phrase",
@@ -1727,7 +1808,8 @@
           "audioText": "L'addition, s'il vous plaît.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 82,
+          "courseOrder": 82,
+          "corpusRank": 8,
           "tags": [
             "u05",
             "a1-phrase",
@@ -1746,7 +1828,8 @@
           "audioText": "Une table pour deux, s'il vous plaît.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 83,
+          "courseOrder": 83,
+          "corpusRank": 8,
           "tags": [
             "u05",
             "a1-phrase",
@@ -1765,7 +1848,8 @@
           "audioText": "Qu'est-ce que tu veux manger ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 84,
+          "courseOrder": 84,
+          "corpusRank": 3,
           "tags": [
             "u05",
             "a1-line",
@@ -1784,7 +1868,8 @@
           "audioText": "Quelque chose de délicieux.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 85,
+          "courseOrder": 85,
+          "corpusRank": 1,
           "tags": [
             "u05",
             "a1-line",
@@ -1845,7 +1930,8 @@
           "audioText": "lundi",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 86,
+          "courseOrder": 86,
+          "corpusRank": 2182,
           "tags": [
             "u06",
             "a1-word",
@@ -1864,7 +1950,8 @@
           "audioText": "mardi",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 87,
+          "courseOrder": 87,
+          "corpusRank": 2697,
           "tags": [
             "u06",
             "a1-word",
@@ -1883,7 +1970,8 @@
           "audioText": "samedi",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 88,
+          "courseOrder": 88,
+          "corpusRank": 1836,
           "tags": [
             "u06",
             "a1-word",
@@ -1902,7 +1990,8 @@
           "audioText": "dimanche",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 89,
+          "courseOrder": 89,
+          "corpusRank": 1912,
           "tags": [
             "u06",
             "a1-word",
@@ -1921,7 +2010,8 @@
           "audioText": "aujourd'hui",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 90,
+          "courseOrder": 90,
+          "corpusRank": 9881,
           "tags": [
             "u06",
             "a1-word",
@@ -1940,7 +2030,8 @@
           "audioText": "demain",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 91,
+          "courseOrder": 91,
+          "corpusRank": 274,
           "tags": [
             "u06",
             "a1-word",
@@ -1959,7 +2050,8 @@
           "audioText": "heure",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 92,
+          "courseOrder": 92,
+          "corpusRank": 290,
           "tags": [
             "u06",
             "a1-word",
@@ -1978,7 +2070,8 @@
           "audioText": "après-midi",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 93,
+          "courseOrder": 93,
+          "corpusRank": 2298,
           "tags": [
             "u06",
             "a1-word",
@@ -1997,7 +2090,8 @@
           "audioText": "Il est une heure.",
           "note": "Use il est for the time; une heure is singular, deux heures plural.",
           "difficulty": "A1",
-          "frequencyRank": 94,
+          "courseOrder": 94,
+          "corpusRank": null,
           "tags": [
             "u06",
             "a1-grammar",
@@ -2016,7 +2110,8 @@
           "audioText": "Aujourd'hui, c'est lundi.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 95,
+          "courseOrder": 95,
+          "corpusRank": 3,
           "tags": [
             "u06",
             "a1-phrase",
@@ -2035,7 +2130,8 @@
           "audioText": "Demain, c'est mardi.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 96,
+          "courseOrder": 96,
+          "corpusRank": 3,
           "tags": [
             "u06",
             "a1-phrase",
@@ -2054,7 +2150,8 @@
           "audioText": "Le samedi, je travaille.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 97,
+          "courseOrder": 97,
+          "corpusRank": 2,
           "tags": [
             "u06",
             "a1-phrase",
@@ -2073,7 +2170,8 @@
           "audioText": "Le dimanche, je me repose.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 98,
+          "courseOrder": 98,
+          "corpusRank": 2,
           "tags": [
             "u06",
             "a1-phrase",
@@ -2092,7 +2190,8 @@
           "audioText": "Quelle heure est-il ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 99,
+          "courseOrder": 99,
+          "corpusRank": 3,
           "tags": [
             "u06",
             "a1-phrase",
@@ -2111,7 +2210,8 @@
           "audioText": "Il est trois heures de l'après-midi.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 100,
+          "courseOrder": 100,
+          "corpusRank": 1,
           "tags": [
             "u06",
             "a1-phrase",
@@ -2130,7 +2230,8 @@
           "audioText": "À quelle heure ça commence ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 101,
+          "courseOrder": 101,
+          "corpusRank": 185,
           "tags": [
             "u06",
             "a1-line",
@@ -2149,7 +2250,8 @@
           "audioText": "À huit heures du matin.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 102,
+          "courseOrder": 102,
+          "corpusRank": 39,
           "tags": [
             "u06",
             "a1-line",
@@ -2210,7 +2312,8 @@
           "audioText": "rue",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 103,
+          "courseOrder": 103,
+          "corpusRank": 746,
           "tags": [
             "u07",
             "a1-word",
@@ -2229,7 +2332,8 @@
           "audioText": "place",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 104,
+          "courseOrder": 104,
+          "corpusRank": 342,
           "tags": [
             "u07",
             "a1-word",
@@ -2248,7 +2352,8 @@
           "audioText": "gare",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 105,
+          "courseOrder": 105,
+          "corpusRank": 2316,
           "tags": [
             "u07",
             "a1-word",
@@ -2267,7 +2372,8 @@
           "audioText": "marché",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 106,
+          "courseOrder": 106,
+          "corpusRank": 466,
           "tags": [
             "u07",
             "a1-word",
@@ -2286,7 +2392,8 @@
           "audioText": "près",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 107,
+          "courseOrder": 107,
+          "corpusRank": 13627,
           "tags": [
             "u07",
             "a1-word",
@@ -2305,7 +2412,8 @@
           "audioText": "loin",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 108,
+          "courseOrder": 108,
+          "corpusRank": 405,
           "tags": [
             "u07",
             "a1-word",
@@ -2324,7 +2432,8 @@
           "audioText": "gauche",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 109,
+          "courseOrder": 109,
+          "corpusRank": 863,
           "tags": [
             "u07",
             "a1-word",
@@ -2343,7 +2452,8 @@
           "audioText": "droite",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 110,
+          "courseOrder": 110,
+          "corpusRank": 986,
           "tags": [
             "u07",
             "a1-word",
@@ -2362,7 +2472,8 @@
           "audioText": "La gare est près d'ici.",
           "note": "Être describes where something is: elle est près.",
           "difficulty": "A1",
-          "frequencyRank": 111,
+          "courseOrder": 111,
+          "corpusRank": null,
           "tags": [
             "u07",
             "a1-grammar",
@@ -2381,7 +2492,8 @@
           "audioText": "Où est la gare ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 112,
+          "courseOrder": 112,
+          "corpusRank": 3,
           "tags": [
             "u07",
             "a1-phrase",
@@ -2400,7 +2512,8 @@
           "audioText": "La place est près d'ici.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 113,
+          "courseOrder": 113,
+          "corpusRank": 3,
           "tags": [
             "u07",
             "a1-phrase",
@@ -2419,7 +2532,8 @@
           "audioText": "Le marché est loin.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 114,
+          "courseOrder": 114,
+          "corpusRank": 3,
           "tags": [
             "u07",
             "a1-phrase",
@@ -2438,7 +2552,8 @@
           "audioText": "Tournez à gauche.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 115,
+          "courseOrder": 115,
+          "corpusRank": 863,
           "tags": [
             "u07",
             "a1-phrase",
@@ -2457,7 +2572,8 @@
           "audioText": "Tournez à droite.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 116,
+          "courseOrder": 116,
+          "corpusRank": 986,
           "tags": [
             "u07",
             "a1-phrase",
@@ -2476,7 +2592,8 @@
           "audioText": "Suivez cette rue.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 117,
+          "courseOrder": 117,
+          "corpusRank": 79,
           "tags": [
             "u07",
             "a1-phrase",
@@ -2495,7 +2612,8 @@
           "audioText": "Pardon, où est le musée ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 118,
+          "courseOrder": 118,
+          "corpusRank": 3,
           "tags": [
             "u07",
             "a1-line",
@@ -2514,7 +2632,8 @@
           "audioText": "C'est à cinq minutes.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 119,
+          "courseOrder": 119,
+          "corpusRank": 3,
           "tags": [
             "u07",
             "a1-line",
@@ -2575,7 +2694,8 @@
           "audioText": "lève",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 120,
+          "courseOrder": 120,
+          "corpusRank": 33354,
           "tags": [
             "u08",
             "a1-word",
@@ -2594,7 +2714,8 @@
           "audioText": "déjeune",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 121,
+          "courseOrder": 121,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-word",
@@ -2613,7 +2734,8 @@
           "audioText": "travaille",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 122,
+          "courseOrder": 122,
+          "corpusRank": 552,
           "tags": [
             "u08",
             "a1-word",
@@ -2632,7 +2754,8 @@
           "audioText": "dîne",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 123,
+          "courseOrder": 123,
+          "corpusRank": 36104,
           "tags": [
             "u08",
             "a1-word",
@@ -2651,7 +2774,8 @@
           "audioText": "dors",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 124,
+          "courseOrder": 124,
+          "corpusRank": 1751,
           "tags": [
             "u08",
             "a1-word",
@@ -2670,7 +2794,8 @@
           "audioText": "toujours",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 125,
+          "courseOrder": 125,
+          "corpusRank": 120,
           "tags": [
             "u08",
             "a1-word",
@@ -2689,7 +2814,8 @@
           "audioText": "après",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 126,
+          "courseOrder": 126,
+          "corpusRank": 5495,
           "tags": [
             "u08",
             "a1-word",
@@ -2708,7 +2834,8 @@
           "audioText": "tôt",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 127,
+          "courseOrder": 127,
+          "corpusRank": 18513,
           "tags": [
             "u08",
             "a1-word",
@@ -2727,7 +2854,8 @@
           "audioText": "Je me lève tôt.",
           "note": "Reflexive verbs take me, te, se: je me lève, tu te lèves.",
           "difficulty": "A1",
-          "frequencyRank": 128,
+          "courseOrder": 128,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-grammar",
@@ -2746,7 +2874,8 @@
           "audioText": "Je me lève à sept heures.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 129,
+          "courseOrder": 129,
+          "corpusRank": 2,
           "tags": [
             "u08",
             "a1-phrase",
@@ -2765,7 +2894,8 @@
           "audioText": "Je prends un café et du pain.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 130,
+          "courseOrder": 130,
+          "corpusRank": 2,
           "tags": [
             "u08",
             "a1-phrase",
@@ -2784,7 +2914,8 @@
           "audioText": "Je travaille de neuf à cinq.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 131,
+          "courseOrder": 131,
+          "corpusRank": 1,
           "tags": [
             "u08",
             "a1-phrase",
@@ -2803,7 +2934,8 @@
           "audioText": "Je déjeune à une heure.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 132,
+          "courseOrder": 132,
+          "corpusRank": 2,
           "tags": [
             "u08",
             "a1-phrase",
@@ -2822,7 +2954,8 @@
           "audioText": "Je dîne avec ma famille.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 133,
+          "courseOrder": 133,
+          "corpusRank": 2,
           "tags": [
             "u08",
             "a1-phrase",
@@ -2841,7 +2974,8 @@
           "audioText": "Je dors huit heures.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 134,
+          "courseOrder": 134,
+          "corpusRank": 2,
           "tags": [
             "u08",
             "a1-phrase",
@@ -2860,7 +2994,8 @@
           "audioText": "Je me lève toujours tôt.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 135,
+          "courseOrder": 135,
+          "corpusRank": 2,
           "tags": [
             "u08",
             "a1-line",
@@ -2879,7 +3014,8 @@
           "audioText": "Après, je travaille.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 136,
+          "courseOrder": 136,
+          "corpusRank": 2,
           "tags": [
             "u08",
             "a1-line",
@@ -2940,7 +3076,8 @@
           "audioText": "soleil",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 137,
+          "courseOrder": 137,
+          "corpusRank": 892,
           "tags": [
             "u09",
             "a1-word",
@@ -2959,7 +3096,8 @@
           "audioText": "pluie",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 138,
+          "courseOrder": 138,
+          "corpusRank": 2108,
           "tags": [
             "u09",
             "a1-word",
@@ -2978,7 +3116,8 @@
           "audioText": "froid",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 139,
+          "courseOrder": 139,
+          "corpusRank": 949,
           "tags": [
             "u09",
             "a1-word",
@@ -2997,7 +3136,8 @@
           "audioText": "chaud",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 140,
+          "courseOrder": 140,
+          "corpusRank": 922,
           "tags": [
             "u09",
             "a1-word",
@@ -3016,7 +3156,8 @@
           "audioText": "manteau",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 141,
+          "courseOrder": 141,
+          "corpusRank": 2590,
           "tags": [
             "u09",
             "a1-word",
@@ -3035,7 +3176,8 @@
           "audioText": "tee-shirt",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 142,
+          "courseOrder": 142,
+          "corpusRank": 20432,
           "tags": [
             "u09",
             "a1-word",
@@ -3054,7 +3196,8 @@
           "audioText": "chaussures",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 143,
+          "courseOrder": 143,
+          "corpusRank": 1362,
           "tags": [
             "u09",
             "a1-word",
@@ -3073,7 +3216,8 @@
           "audioText": "parapluie",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 144,
+          "courseOrder": 144,
+          "corpusRank": 9071,
           "tags": [
             "u09",
             "a1-word",
@@ -3092,7 +3236,8 @@
           "audioText": "Il fait froid.",
           "note": "Weather uses faire: il fait froid, il fait chaud.",
           "difficulty": "A1",
-          "frequencyRank": 145,
+          "courseOrder": 145,
+          "corpusRank": null,
           "tags": [
             "u09",
             "a1-grammar",
@@ -3111,7 +3256,8 @@
           "audioText": "Aujourd'hui, il y a du soleil.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 146,
+          "courseOrder": 146,
+          "corpusRank": 14,
           "tags": [
             "u09",
             "a1-phrase",
@@ -3130,7 +3276,8 @@
           "audioText": "Il y a de la pluie l'après-midi.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 147,
+          "courseOrder": 147,
+          "corpusRank": 1,
           "tags": [
             "u09",
             "a1-phrase",
@@ -3149,7 +3296,8 @@
           "audioText": "Il fait froid en hiver.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 148,
+          "courseOrder": 148,
+          "corpusRank": 14,
           "tags": [
             "u09",
             "a1-phrase",
@@ -3168,7 +3316,8 @@
           "audioText": "Il fait chaud en été.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 149,
+          "courseOrder": 149,
+          "corpusRank": 14,
           "tags": [
             "u09",
             "a1-phrase",
@@ -3187,7 +3336,8 @@
           "audioText": "Je porte un manteau.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 150,
+          "courseOrder": 150,
+          "corpusRank": 2,
           "tags": [
             "u09",
             "a1-phrase",
@@ -3206,7 +3356,8 @@
           "audioText": "Je porte un tee-shirt et des chaussures.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 151,
+          "courseOrder": 151,
+          "corpusRank": 2,
           "tags": [
             "u09",
             "a1-phrase",
@@ -3225,7 +3376,8 @@
           "audioText": "J'ai besoin d'un parapluie ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 152,
+          "courseOrder": 152,
+          "corpusRank": 10,
           "tags": [
             "u09",
             "a1-line",
@@ -3244,7 +3396,8 @@
           "audioText": "Oui, il va pleuvoir.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 153,
+          "courseOrder": 153,
+          "corpusRank": 14,
           "tags": [
             "u09",
             "a1-line",
@@ -3305,7 +3458,8 @@
           "audioText": "train",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 154,
+          "courseOrder": 154,
+          "corpusRank": 360,
           "tags": [
             "u10",
             "a1-word",
@@ -3324,7 +3478,8 @@
           "audioText": "billet",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 155,
+          "courseOrder": 155,
+          "corpusRank": 2463,
           "tags": [
             "u10",
             "a1-word",
@@ -3343,7 +3498,8 @@
           "audioText": "hôtel",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 156,
+          "courseOrder": 156,
+          "corpusRank": 6863,
           "tags": [
             "u10",
             "a1-word",
@@ -3362,7 +3518,8 @@
           "audioText": "valise",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 157,
+          "courseOrder": 157,
+          "corpusRank": 3140,
           "tags": [
             "u10",
             "a1-word",
@@ -3381,7 +3538,8 @@
           "audioText": "aéroport",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 158,
+          "courseOrder": 158,
+          "corpusRank": 40270,
           "tags": [
             "u10",
             "a1-word",
@@ -3400,7 +3558,8 @@
           "audioText": "voyage",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 159,
+          "courseOrder": 159,
+          "corpusRank": 768,
           "tags": [
             "u10",
             "a1-word",
@@ -3419,7 +3578,8 @@
           "audioText": "arrivée",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 160,
+          "courseOrder": 160,
+          "corpusRank": 37905,
           "tags": [
             "u10",
             "a1-word",
@@ -3438,7 +3598,8 @@
           "audioText": "départ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 161,
+          "courseOrder": 161,
+          "corpusRank": 37116,
           "tags": [
             "u10",
             "a1-word",
@@ -3457,7 +3618,8 @@
           "audioText": "Le train part à sept heures.",
           "note": "Partir is irregular: je pars, tu pars, il part.",
           "difficulty": "A1",
-          "frequencyRank": 162,
+          "courseOrder": 162,
+          "corpusRank": null,
           "tags": [
             "u10",
             "a1-grammar",
@@ -3476,7 +3638,8 @@
           "audioText": "Un billet de train, s'il vous plaît.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 163,
+          "courseOrder": 163,
+          "corpusRank": 1,
           "tags": [
             "u10",
             "a1-phrase",
@@ -3495,7 +3658,8 @@
           "audioText": "L'hôtel est près d'ici.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 164,
+          "courseOrder": 164,
+          "corpusRank": 3,
           "tags": [
             "u10",
             "a1-phrase",
@@ -3514,7 +3678,8 @@
           "audioText": "Ma valise est petite.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 165,
+          "courseOrder": 165,
+          "corpusRank": 3,
           "tags": [
             "u10",
             "a1-phrase",
@@ -3533,7 +3698,8 @@
           "audioText": "Je vais à l'aéroport.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 166,
+          "courseOrder": 166,
+          "corpusRank": 2,
           "tags": [
             "u10",
             "a1-phrase",
@@ -3552,7 +3718,8 @@
           "audioText": "Le voyage dure deux heures.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 167,
+          "courseOrder": 167,
+          "corpusRank": 5,
           "tags": [
             "u10",
             "a1-phrase",
@@ -3571,7 +3738,8 @@
           "audioText": "L'arrivée est à six heures.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 168,
+          "courseOrder": 168,
+          "corpusRank": 3,
           "tags": [
             "u10",
             "a1-phrase",
@@ -3590,7 +3758,8 @@
           "audioText": "À quelle heure est le départ ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 169,
+          "courseOrder": 169,
+          "corpusRank": 3,
           "tags": [
             "u10",
             "a1-line",
@@ -3609,7 +3778,8 @@
           "audioText": "À sept heures, porte quatre.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 170,
+          "courseOrder": 170,
+          "corpusRank": 287,
           "tags": [
             "u10",
             "a1-line",
@@ -3670,7 +3840,8 @@
           "audioText": "hier",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 171,
+          "courseOrder": 171,
+          "corpusRank": 421,
           "tags": [
             "u11",
             "a2-word",
@@ -3689,7 +3860,8 @@
           "audioText": "soir",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 172,
+          "courseOrder": 172,
+          "corpusRank": 194,
           "tags": [
             "u11",
             "a2-word",
@@ -3708,7 +3880,8 @@
           "audioText": "allé",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 173,
+          "courseOrder": 173,
+          "corpusRank": 28041,
           "tags": [
             "u11",
             "a2-word",
@@ -3727,7 +3900,8 @@
           "audioText": "fait",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 174,
+          "courseOrder": 174,
+          "corpusRank": 51,
           "tags": [
             "u11",
             "a2-word",
@@ -3746,7 +3920,8 @@
           "audioText": "vu",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 175,
+          "courseOrder": 175,
+          "corpusRank": 133,
           "tags": [
             "u11",
             "a2-word",
@@ -3765,7 +3940,8 @@
           "audioText": "mangé",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 176,
+          "courseOrder": 176,
+          "corpusRank": 1018,
           "tags": [
             "u11",
             "a2-word",
@@ -3784,7 +3960,8 @@
           "audioText": "fatigué",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 177,
+          "courseOrder": 177,
+          "corpusRank": 5352,
           "tags": [
             "u11",
             "a2-word",
@@ -3803,7 +3980,8 @@
           "audioText": "amusant",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 178,
+          "courseOrder": 178,
+          "corpusRank": 1863,
           "tags": [
             "u11",
             "a2-word",
@@ -3822,7 +4000,8 @@
           "audioText": "Je suis allé au cinéma.",
           "note": "The passé composé uses avoir or être plus a past participle.",
           "difficulty": "A2",
-          "frequencyRank": 179,
+          "courseOrder": 179,
+          "corpusRank": null,
           "tags": [
             "u11",
             "a2-grammar",
@@ -3841,7 +4020,8 @@
           "audioText": "Hier, je suis allé au cinéma.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 180,
+          "courseOrder": 180,
+          "corpusRank": 2,
           "tags": [
             "u11",
             "a2-phrase",
@@ -3860,7 +4040,8 @@
           "audioText": "Hier soir, j'ai vu un film.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 181,
+          "courseOrder": 181,
+          "corpusRank": 10,
           "tags": [
             "u11",
             "a2-phrase",
@@ -3879,7 +4060,8 @@
           "audioText": "J'ai fait à manger.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 182,
+          "courseOrder": 182,
+          "corpusRank": 28,
           "tags": [
             "u11",
             "a2-phrase",
@@ -3898,7 +4080,8 @@
           "audioText": "J'ai mangé avec mes amis.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 183,
+          "courseOrder": 183,
+          "corpusRank": 28,
           "tags": [
             "u11",
             "a2-phrase",
@@ -3917,7 +4100,8 @@
           "audioText": "J'étais fatigué toute la journée.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 184,
+          "courseOrder": 184,
+          "corpusRank": 7,
           "tags": [
             "u11",
             "a2-phrase",
@@ -3936,7 +4120,8 @@
           "audioText": "C'était un week-end amusant.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 185,
+          "courseOrder": 185,
+          "corpusRank": 10,
           "tags": [
             "u11",
             "a2-phrase",
@@ -3955,7 +4140,8 @@
           "audioText": "Qu'est-ce que tu as fait samedi ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 186,
+          "courseOrder": 186,
+          "corpusRank": 3,
           "tags": [
             "u11",
             "a2-line",
@@ -3974,7 +4160,8 @@
           "audioText": "Rien de spécial, je me suis reposé.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 187,
+          "courseOrder": 187,
+          "corpusRank": 1,
           "tags": [
             "u11",
             "a2-line",
@@ -4035,7 +4222,8 @@
           "audioText": "tête",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 188,
+          "courseOrder": 188,
+          "corpusRank": 8752,
           "tags": [
             "u12",
             "a2-word",
@@ -4054,7 +4242,8 @@
           "audioText": "estomac",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 189,
+          "courseOrder": 189,
+          "corpusRank": 2719,
           "tags": [
             "u12",
             "a2-word",
@@ -4073,7 +4262,8 @@
           "audioText": "fièvre",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 190,
+          "courseOrder": 190,
+          "corpusRank": null,
           "tags": [
             "u12",
             "a2-word",
@@ -4092,7 +4282,8 @@
           "audioText": "douleur",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 191,
+          "courseOrder": 191,
+          "corpusRank": 1270,
           "tags": [
             "u12",
             "a2-word",
@@ -4111,7 +4302,8 @@
           "audioText": "médecin",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 192,
+          "courseOrder": 192,
+          "corpusRank": 22965,
           "tags": [
             "u12",
             "a2-word",
@@ -4130,7 +4322,8 @@
           "audioText": "pharmacie",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 193,
+          "courseOrder": 193,
+          "corpusRank": 6150,
           "tags": [
             "u12",
             "a2-word",
@@ -4149,7 +4342,8 @@
           "audioText": "comprimé",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 194,
+          "courseOrder": 194,
+          "corpusRank": 43798,
           "tags": [
             "u12",
             "a2-word",
@@ -4168,7 +4362,8 @@
           "audioText": "repos",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 195,
+          "courseOrder": 195,
+          "corpusRank": 2160,
           "tags": [
             "u12",
             "a2-word",
@@ -4187,7 +4382,8 @@
           "audioText": "J'ai mal au dos.",
           "note": "Avoir mal à plus a body part: j'ai mal au dos.",
           "difficulty": "A2",
-          "frequencyRank": 196,
+          "courseOrder": 196,
+          "corpusRank": null,
           "tags": [
             "u12",
             "a2-grammar",
@@ -4206,7 +4402,8 @@
           "audioText": "J'ai mal à la tête.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 197,
+          "courseOrder": 197,
+          "corpusRank": 7,
           "tags": [
             "u12",
             "a2-phrase",
@@ -4225,7 +4422,8 @@
           "audioText": "J'ai mal à l'estomac.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 198,
+          "courseOrder": 198,
+          "corpusRank": 28,
           "tags": [
             "u12",
             "a2-phrase",
@@ -4244,7 +4442,8 @@
           "audioText": "J'ai de la fièvre.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 199,
+          "courseOrder": 199,
+          "corpusRank": 1,
           "tags": [
             "u12",
             "a2-phrase",
@@ -4263,7 +4462,8 @@
           "audioText": "J'ai besoin d'un comprimé pour la douleur.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 200,
+          "courseOrder": 200,
+          "corpusRank": 7,
           "tags": [
             "u12",
             "a2-phrase",
@@ -4282,7 +4482,8 @@
           "audioText": "Je vais chez le médecin.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 201,
+          "courseOrder": 201,
+          "corpusRank": 2,
           "tags": [
             "u12",
             "a2-phrase",
@@ -4301,7 +4502,8 @@
           "audioText": "La pharmacie est près d'ici.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 202,
+          "courseOrder": 202,
+          "corpusRank": 3,
           "tags": [
             "u12",
             "a2-phrase",
@@ -4320,7 +4522,8 @@
           "audioText": "Tu as besoin de repos.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 203,
+          "courseOrder": 203,
+          "corpusRank": 1,
           "tags": [
             "u12",
             "a2-line",
@@ -4339,7 +4542,8 @@
           "audioText": "Bois de l'eau et dors.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 204,
+          "courseOrder": 204,
+          "corpusRank": 1,
           "tags": [
             "u12",
             "a2-line",
@@ -4400,7 +4604,8 @@
           "audioText": "bureau",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 205,
+          "courseOrder": 205,
+          "corpusRank": 419,
           "tags": [
             "u13",
             "a2-word",
@@ -4419,7 +4624,8 @@
           "audioText": "patron",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 206,
+          "courseOrder": 206,
+          "corpusRank": 753,
           "tags": [
             "u13",
             "a2-word",
@@ -4438,7 +4644,8 @@
           "audioText": "réunion",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 207,
+          "courseOrder": 207,
+          "corpusRank": 32591,
           "tags": [
             "u13",
             "a2-word",
@@ -4457,7 +4664,8 @@
           "audioText": "études",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 208,
+          "courseOrder": 208,
+          "corpusRank": 32879,
           "tags": [
             "u13",
             "a2-word",
@@ -4476,7 +4684,8 @@
           "audioText": "examen",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 209,
+          "courseOrder": 209,
+          "corpusRank": 2175,
           "tags": [
             "u13",
             "a2-word",
@@ -4495,7 +4704,8 @@
           "audioText": "étudie",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 210,
+          "courseOrder": 210,
+          "corpusRank": 47963,
           "tags": [
             "u13",
             "a2-word",
@@ -4514,7 +4724,8 @@
           "audioText": "apprendre",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 211,
+          "courseOrder": 211,
+          "corpusRank": 748,
           "tags": [
             "u13",
             "a2-word",
@@ -4533,7 +4744,8 @@
           "audioText": "métier",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 212,
+          "courseOrder": 212,
+          "corpusRank": 43247,
           "tags": [
             "u13",
             "a2-word",
@@ -4552,7 +4764,8 @@
           "audioText": "J'étudie à l'université.",
           "note": "Étudier is regular: j'étudie, tu étudies, il étudie.",
           "difficulty": "A2",
-          "frequencyRank": 213,
+          "courseOrder": 213,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-grammar",
@@ -4571,7 +4784,8 @@
           "audioText": "Je travaille dans un bureau.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 214,
+          "courseOrder": 214,
+          "corpusRank": 2,
           "tags": [
             "u13",
             "a2-phrase",
@@ -4590,7 +4804,8 @@
           "audioText": "Mon patron est sympa.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 215,
+          "courseOrder": 215,
+          "corpusRank": 3,
           "tags": [
             "u13",
             "a2-phrase",
@@ -4609,7 +4824,8 @@
           "audioText": "J'ai une réunion à dix heures.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 216,
+          "courseOrder": 216,
+          "corpusRank": 23,
           "tags": [
             "u13",
             "a2-phrase",
@@ -4628,7 +4844,8 @@
           "audioText": "Je fais des études.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 217,
+          "courseOrder": 217,
+          "corpusRank": 2,
           "tags": [
             "u13",
             "a2-phrase",
@@ -4647,7 +4864,8 @@
           "audioText": "J'ai un examen demain.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 218,
+          "courseOrder": 218,
+          "corpusRank": 10,
           "tags": [
             "u13",
             "a2-phrase",
@@ -4666,7 +4884,8 @@
           "audioText": "Je veux apprendre plus.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 219,
+          "courseOrder": 219,
+          "corpusRank": 2,
           "tags": [
             "u13",
             "a2-phrase",
@@ -4685,7 +4904,8 @@
           "audioText": "Qu'est-ce que tu fais comme métier ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 220,
+          "courseOrder": 220,
+          "corpusRank": 3,
           "tags": [
             "u13",
             "a2-line",
@@ -4704,7 +4924,8 @@
           "audioText": "J'étudie et je travaille en même temps.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 221,
+          "courseOrder": 221,
+          "corpusRank": 2,
           "tags": [
             "u13",
             "a2-line",
@@ -4765,7 +4986,8 @@
           "audioText": "maison",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 222,
+          "courseOrder": 222,
+          "corpusRank": 189,
           "tags": [
             "u14",
             "a2-word",
@@ -4784,7 +5006,8 @@
           "audioText": "cuisine",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 223,
+          "courseOrder": 223,
+          "corpusRank": 998,
           "tags": [
             "u14",
             "a2-word",
@@ -4803,7 +5026,8 @@
           "audioText": "chambre",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 224,
+          "courseOrder": 224,
+          "corpusRank": 394,
           "tags": [
             "u14",
             "a2-word",
@@ -4822,7 +5046,8 @@
           "audioText": "salon",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 225,
+          "courseOrder": 225,
+          "corpusRank": 1978,
           "tags": [
             "u14",
             "a2-word",
@@ -4841,7 +5066,8 @@
           "audioText": "canapé",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 226,
+          "courseOrder": 226,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-word",
@@ -4860,7 +5086,8 @@
           "audioText": "propre",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 227,
+          "courseOrder": 227,
+          "corpusRank": 543,
           "tags": [
             "u14",
             "a2-word",
@@ -4879,7 +5106,8 @@
           "audioText": "lave",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 228,
+          "courseOrder": 228,
+          "corpusRank": 5359,
           "tags": [
             "u14",
             "a2-word",
@@ -4898,7 +5126,8 @@
           "audioText": "assiettes",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 229,
+          "courseOrder": 229,
+          "corpusRank": 9415,
           "tags": [
             "u14",
             "a2-word",
@@ -4917,7 +5146,8 @@
           "audioText": "Il faut ranger la maison.",
           "note": "Falloir is impersonal: il faut plus an infinitive.",
           "difficulty": "A2",
-          "frequencyRank": 230,
+          "courseOrder": 230,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-grammar",
@@ -4936,7 +5166,8 @@
           "audioText": "Ma maison est petite.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 231,
+          "courseOrder": 231,
+          "corpusRank": 3,
           "tags": [
             "u14",
             "a2-phrase",
@@ -4955,7 +5186,8 @@
           "audioText": "La cuisine est propre.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 232,
+          "courseOrder": 232,
+          "corpusRank": 3,
           "tags": [
             "u14",
             "a2-phrase",
@@ -4974,7 +5206,8 @@
           "audioText": "La chambre a un lit.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 233,
+          "courseOrder": 233,
+          "corpusRank": 7,
           "tags": [
             "u14",
             "a2-phrase",
@@ -4993,7 +5226,8 @@
           "audioText": "Dans le salon, il y a un canapé.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 234,
+          "courseOrder": 234,
+          "corpusRank": 5,
           "tags": [
             "u14",
             "a2-phrase",
@@ -5012,7 +5246,8 @@
           "audioText": "Je lave les assiettes.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 235,
+          "courseOrder": 235,
+          "corpusRank": 2,
           "tags": [
             "u14",
             "a2-phrase",
@@ -5031,7 +5266,8 @@
           "audioText": "Je nettoie la salle de bain le samedi.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 236,
+          "courseOrder": 236,
+          "corpusRank": 1,
           "tags": [
             "u14",
             "a2-phrase",
@@ -5050,7 +5286,8 @@
           "audioText": "Tu peux m'aider ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 237,
+          "courseOrder": 237,
+          "corpusRank": 9,
           "tags": [
             "u14",
             "a2-line",
@@ -5069,7 +5306,8 @@
           "audioText": "Oui, je lave le linge.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 238,
+          "courseOrder": 238,
+          "corpusRank": 2,
           "tags": [
             "u14",
             "a2-line",
@@ -5130,7 +5368,8 @@
           "audioText": "crois",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 239,
+          "courseOrder": 239,
+          "corpusRank": 147,
           "tags": [
             "u15",
             "a2-word",
@@ -5149,7 +5388,8 @@
           "audioText": "pense",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 240,
+          "courseOrder": 240,
+          "corpusRank": 153,
           "tags": [
             "u15",
             "a2-word",
@@ -5168,7 +5408,8 @@
           "audioText": "plaît",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 241,
+          "courseOrder": 241,
+          "corpusRank": 679,
           "tags": [
             "u15",
             "a2-word",
@@ -5187,7 +5428,8 @@
           "audioText": "adore",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 242,
+          "courseOrder": 242,
+          "corpusRank": 553,
           "tags": [
             "u15",
             "a2-word",
@@ -5206,7 +5448,8 @@
           "audioText": "mieux",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 243,
+          "courseOrder": 243,
+          "corpusRank": 174,
           "tags": [
             "u15",
             "a2-word",
@@ -5225,7 +5468,8 @@
           "audioText": "pire",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 244,
+          "courseOrder": 244,
+          "corpusRank": 568,
           "tags": [
             "u15",
             "a2-word",
@@ -5244,7 +5488,8 @@
           "audioText": "avis",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 245,
+          "courseOrder": 245,
+          "corpusRank": 620,
           "tags": [
             "u15",
             "a2-word",
@@ -5263,7 +5508,8 @@
           "audioText": "d'accord",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 246,
+          "courseOrder": 246,
+          "corpusRank": 126,
           "tags": [
             "u15",
             "a2-word",
@@ -5282,7 +5528,8 @@
           "audioText": "Le café me plaît.",
           "note": "Plaire works like plaire à: le café me plaît.",
           "difficulty": "A2",
-          "frequencyRank": 247,
+          "courseOrder": 247,
+          "corpusRank": null,
           "tags": [
             "u15",
             "a2-grammar",
@@ -5301,7 +5548,8 @@
           "audioText": "Je crois que c'est une bonne idée.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 248,
+          "courseOrder": 248,
+          "corpusRank": 2,
           "tags": [
             "u15",
             "a2-phrase",
@@ -5320,7 +5568,8 @@
           "audioText": "Je pense que c'est difficile.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 249,
+          "courseOrder": 249,
+          "corpusRank": 2,
           "tags": [
             "u15",
             "a2-phrase",
@@ -5339,7 +5588,8 @@
           "audioText": "Ça me plaît beaucoup.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 250,
+          "courseOrder": 250,
+          "corpusRank": 36,
           "tags": [
             "u15",
             "a2-phrase",
@@ -5358,7 +5608,8 @@
           "audioText": "J'adore cette chanson.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 251,
+          "courseOrder": 251,
+          "corpusRank": 79,
           "tags": [
             "u15",
             "a2-phrase",
@@ -5377,7 +5628,8 @@
           "audioText": "C'est mieux de se reposer.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 252,
+          "courseOrder": 252,
+          "corpusRank": 1,
           "tags": [
             "u15",
             "a2-phrase",
@@ -5396,7 +5648,8 @@
           "audioText": "C'est pire d'attendre.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 253,
+          "courseOrder": 253,
+          "corpusRank": 3,
           "tags": [
             "u15",
             "a2-phrase",
@@ -5415,7 +5668,8 @@
           "audioText": "Tu es d'accord ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 254,
+          "courseOrder": 254,
+          "corpusRank": 9,
           "tags": [
             "u15",
             "a2-line",
@@ -5434,7 +5688,8 @@
           "audioText": "Oui, à mon avis, oui.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 255,
+          "courseOrder": 255,
+          "corpusRank": 47,
           "tags": [
             "u15",
             "a2-line",
@@ -5495,7 +5750,8 @@
           "audioText": "projets",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 256,
+          "courseOrder": 256,
+          "corpusRank": 2665,
           "tags": [
             "u16",
             "a2-word",
@@ -5514,7 +5770,8 @@
           "audioText": "fête",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 257,
+          "courseOrder": 257,
+          "corpusRank": 15989,
           "tags": [
             "u16",
             "a2-word",
@@ -5533,7 +5790,8 @@
           "audioText": "invite",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 258,
+          "courseOrder": 258,
+          "corpusRank": 3181,
           "tags": [
             "u16",
             "a2-word",
@@ -5552,7 +5810,8 @@
           "audioText": "retrouve",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 259,
+          "courseOrder": 259,
+          "corpusRank": 1401,
           "tags": [
             "u16",
             "a2-word",
@@ -5571,7 +5830,8 @@
           "audioText": "allons",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 260,
+          "courseOrder": 260,
+          "corpusRank": 296,
           "tags": [
             "u16",
             "a2-word",
@@ -5590,7 +5850,8 @@
           "audioText": "peux",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 261,
+          "courseOrder": 261,
+          "corpusRank": 82,
           "tags": [
             "u16",
             "a2-word",
@@ -5609,7 +5870,8 @@
           "audioText": "vendredi",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 262,
+          "courseOrder": 262,
+          "corpusRank": 1755,
           "tags": [
             "u16",
             "a2-word",
@@ -5628,7 +5890,8 @@
           "audioText": "cinéma",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 263,
+          "courseOrder": 263,
+          "corpusRank": 30011,
           "tags": [
             "u16",
             "a2-word",
@@ -5647,7 +5910,8 @@
           "audioText": "On va au cinéma.",
           "note": "On is the everyday replacement for nous.",
           "difficulty": "A2",
-          "frequencyRank": 264,
+          "courseOrder": 264,
+          "corpusRank": null,
           "tags": [
             "u16",
             "a2-grammar",
@@ -5666,7 +5930,8 @@
           "audioText": "Tu as des projets pour vendredi ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 265,
+          "courseOrder": 265,
+          "corpusRank": 9,
           "tags": [
             "u16",
             "a2-phrase",
@@ -5685,7 +5950,8 @@
           "audioText": "Il y a une fête samedi.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 266,
+          "courseOrder": 266,
+          "corpusRank": 14,
           "tags": [
             "u16",
             "a2-phrase",
@@ -5704,7 +5970,8 @@
           "audioText": "Je t'invite à dîner.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 267,
+          "courseOrder": 267,
+          "corpusRank": 2,
           "tags": [
             "u16",
             "a2-phrase",
@@ -5723,7 +5990,8 @@
           "audioText": "On se retrouve à huit heures ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 268,
+          "courseOrder": 268,
+          "corpusRank": 21,
           "tags": [
             "u16",
             "a2-phrase",
@@ -5742,7 +6010,8 @@
           "audioText": "Allons au cinéma.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 269,
+          "courseOrder": 269,
+          "corpusRank": 50,
           "tags": [
             "u16",
             "a2-phrase",
@@ -5761,7 +6030,8 @@
           "audioText": "Tu peux venir ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 270,
+          "courseOrder": 270,
+          "corpusRank": 9,
           "tags": [
             "u16",
             "a2-phrase",
@@ -5780,7 +6050,8 @@
           "audioText": "J'aimerais beaucoup, merci.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 271,
+          "courseOrder": 271,
+          "corpusRank": 95,
           "tags": [
             "u16",
             "a2-line",
@@ -5799,7 +6070,8 @@
           "audioText": "Désolé, je ne peux pas.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 272,
+          "courseOrder": 272,
+          "corpusRank": 2,
           "tags": [
             "u16",
             "a2-line",
@@ -5860,7 +6132,8 @@
           "audioText": "magasin",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 273,
+          "courseOrder": 273,
+          "corpusRank": 1262,
           "tags": [
             "u17",
             "a2-word",
@@ -5879,7 +6152,8 @@
           "audioText": "taille",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 274,
+          "courseOrder": 274,
+          "corpusRank": 1438,
           "tags": [
             "u17",
             "a2-word",
@@ -5898,7 +6172,8 @@
           "audioText": "cabine",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 275,
+          "courseOrder": 275,
+          "corpusRank": 3423,
           "tags": [
             "u17",
             "a2-word",
@@ -5917,7 +6192,8 @@
           "audioText": "chemise",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 276,
+          "courseOrder": 276,
+          "corpusRank": 2125,
           "tags": [
             "u17",
             "a2-word",
@@ -5936,7 +6212,8 @@
           "audioText": "pantalon",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 277,
+          "courseOrder": 277,
+          "corpusRank": 1984,
           "tags": [
             "u17",
             "a2-word",
@@ -5955,7 +6232,8 @@
           "audioText": "bleu",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 278,
+          "courseOrder": 278,
+          "corpusRank": 1581,
           "tags": [
             "u17",
             "a2-word",
@@ -5974,7 +6252,8 @@
           "audioText": "bon marché",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 279,
+          "courseOrder": 279,
+          "corpusRank": 93,
           "tags": [
             "u17",
             "a2-word",
@@ -5993,7 +6272,8 @@
           "audioText": "essayer",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 280,
+          "courseOrder": 280,
+          "corpusRank": 517,
           "tags": [
             "u17",
             "a2-word",
@@ -6012,7 +6292,8 @@
           "audioText": "Cette chemise est bleue.",
           "note": "Colours follow the noun and agree: un pantalon bleu, une chemise bleue.",
           "difficulty": "A2",
-          "frequencyRank": 281,
+          "courseOrder": 281,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-grammar",
@@ -6031,7 +6312,8 @@
           "audioText": "Je vais au magasin.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 282,
+          "courseOrder": 282,
+          "corpusRank": 2,
           "tags": [
             "u17",
             "a2-phrase",
@@ -6050,7 +6332,8 @@
           "audioText": "Tu as une taille plus grande ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 283,
+          "courseOrder": 283,
+          "corpusRank": 9,
           "tags": [
             "u17",
             "a2-phrase",
@@ -6069,7 +6352,8 @@
           "audioText": "La cabine est là-bas.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 284,
+          "courseOrder": 284,
+          "corpusRank": 3,
           "tags": [
             "u17",
             "a2-phrase",
@@ -6088,7 +6372,8 @@
           "audioText": "J'aime cette chemise.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 285,
+          "courseOrder": 285,
+          "corpusRank": 79,
           "tags": [
             "u17",
             "a2-phrase",
@@ -6107,7 +6392,8 @@
           "audioText": "Ce pantalon est bleu.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 286,
+          "courseOrder": 286,
+          "corpusRank": 3,
           "tags": [
             "u17",
             "a2-phrase",
@@ -6126,7 +6412,8 @@
           "audioText": "C'est bon marché.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 287,
+          "courseOrder": 287,
+          "corpusRank": 3,
           "tags": [
             "u17",
             "a2-phrase",
@@ -6145,7 +6432,8 @@
           "audioText": "Je peux l'essayer ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 288,
+          "courseOrder": 288,
+          "corpusRank": 2,
           "tags": [
             "u17",
             "a2-line",
@@ -6164,7 +6452,8 @@
           "audioText": "Bien sûr, la cabine est au fond.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 289,
+          "courseOrder": 289,
+          "corpusRank": 3,
           "tags": [
             "u17",
             "a2-line",
@@ -6225,7 +6514,8 @@
           "audioText": "d'abord",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 290,
+          "courseOrder": 290,
+          "corpusRank": 530,
           "tags": [
             "u18",
             "a2-word",
@@ -6244,7 +6534,8 @@
           "audioText": "finalement",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 291,
+          "courseOrder": 291,
+          "corpusRank": 1387,
           "tags": [
             "u18",
             "a2-word",
@@ -6263,7 +6554,8 @@
           "audioText": "pendant",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 292,
+          "courseOrder": 292,
+          "corpusRank": 262,
           "tags": [
             "u18",
             "a2-word",
@@ -6282,7 +6574,8 @@
           "audioText": "quand",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 293,
+          "courseOrder": 293,
+          "corpusRank": 81,
           "tags": [
             "u18",
             "a2-word",
@@ -6301,7 +6594,8 @@
           "audioText": "commencé",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 294,
+          "courseOrder": 294,
+          "corpusRank": 561,
           "tags": [
             "u18",
             "a2-word",
@@ -6320,7 +6614,8 @@
           "audioText": "fini",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 295,
+          "courseOrder": 295,
+          "corpusRank": 308,
           "tags": [
             "u18",
             "a2-word",
@@ -6339,7 +6634,8 @@
           "audioText": "histoire",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 296,
+          "courseOrder": 296,
+          "corpusRank": 313,
           "tags": [
             "u18",
             "a2-word",
@@ -6358,7 +6654,8 @@
           "audioText": "passé",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 297,
+          "courseOrder": 297,
+          "corpusRank": 220,
           "tags": [
             "u18",
             "a2-word",
@@ -6377,7 +6674,8 @@
           "audioText": "Il a commencé à pleuvoir.",
           "note": "Use the passé composé for finished events: il a commencé.",
           "difficulty": "A2",
-          "frequencyRank": 298,
+          "courseOrder": 298,
+          "corpusRank": null,
           "tags": [
             "u18",
             "a2-grammar",
@@ -6396,7 +6694,8 @@
           "audioText": "D'abord, nous sommes allés au marché.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 299,
+          "courseOrder": 299,
+          "corpusRank": 34,
           "tags": [
             "u18",
             "a2-phrase",
@@ -6415,7 +6714,8 @@
           "audioText": "Ensuite, nous avons marché dans le centre.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 300,
+          "courseOrder": 300,
+          "corpusRank": 5,
           "tags": [
             "u18",
             "a2-phrase",
@@ -6434,7 +6734,8 @@
           "audioText": "Finalement, nous avons trouvé le musée.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 301,
+          "courseOrder": 301,
+          "corpusRank": 5,
           "tags": [
             "u18",
             "a2-phrase",
@@ -6453,7 +6754,8 @@
           "audioText": "Pendant que nous marchions, il a plu.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 302,
+          "courseOrder": 302,
+          "corpusRank": 6,
           "tags": [
             "u18",
             "a2-phrase",
@@ -6472,7 +6774,8 @@
           "audioText": "Quand nous sommes arrivés, c'était fermé.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 303,
+          "courseOrder": 303,
+          "corpusRank": 34,
           "tags": [
             "u18",
             "a2-phrase",
@@ -6491,7 +6794,8 @@
           "audioText": "L'histoire a commencé comme ça.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 304,
+          "courseOrder": 304,
+          "corpusRank": 63,
           "tags": [
             "u18",
             "a2-phrase",
@@ -6510,7 +6814,8 @@
           "audioText": "Et après, qu'est-ce qui s'est passé ?",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 305,
+          "courseOrder": 305,
+          "corpusRank": 3,
           "tags": [
             "u18",
             "a2-line",
@@ -6529,7 +6834,8 @@
           "audioText": "Ça s'est bien fini, heureusement.",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 306,
+          "courseOrder": 306,
+          "corpusRank": 3,
           "tags": [
             "u18",
             "a2-line",

@@ -54,6 +54,19 @@ export default function CreditsPage() {
             <li>Compiled output: <code className="rounded-xs bg-elevated px-1.5 py-0.5">content/curriculum/*.json</code></li>
             <li>Validation: <code className="rounded-xs bg-elevated px-1.5 py-0.5">npm run content:check</code></li>
           </ul>
+          <p className="mt-4 text-[15px] leading-7 text-muted">
+            Word-frequency ranks come from{" "}
+            <a href="https://github.com/hermitdave/FrequencyWords" className="font-bold underline">
+              Hermit Dave&apos;s FrequencyWords
+            </a>{" "}
+            (OpenSubtitles 2018), whose content is licensed{" "}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="font-bold underline">
+              CC BY-SA 4.0
+            </a>
+            . The derived ranks in <code className="rounded-xs bg-elevated px-1.5 py-0.5">content/frequency/</code>{" "}
+            keep that licence. Japanese items carry no corpus rank: the published lists tokenise kanji, while
+            this course is written in spaced kana, so a rank would describe a different unit.
+          </p>
           <p className="mt-4 rounded-sm bg-elevated px-4 py-3 text-sm leading-6 text-muted">
             Every item is marked <strong className="text-ink">needs-native-review</strong>. A native
             speaker has not signed the course off yet. Corrections are welcome and tracked in
@@ -103,8 +116,17 @@ export default function CreditsPage() {
         </section>
 
         <p className="mt-8 text-sm leading-6 text-muted">
-          Found a mistake? Open an issue with the item id from the review queue. The fix goes into
-          the source file, then through the generator and checker so the whole course stays consistent.
+          Found a mistake?{" "}
+          <a
+            href="https://github.com/dineshkadavakuduru-cmd/linguaforge/issues/new?labels=content-report"
+            className="font-bold underline"
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            Open an issue
+          </a>{" "}
+          with the item id from the review queue. The fix goes into the source file, then through the
+          generator and checker so the whole course stays consistent.
         </p>
       </main>
     </div>

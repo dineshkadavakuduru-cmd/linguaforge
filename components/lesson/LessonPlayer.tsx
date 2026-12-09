@@ -10,6 +10,7 @@ import type { Exercise } from "@/lib/content/exercises";
 import { seedFor } from "@/lib/content/seed";
 import { progressKey, type LearnerState } from "@/lib/learner/state";
 import { ExerciseStage } from "@/components/lesson/ExerciseStage";
+import { ReportMistake } from "@/components/lesson/ReportMistake";
 import { cn } from "@/lib/utils";
 
 interface LessonPlayerProps {
@@ -222,6 +223,21 @@ export function LessonPlayer({ lang, skillId, skillTitle, languageName, speechLo
                 Practise once more
               </button>
             </div>
+
+            <footer className="mt-6 border-t border-line pt-4">
+              <p className="text-xs leading-5 text-muted">
+                Beta content: this course is generated from authored seeds and is still being checked by
+                native speakers.
+              </p>
+              <div className="mt-2">
+                <ReportMistake
+                  lang={lang}
+                  languageName={languageName}
+                  skillId={skillId}
+                  exercise={exercises[index] ?? exercises[0]}
+                />
+              </div>
+            </footer>
           </div>
         </main>
       </div>
@@ -286,6 +302,13 @@ export function LessonPlayer({ lang, skillId, skillTitle, languageName, speechLo
           )}
         </div>
       </main>
+
+      <footer className="mx-auto w-full max-w-3xl px-4 pb-6 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-4">
+          <p className="text-xs leading-5 text-muted">Beta content · awaiting native review</p>
+          <ReportMistake lang={lang} languageName={languageName} skillId={skillId} exercise={current} />
+        </div>
+      </footer>
     </div>
   );
 }

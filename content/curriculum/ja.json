@@ -21,7 +21,8 @@
           "audioText": "おはよう",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 1,
+          "courseOrder": 1,
+          "corpusRank": null,
           "tags": [
             "u01",
             "a1-word",
@@ -41,7 +42,8 @@
           "audioText": "ありがとう",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 2,
+          "courseOrder": 2,
+          "corpusRank": null,
           "tags": [
             "u01",
             "a1-word",
@@ -61,7 +63,8 @@
           "audioText": "すみません",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 3,
+          "courseOrder": 3,
+          "corpusRank": null,
           "tags": [
             "u01",
             "a1-word",
@@ -81,7 +84,8 @@
           "audioText": "さようなら",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 4,
+          "courseOrder": 4,
+          "corpusRank": null,
           "tags": [
             "u01",
             "a1-word",
@@ -101,7 +105,8 @@
           "audioText": "げんき",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 5,
+          "courseOrder": 5,
+          "corpusRank": null,
           "tags": [
             "u01",
             "a1-word",
@@ -121,7 +126,8 @@
           "audioText": "はじめまして",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 6,
+          "courseOrder": 6,
+          "corpusRank": null,
           "tags": [
             "u01",
             "a1-word",
@@ -141,7 +147,8 @@
           "audioText": "どうぞ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 7,
+          "courseOrder": 7,
+          "corpusRank": null,
           "tags": [
             "u01",
             "a1-word",
@@ -161,7 +168,8 @@
           "audioText": "よろしく",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 8,
+          "courseOrder": 8,
+          "corpusRank": null,
           "tags": [
             "u01",
             "a1-word",
@@ -181,7 +189,8 @@
           "audioText": "どうぞ よろしく おねがいします。",
           "note": "The full greeting ends with おねがいします.",
           "difficulty": "A1",
-          "frequencyRank": 9,
+          "courseOrder": 9,
+          "corpusRank": null,
           "tags": [
             "u01",
             "a1-grammar",
@@ -201,7 +210,8 @@
           "audioText": "おはよう ございます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 10,
+          "courseOrder": 10,
+          "corpusRank": null,
           "tags": [
             "u01",
             "a1-phrase",
@@ -221,7 +231,8 @@
           "audioText": "こんにちは、 げんき ですか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 11,
+          "courseOrder": 11,
+          "corpusRank": null,
           "tags": [
             "u01",
             "a1-phrase",
@@ -241,7 +252,8 @@
           "audioText": "こんばんは。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 12,
+          "courseOrder": 12,
+          "corpusRank": null,
           "tags": [
             "u01",
             "a1-phrase",
@@ -261,7 +273,8 @@
           "audioText": "ありがとう ございます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 13,
+          "courseOrder": 13,
+          "corpusRank": null,
           "tags": [
             "u01",
             "a1-phrase",
@@ -281,7 +294,8 @@
           "audioText": "すみません、 ちょっと まって ください。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 14,
+          "courseOrder": 14,
+          "corpusRank": null,
           "tags": [
             "u01",
             "a1-phrase",
@@ -301,7 +315,8 @@
           "audioText": "さようなら、 また あした。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 15,
+          "courseOrder": 15,
+          "corpusRank": null,
           "tags": [
             "u01",
             "a1-phrase",
@@ -321,7 +336,8 @@
           "audioText": "はじめまして、 どうぞ よろしく。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 16,
+          "courseOrder": 16,
+          "corpusRank": null,
           "tags": [
             "u01",
             "a1-line",
@@ -341,7 +357,8 @@
           "audioText": "げんき ですか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 17,
+          "courseOrder": 17,
+          "corpusRank": null,
           "tags": [
             "u01",
             "a1-line",
@@ -403,7 +420,8 @@
           "audioText": "なまえ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 18,
+          "courseOrder": 18,
+          "corpusRank": null,
           "tags": [
             "u02",
             "a1-word",
@@ -423,7 +441,8 @@
           "audioText": "わたし",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 19,
+          "courseOrder": 19,
+          "corpusRank": null,
           "tags": [
             "u02",
             "a1-word",
@@ -443,7 +462,8 @@
           "audioText": "あなた",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 20,
+          "courseOrder": 20,
+          "corpusRank": null,
           "tags": [
             "u02",
             "a1-word",
@@ -463,7 +483,8 @@
           "audioText": "にほん",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 21,
+          "courseOrder": 21,
+          "corpusRank": null,
           "tags": [
             "u02",
             "a1-word",
@@ -483,7 +504,8 @@
           "audioText": "にほんご",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 22,
+          "courseOrder": 22,
+          "corpusRank": null,
           "tags": [
             "u02",
             "a1-word",
@@ -503,7 +525,8 @@
           "audioText": "えいご",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 23,
+          "courseOrder": 23,
+          "corpusRank": null,
           "tags": [
             "u02",
             "a1-word",
@@ -523,7 +546,8 @@
           "audioText": "どこ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 24,
+          "courseOrder": 24,
+          "corpusRank": null,
           "tags": [
             "u02",
             "a1-word",
@@ -543,7 +567,8 @@
           "audioText": "すんで",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 25,
+          "courseOrder": 25,
+          "corpusRank": null,
           "tags": [
             "u02",
             "a1-word",
@@ -563,7 +588,8 @@
           "audioText": "わたしは にほんから きました。",
           "note": "から marks the starting point.",
           "difficulty": "A1",
-          "frequencyRank": 26,
+          "courseOrder": 26,
+          "corpusRank": null,
           "tags": [
             "u02",
             "a1-grammar",
@@ -583,7 +609,8 @@
           "audioText": "わたしは アナ です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 27,
+          "courseOrder": 27,
+          "corpusRank": null,
           "tags": [
             "u02",
             "a1-phrase",
@@ -603,7 +630,8 @@
           "audioText": "おなまえは なん ですか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 28,
+          "courseOrder": 28,
+          "corpusRank": null,
           "tags": [
             "u02",
             "a1-phrase",
@@ -623,7 +651,8 @@
           "audioText": "にほんから きました。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 29,
+          "courseOrder": 29,
+          "corpusRank": null,
           "tags": [
             "u02",
             "a1-phrase",
@@ -643,7 +672,8 @@
           "audioText": "にほんごを はなします。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 30,
+          "courseOrder": 30,
+          "corpusRank": null,
           "tags": [
             "u02",
             "a1-phrase",
@@ -663,7 +693,8 @@
           "audioText": "えいごを はなせますか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 31,
+          "courseOrder": 31,
+          "corpusRank": null,
           "tags": [
             "u02",
             "a1-phrase",
@@ -683,7 +714,8 @@
           "audioText": "どこから きましたか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 32,
+          "courseOrder": 32,
+          "corpusRank": null,
           "tags": [
             "u02",
             "a1-phrase",
@@ -703,7 +735,8 @@
           "audioText": "あなたは にほんじん ですか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 33,
+          "courseOrder": 33,
+          "corpusRank": null,
           "tags": [
             "u02",
             "a1-line",
@@ -723,7 +756,8 @@
           "audioText": "すんでいる ところは どこ ですか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 34,
+          "courseOrder": 34,
+          "corpusRank": null,
           "tags": [
             "u02",
             "a1-line",
@@ -785,7 +819,8 @@
           "audioText": "かぞく",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 35,
+          "courseOrder": 35,
+          "corpusRank": null,
           "tags": [
             "u03",
             "a1-word",
@@ -805,7 +840,8 @@
           "audioText": "はは",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 36,
+          "courseOrder": 36,
+          "corpusRank": null,
           "tags": [
             "u03",
             "a1-word",
@@ -825,7 +861,8 @@
           "audioText": "ちち",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 37,
+          "courseOrder": 37,
+          "corpusRank": null,
           "tags": [
             "u03",
             "a1-word",
@@ -845,7 +882,8 @@
           "audioText": "あに",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 38,
+          "courseOrder": 38,
+          "corpusRank": null,
           "tags": [
             "u03",
             "a1-word",
@@ -865,7 +903,8 @@
           "audioText": "あね",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 39,
+          "courseOrder": 39,
+          "corpusRank": null,
           "tags": [
             "u03",
             "a1-word",
@@ -885,7 +924,8 @@
           "audioText": "こども",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 40,
+          "courseOrder": 40,
+          "corpusRank": null,
           "tags": [
             "u03",
             "a1-word",
@@ -905,7 +945,8 @@
           "audioText": "さい",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 41,
+          "courseOrder": 41,
+          "corpusRank": null,
           "tags": [
             "u03",
             "a1-word",
@@ -925,7 +966,8 @@
           "audioText": "います",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 42,
+          "courseOrder": 42,
+          "corpusRank": null,
           "tags": [
             "u03",
             "a1-word",
@@ -945,7 +987,8 @@
           "audioText": "かぞくは よにん です。",
           "note": "にん counts people.",
           "difficulty": "A1",
-          "frequencyRank": 43,
+          "courseOrder": 43,
+          "corpusRank": null,
           "tags": [
             "u03",
             "a1-grammar",
@@ -965,7 +1008,8 @@
           "audioText": "これは わたしの かぞく です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 44,
+          "courseOrder": 44,
+          "corpusRank": null,
           "tags": [
             "u03",
             "a1-phrase",
@@ -985,7 +1029,8 @@
           "audioText": "ははは アナ です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 45,
+          "courseOrder": 45,
+          "corpusRank": null,
           "tags": [
             "u03",
             "a1-phrase",
@@ -1005,7 +1050,8 @@
           "audioText": "ちちの なまえは ルイス です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 46,
+          "courseOrder": 46,
+          "corpusRank": null,
           "tags": [
             "u03",
             "a1-phrase",
@@ -1025,7 +1071,8 @@
           "audioText": "あにが ひとり います。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 47,
+          "courseOrder": 47,
+          "corpusRank": null,
           "tags": [
             "u03",
             "a1-phrase",
@@ -1045,7 +1092,8 @@
           "audioText": "あねは はたち です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 48,
+          "courseOrder": 48,
+          "corpusRank": null,
           "tags": [
             "u03",
             "a1-phrase",
@@ -1065,7 +1113,8 @@
           "audioText": "こどもが ふたり います。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 49,
+          "courseOrder": 49,
+          "corpusRank": null,
           "tags": [
             "u03",
             "a1-phrase",
@@ -1085,7 +1134,8 @@
           "audioText": "きょうだいは いますか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 50,
+          "courseOrder": 50,
+          "corpusRank": null,
           "tags": [
             "u03",
             "a1-line",
@@ -1105,7 +1155,8 @@
           "audioText": "さいは いくつ ですか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 51,
+          "courseOrder": 51,
+          "corpusRank": null,
           "tags": [
             "u03",
             "a1-line",
@@ -1167,7 +1218,8 @@
           "audioText": "さん",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 52,
+          "courseOrder": 52,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-word",
@@ -1187,7 +1239,8 @@
           "audioText": "じゅうに",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 53,
+          "courseOrder": 53,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-word",
@@ -1207,7 +1260,8 @@
           "audioText": "はち",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 54,
+          "courseOrder": 54,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-word",
@@ -1227,7 +1281,8 @@
           "audioText": "にじゅう",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 55,
+          "courseOrder": 55,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-word",
@@ -1247,7 +1302,8 @@
           "audioText": "よん",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 56,
+          "courseOrder": 56,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-word",
@@ -1267,7 +1323,8 @@
           "audioText": "ご",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 57,
+          "courseOrder": 57,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-word",
@@ -1287,7 +1344,8 @@
           "audioText": "えん",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 58,
+          "courseOrder": 58,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-word",
@@ -1307,7 +1365,8 @@
           "audioText": "いくら",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 59,
+          "courseOrder": 59,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-word",
@@ -1327,7 +1386,8 @@
           "audioText": "ぜんぶで にじゅう えん です。",
           "note": "でんぶ marks the total.",
           "difficulty": "A1",
-          "frequencyRank": 60,
+          "courseOrder": 60,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-grammar",
@@ -1347,7 +1407,8 @@
           "audioText": "さん さつ あります。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 61,
+          "courseOrder": 61,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-phrase",
@@ -1367,7 +1428,8 @@
           "audioText": "じゅうに こ あります。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 62,
+          "courseOrder": 62,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-phrase",
@@ -1387,7 +1449,8 @@
           "audioText": "はち えん です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 63,
+          "courseOrder": 63,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-phrase",
@@ -1407,7 +1470,8 @@
           "audioText": "にじゅう えん です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 64,
+          "courseOrder": 64,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-phrase",
@@ -1427,7 +1491,8 @@
           "audioText": "よん まい ください。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 65,
+          "courseOrder": 65,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-phrase",
@@ -1447,7 +1512,8 @@
           "audioText": "ご えん です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 66,
+          "courseOrder": 66,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-phrase",
@@ -1467,7 +1533,8 @@
           "audioText": "いくら ですか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 67,
+          "courseOrder": 67,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-line",
@@ -1487,7 +1554,8 @@
           "audioText": "これは いくら ですか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 68,
+          "courseOrder": 68,
+          "corpusRank": null,
           "tags": [
             "u04",
             "a1-line",
@@ -1549,7 +1617,8 @@
           "audioText": "コーヒー",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 69,
+          "courseOrder": 69,
+          "corpusRank": null,
           "tags": [
             "u05",
             "a1-word",
@@ -1569,7 +1638,8 @@
           "audioText": "みず",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 70,
+          "courseOrder": 70,
+          "corpusRank": null,
           "tags": [
             "u05",
             "a1-word",
@@ -1589,7 +1659,8 @@
           "audioText": "パン",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 71,
+          "courseOrder": 71,
+          "corpusRank": null,
           "tags": [
             "u05",
             "a1-word",
@@ -1609,7 +1680,8 @@
           "audioText": "ワイン",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 72,
+          "courseOrder": 72,
+          "corpusRank": null,
           "tags": [
             "u05",
             "a1-word",
@@ -1629,7 +1701,8 @@
           "audioText": "おかんじょう",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 73,
+          "courseOrder": 73,
+          "corpusRank": null,
           "tags": [
             "u05",
             "a1-word",
@@ -1649,7 +1722,8 @@
           "audioText": "テーブル",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 74,
+          "courseOrder": 74,
+          "corpusRank": null,
           "tags": [
             "u05",
             "a1-word",
@@ -1669,7 +1743,8 @@
           "audioText": "ほしい",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 75,
+          "courseOrder": 75,
+          "corpusRank": null,
           "tags": [
             "u05",
             "a1-word",
@@ -1689,7 +1764,8 @@
           "audioText": "おいしい",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 76,
+          "courseOrder": 76,
+          "corpusRank": null,
           "tags": [
             "u05",
             "a1-word",
@@ -1709,7 +1785,8 @@
           "audioText": "コーヒーが ほしい です。",
           "note": "ほしい takes が: coffee is the desired thing.",
           "difficulty": "A1",
-          "frequencyRank": 77,
+          "courseOrder": 77,
+          "corpusRank": null,
           "tags": [
             "u05",
             "a1-grammar",
@@ -1729,7 +1806,8 @@
           "audioText": "コーヒーを ください。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 78,
+          "courseOrder": 78,
+          "corpusRank": null,
           "tags": [
             "u05",
             "a1-phrase",
@@ -1749,7 +1827,8 @@
           "audioText": "みずを いっぱい ください。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 79,
+          "courseOrder": 79,
+          "corpusRank": null,
           "tags": [
             "u05",
             "a1-phrase",
@@ -1769,7 +1848,8 @@
           "audioText": "パンは ありますか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 80,
+          "courseOrder": 80,
+          "corpusRank": null,
           "tags": [
             "u05",
             "a1-phrase",
@@ -1789,7 +1869,8 @@
           "audioText": "ワインを ひとつ ください。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 81,
+          "courseOrder": 81,
+          "corpusRank": null,
           "tags": [
             "u05",
             "a1-phrase",
@@ -1809,7 +1890,8 @@
           "audioText": "おかんじょうを おねがいします。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 82,
+          "courseOrder": 82,
+          "corpusRank": null,
           "tags": [
             "u05",
             "a1-phrase",
@@ -1829,7 +1911,8 @@
           "audioText": "テーブルを ふたつ おねがいします。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 83,
+          "courseOrder": 83,
+          "corpusRank": null,
           "tags": [
             "u05",
             "a1-phrase",
@@ -1849,7 +1932,8 @@
           "audioText": "なにが ほしい ですか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 84,
+          "courseOrder": 84,
+          "corpusRank": null,
           "tags": [
             "u05",
             "a1-line",
@@ -1869,7 +1953,8 @@
           "audioText": "おいしい ものが たべたい です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 85,
+          "courseOrder": 85,
+          "corpusRank": null,
           "tags": [
             "u05",
             "a1-line",
@@ -1931,7 +2016,8 @@
           "audioText": "げつようび",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 86,
+          "courseOrder": 86,
+          "corpusRank": null,
           "tags": [
             "u06",
             "a1-word",
@@ -1951,7 +2037,8 @@
           "audioText": "かようび",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 87,
+          "courseOrder": 87,
+          "corpusRank": null,
           "tags": [
             "u06",
             "a1-word",
@@ -1971,7 +2058,8 @@
           "audioText": "どようび",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 88,
+          "courseOrder": 88,
+          "corpusRank": null,
           "tags": [
             "u06",
             "a1-word",
@@ -1991,7 +2079,8 @@
           "audioText": "にちようび",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 89,
+          "courseOrder": 89,
+          "corpusRank": null,
           "tags": [
             "u06",
             "a1-word",
@@ -2011,7 +2100,8 @@
           "audioText": "きょう",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 90,
+          "courseOrder": 90,
+          "corpusRank": null,
           "tags": [
             "u06",
             "a1-word",
@@ -2031,7 +2121,8 @@
           "audioText": "あした",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 91,
+          "courseOrder": 91,
+          "corpusRank": null,
           "tags": [
             "u06",
             "a1-word",
@@ -2051,7 +2142,8 @@
           "audioText": "じ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 92,
+          "courseOrder": 92,
+          "corpusRank": null,
           "tags": [
             "u06",
             "a1-word",
@@ -2071,7 +2163,8 @@
           "audioText": "ごご",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 93,
+          "courseOrder": 93,
+          "corpusRank": null,
           "tags": [
             "u06",
             "a1-word",
@@ -2091,7 +2184,8 @@
           "audioText": "いま ごぜん くじ です。",
           "note": "ごぜん is a.m. and ごご is p.m.",
           "difficulty": "A1",
-          "frequencyRank": 94,
+          "courseOrder": 94,
+          "corpusRank": null,
           "tags": [
             "u06",
             "a1-grammar",
@@ -2111,7 +2205,8 @@
           "audioText": "きょうは げつようび です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 95,
+          "courseOrder": 95,
+          "corpusRank": null,
           "tags": [
             "u06",
             "a1-phrase",
@@ -2131,7 +2226,8 @@
           "audioText": "あしたは かようび です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 96,
+          "courseOrder": 96,
+          "corpusRank": null,
           "tags": [
             "u06",
             "a1-phrase",
@@ -2151,7 +2247,8 @@
           "audioText": "どようびに はたらきます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 97,
+          "courseOrder": 97,
+          "corpusRank": null,
           "tags": [
             "u06",
             "a1-phrase",
@@ -2171,7 +2268,8 @@
           "audioText": "にちようびは やすみます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 98,
+          "courseOrder": 98,
+          "corpusRank": null,
           "tags": [
             "u06",
             "a1-phrase",
@@ -2191,7 +2289,8 @@
           "audioText": "いま なんじ ですか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 99,
+          "courseOrder": 99,
+          "corpusRank": null,
           "tags": [
             "u06",
             "a1-phrase",
@@ -2211,7 +2310,8 @@
           "audioText": "ごご さんじ です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 100,
+          "courseOrder": 100,
+          "corpusRank": null,
           "tags": [
             "u06",
             "a1-phrase",
@@ -2231,7 +2331,8 @@
           "audioText": "なんじに はじまりますか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 101,
+          "courseOrder": 101,
+          "corpusRank": null,
           "tags": [
             "u06",
             "a1-line",
@@ -2251,7 +2352,8 @@
           "audioText": "あさ はちじから です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 102,
+          "courseOrder": 102,
+          "corpusRank": null,
           "tags": [
             "u06",
             "a1-line",
@@ -2313,7 +2415,8 @@
           "audioText": "みち",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 103,
+          "courseOrder": 103,
+          "corpusRank": null,
           "tags": [
             "u07",
             "a1-word",
@@ -2333,7 +2436,8 @@
           "audioText": "ひろば",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 104,
+          "courseOrder": 104,
+          "corpusRank": null,
           "tags": [
             "u07",
             "a1-word",
@@ -2353,7 +2457,8 @@
           "audioText": "えき",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 105,
+          "courseOrder": 105,
+          "corpusRank": null,
           "tags": [
             "u07",
             "a1-word",
@@ -2373,7 +2478,8 @@
           "audioText": "いちば",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 106,
+          "courseOrder": 106,
+          "corpusRank": null,
           "tags": [
             "u07",
             "a1-word",
@@ -2393,7 +2499,8 @@
           "audioText": "ちかい",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 107,
+          "courseOrder": 107,
+          "corpusRank": null,
           "tags": [
             "u07",
             "a1-word",
@@ -2413,7 +2520,8 @@
           "audioText": "とおい",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 108,
+          "courseOrder": 108,
+          "corpusRank": null,
           "tags": [
             "u07",
             "a1-word",
@@ -2433,7 +2541,8 @@
           "audioText": "ひだり",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 109,
+          "courseOrder": 109,
+          "corpusRank": null,
           "tags": [
             "u07",
             "a1-word",
@@ -2453,7 +2562,8 @@
           "audioText": "みぎ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 110,
+          "courseOrder": 110,
+          "corpusRank": null,
           "tags": [
             "u07",
             "a1-word",
@@ -2473,7 +2583,8 @@
           "audioText": "えきは ちかい です。",
           "note": "Place plus は plus an adjective is a simple description.",
           "difficulty": "A1",
-          "frequencyRank": 111,
+          "courseOrder": 111,
+          "corpusRank": null,
           "tags": [
             "u07",
             "a1-grammar",
@@ -2493,7 +2604,8 @@
           "audioText": "えきは どこ ですか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 112,
+          "courseOrder": 112,
+          "corpusRank": null,
           "tags": [
             "u07",
             "a1-phrase",
@@ -2513,7 +2625,8 @@
           "audioText": "ひろばは ちかい です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 113,
+          "courseOrder": 113,
+          "corpusRank": null,
           "tags": [
             "u07",
             "a1-phrase",
@@ -2533,7 +2646,8 @@
           "audioText": "いちばは とおい です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 114,
+          "courseOrder": 114,
+          "corpusRank": null,
           "tags": [
             "u07",
             "a1-phrase",
@@ -2553,7 +2667,8 @@
           "audioText": "ひだりに まがって ください。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 115,
+          "courseOrder": 115,
+          "corpusRank": null,
           "tags": [
             "u07",
             "a1-phrase",
@@ -2573,7 +2688,8 @@
           "audioText": "みぎに まがって ください。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 116,
+          "courseOrder": 116,
+          "corpusRank": null,
           "tags": [
             "u07",
             "a1-phrase",
@@ -2593,7 +2709,8 @@
           "audioText": "この みちを まっすぐ いって ください。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 117,
+          "courseOrder": 117,
+          "corpusRank": null,
           "tags": [
             "u07",
             "a1-phrase",
@@ -2613,7 +2730,8 @@
           "audioText": "すみません、 はくぶつかんは どこ ですか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 118,
+          "courseOrder": 118,
+          "corpusRank": null,
           "tags": [
             "u07",
             "a1-line",
@@ -2633,7 +2751,8 @@
           "audioText": "えきまで ごふん です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 119,
+          "courseOrder": 119,
+          "corpusRank": null,
           "tags": [
             "u07",
             "a1-line",
@@ -2695,7 +2814,8 @@
           "audioText": "おきます",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 120,
+          "courseOrder": 120,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-word",
@@ -2715,7 +2835,8 @@
           "audioText": "あさごはん",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 121,
+          "courseOrder": 121,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-word",
@@ -2735,7 +2856,8 @@
           "audioText": "はたらきます",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 122,
+          "courseOrder": 122,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-word",
@@ -2755,7 +2877,8 @@
           "audioText": "たべます",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 123,
+          "courseOrder": 123,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-word",
@@ -2775,7 +2898,8 @@
           "audioText": "ねます",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 124,
+          "courseOrder": 124,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-word",
@@ -2795,7 +2919,8 @@
           "audioText": "いつも",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 125,
+          "courseOrder": 125,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-word",
@@ -2815,7 +2940,8 @@
           "audioText": "あとで",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 126,
+          "courseOrder": 126,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-word",
@@ -2835,7 +2961,8 @@
           "audioText": "よる",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 127,
+          "courseOrder": 127,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-word",
@@ -2855,7 +2982,8 @@
           "audioText": "まいにち はやく おきます。",
           "note": "The polite present ends in ます.",
           "difficulty": "A1",
-          "frequencyRank": 128,
+          "courseOrder": 128,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-grammar",
@@ -2875,7 +3003,8 @@
           "audioText": "しちじに おきます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 129,
+          "courseOrder": 129,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-phrase",
@@ -2895,7 +3024,8 @@
           "audioText": "あさごはんを たべます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 130,
+          "courseOrder": 130,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-phrase",
@@ -2915,7 +3045,8 @@
           "audioText": "くじから ごじまで はたらきます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 131,
+          "courseOrder": 131,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-phrase",
@@ -2935,7 +3066,8 @@
           "audioText": "いちじに たべます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 132,
+          "courseOrder": 132,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-phrase",
@@ -2955,7 +3087,8 @@
           "audioText": "かぞくと よるごはんを たべます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 133,
+          "courseOrder": 133,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-phrase",
@@ -2975,7 +3108,8 @@
           "audioText": "じゅうじに ねます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 134,
+          "courseOrder": 134,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-phrase",
@@ -2995,7 +3129,8 @@
           "audioText": "いつも いえで あさごはんを たべます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 135,
+          "courseOrder": 135,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-line",
@@ -3015,7 +3150,8 @@
           "audioText": "あとで はたらきます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 136,
+          "courseOrder": 136,
+          "corpusRank": null,
           "tags": [
             "u08",
             "a1-line",
@@ -3077,7 +3213,8 @@
           "audioText": "たいよう",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 137,
+          "courseOrder": 137,
+          "corpusRank": null,
           "tags": [
             "u09",
             "a1-word",
@@ -3097,7 +3234,8 @@
           "audioText": "あめ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 138,
+          "courseOrder": 138,
+          "corpusRank": null,
           "tags": [
             "u09",
             "a1-word",
@@ -3117,7 +3255,8 @@
           "audioText": "さむい",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 139,
+          "courseOrder": 139,
+          "corpusRank": null,
           "tags": [
             "u09",
             "a1-word",
@@ -3137,7 +3276,8 @@
           "audioText": "あつい",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 140,
+          "courseOrder": 140,
+          "corpusRank": null,
           "tags": [
             "u09",
             "a1-word",
@@ -3157,7 +3297,8 @@
           "audioText": "コート",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 141,
+          "courseOrder": 141,
+          "corpusRank": null,
           "tags": [
             "u09",
             "a1-word",
@@ -3177,7 +3318,8 @@
           "audioText": "ティーシャツ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 142,
+          "courseOrder": 142,
+          "corpusRank": null,
           "tags": [
             "u09",
             "a1-word",
@@ -3197,7 +3339,8 @@
           "audioText": "くつ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 143,
+          "courseOrder": 143,
+          "corpusRank": null,
           "tags": [
             "u09",
             "a1-word",
@@ -3217,7 +3360,8 @@
           "audioText": "かさ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 144,
+          "courseOrder": 144,
+          "corpusRank": null,
           "tags": [
             "u09",
             "a1-word",
@@ -3237,7 +3381,8 @@
           "audioText": "あしたは さむい です。",
           "note": "い-adjectives keep their form before です.",
           "difficulty": "A1",
-          "frequencyRank": 145,
+          "courseOrder": 145,
+          "corpusRank": null,
           "tags": [
             "u09",
             "a1-grammar",
@@ -3257,7 +3402,8 @@
           "audioText": "きょうは たいようが でています。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 146,
+          "courseOrder": 146,
+          "corpusRank": null,
           "tags": [
             "u09",
             "a1-phrase",
@@ -3277,7 +3423,8 @@
           "audioText": "ごごは あめが ふります。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 147,
+          "courseOrder": 147,
+          "corpusRank": null,
           "tags": [
             "u09",
             "a1-phrase",
@@ -3297,7 +3444,8 @@
           "audioText": "ふゆは さむい です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 148,
+          "courseOrder": 148,
+          "corpusRank": null,
           "tags": [
             "u09",
             "a1-phrase",
@@ -3317,7 +3465,8 @@
           "audioText": "なつは あつい です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 149,
+          "courseOrder": 149,
+          "corpusRank": null,
           "tags": [
             "u09",
             "a1-phrase",
@@ -3337,7 +3486,8 @@
           "audioText": "コートを きます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 150,
+          "courseOrder": 150,
+          "corpusRank": null,
           "tags": [
             "u09",
             "a1-phrase",
@@ -3357,7 +3507,8 @@
           "audioText": "ティーシャツと くつを きます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 151,
+          "courseOrder": 151,
+          "corpusRank": null,
           "tags": [
             "u09",
             "a1-phrase",
@@ -3377,7 +3528,8 @@
           "audioText": "かさが ひつよう ですか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 152,
+          "courseOrder": 152,
+          "corpusRank": null,
           "tags": [
             "u09",
             "a1-line",
@@ -3397,7 +3549,8 @@
           "audioText": "はい、 あめが ふりそうです。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 153,
+          "courseOrder": 153,
+          "corpusRank": null,
           "tags": [
             "u09",
             "a1-line",
@@ -3459,7 +3612,8 @@
           "audioText": "でんしゃ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 154,
+          "courseOrder": 154,
+          "corpusRank": null,
           "tags": [
             "u10",
             "a1-word",
@@ -3479,7 +3633,8 @@
           "audioText": "きっぷ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 155,
+          "courseOrder": 155,
+          "corpusRank": null,
           "tags": [
             "u10",
             "a1-word",
@@ -3499,7 +3654,8 @@
           "audioText": "ホテル",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 156,
+          "courseOrder": 156,
+          "corpusRank": null,
           "tags": [
             "u10",
             "a1-word",
@@ -3519,7 +3675,8 @@
           "audioText": "スーツケース",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 157,
+          "courseOrder": 157,
+          "corpusRank": null,
           "tags": [
             "u10",
             "a1-word",
@@ -3539,7 +3696,8 @@
           "audioText": "くうこう",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 158,
+          "courseOrder": 158,
+          "corpusRank": null,
           "tags": [
             "u10",
             "a1-word",
@@ -3559,7 +3717,8 @@
           "audioText": "りょこう",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 159,
+          "courseOrder": 159,
+          "corpusRank": null,
           "tags": [
             "u10",
             "a1-word",
@@ -3579,7 +3738,8 @@
           "audioText": "とうちゃく",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 160,
+          "courseOrder": 160,
+          "corpusRank": null,
           "tags": [
             "u10",
             "a1-word",
@@ -3599,7 +3759,8 @@
           "audioText": "しゅっぱつ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A1",
-          "frequencyRank": 161,
+          "courseOrder": 161,
+          "corpusRank": null,
           "tags": [
             "u10",
             "a1-word",
@@ -3619,7 +3780,8 @@
           "audioText": "でんしゃは しちじに でます。",
           "note": "に marks the time and で marks the vehicle.",
           "difficulty": "A1",
-          "frequencyRank": 162,
+          "courseOrder": 162,
+          "corpusRank": null,
           "tags": [
             "u10",
             "a1-grammar",
@@ -3639,7 +3801,8 @@
           "audioText": "でんしゃの きっぷを ください。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 163,
+          "courseOrder": 163,
+          "corpusRank": null,
           "tags": [
             "u10",
             "a1-phrase",
@@ -3659,7 +3822,8 @@
           "audioText": "ホテルは ちかい です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 164,
+          "courseOrder": 164,
+          "corpusRank": null,
           "tags": [
             "u10",
             "a1-phrase",
@@ -3679,7 +3843,8 @@
           "audioText": "スーツケースは ちいさい です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 165,
+          "courseOrder": 165,
+          "corpusRank": null,
           "tags": [
             "u10",
             "a1-phrase",
@@ -3699,7 +3864,8 @@
           "audioText": "くうこうへ いきます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 166,
+          "courseOrder": 166,
+          "corpusRank": null,
           "tags": [
             "u10",
             "a1-phrase",
@@ -3719,7 +3885,8 @@
           "audioText": "りょこうは にじかん です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 167,
+          "courseOrder": 167,
+          "corpusRank": null,
           "tags": [
             "u10",
             "a1-phrase",
@@ -3739,7 +3906,8 @@
           "audioText": "とうちゃくは ろくじ です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 168,
+          "courseOrder": 168,
+          "corpusRank": null,
           "tags": [
             "u10",
             "a1-phrase",
@@ -3759,7 +3927,8 @@
           "audioText": "しゅっぱつは なんじ ですか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 169,
+          "courseOrder": 169,
+          "corpusRank": null,
           "tags": [
             "u10",
             "a1-line",
@@ -3779,7 +3948,8 @@
           "audioText": "しちじ、 よんばん です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A1",
-          "frequencyRank": 170,
+          "courseOrder": 170,
+          "corpusRank": null,
           "tags": [
             "u10",
             "a1-line",
@@ -3841,7 +4011,8 @@
           "audioText": "きのう",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 171,
+          "courseOrder": 171,
+          "corpusRank": null,
           "tags": [
             "u11",
             "a2-word",
@@ -3861,7 +4032,8 @@
           "audioText": "ゆうべ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 172,
+          "courseOrder": 172,
+          "corpusRank": null,
           "tags": [
             "u11",
             "a2-word",
@@ -3881,7 +4053,8 @@
           "audioText": "いきました",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 173,
+          "courseOrder": 173,
+          "corpusRank": null,
           "tags": [
             "u11",
             "a2-word",
@@ -3901,7 +4074,8 @@
           "audioText": "しました",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 174,
+          "courseOrder": 174,
+          "corpusRank": null,
           "tags": [
             "u11",
             "a2-word",
@@ -3921,7 +4095,8 @@
           "audioText": "みました",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 175,
+          "courseOrder": 175,
+          "corpusRank": null,
           "tags": [
             "u11",
             "a2-word",
@@ -3941,7 +4116,8 @@
           "audioText": "たべました",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 176,
+          "courseOrder": 176,
+          "corpusRank": null,
           "tags": [
             "u11",
             "a2-word",
@@ -3961,7 +4137,8 @@
           "audioText": "つかれました",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 177,
+          "courseOrder": 177,
+          "corpusRank": null,
           "tags": [
             "u11",
             "a2-word",
@@ -3981,7 +4158,8 @@
           "audioText": "たのしかった",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 178,
+          "courseOrder": 178,
+          "corpusRank": null,
           "tags": [
             "u11",
             "a2-word",
@@ -4001,7 +4179,8 @@
           "audioText": "きのうは あめ でした。",
           "note": "でした is the past of です.",
           "difficulty": "A2",
-          "frequencyRank": 179,
+          "courseOrder": 179,
+          "corpusRank": null,
           "tags": [
             "u11",
             "a2-grammar",
@@ -4021,7 +4200,8 @@
           "audioText": "きのう えいがに いきました。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 180,
+          "courseOrder": 180,
+          "corpusRank": null,
           "tags": [
             "u11",
             "a2-phrase",
@@ -4041,7 +4221,8 @@
           "audioText": "ゆうべ えいがを みました。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 181,
+          "courseOrder": 181,
+          "corpusRank": null,
           "tags": [
             "u11",
             "a2-phrase",
@@ -4061,7 +4242,8 @@
           "audioText": "りょうりを しました。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 182,
+          "courseOrder": 182,
+          "corpusRank": null,
           "tags": [
             "u11",
             "a2-phrase",
@@ -4081,7 +4263,8 @@
           "audioText": "ともだちと たべました。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 183,
+          "courseOrder": 183,
+          "corpusRank": null,
           "tags": [
             "u11",
             "a2-phrase",
@@ -4101,7 +4284,8 @@
           "audioText": "いちにちじゅう つかれました。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 184,
+          "courseOrder": 184,
+          "corpusRank": null,
           "tags": [
             "u11",
             "a2-phrase",
@@ -4121,7 +4305,8 @@
           "audioText": "たのしかった しゅうまつ でした。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 185,
+          "courseOrder": 185,
+          "corpusRank": null,
           "tags": [
             "u11",
             "a2-phrase",
@@ -4141,7 +4326,8 @@
           "audioText": "どようびに なにを しましたか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 186,
+          "courseOrder": 186,
+          "corpusRank": null,
           "tags": [
             "u11",
             "a2-line",
@@ -4161,7 +4347,8 @@
           "audioText": "なにも しませんでした。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 187,
+          "courseOrder": 187,
+          "corpusRank": null,
           "tags": [
             "u11",
             "a2-line",
@@ -4223,7 +4410,8 @@
           "audioText": "あたま",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 188,
+          "courseOrder": 188,
+          "corpusRank": null,
           "tags": [
             "u12",
             "a2-word",
@@ -4243,7 +4431,8 @@
           "audioText": "おなか",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 189,
+          "courseOrder": 189,
+          "corpusRank": null,
           "tags": [
             "u12",
             "a2-word",
@@ -4263,7 +4452,8 @@
           "audioText": "ねつ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 190,
+          "courseOrder": 190,
+          "corpusRank": null,
           "tags": [
             "u12",
             "a2-word",
@@ -4283,7 +4473,8 @@
           "audioText": "いたい",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 191,
+          "courseOrder": 191,
+          "corpusRank": null,
           "tags": [
             "u12",
             "a2-word",
@@ -4303,7 +4494,8 @@
           "audioText": "いしゃ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 192,
+          "courseOrder": 192,
+          "corpusRank": null,
           "tags": [
             "u12",
             "a2-word",
@@ -4323,7 +4515,8 @@
           "audioText": "くすりや",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 193,
+          "courseOrder": 193,
+          "corpusRank": null,
           "tags": [
             "u12",
             "a2-word",
@@ -4343,7 +4536,8 @@
           "audioText": "くすり",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 194,
+          "courseOrder": 194,
+          "corpusRank": null,
           "tags": [
             "u12",
             "a2-word",
@@ -4363,7 +4557,8 @@
           "audioText": "やすみ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 195,
+          "courseOrder": 195,
+          "corpusRank": null,
           "tags": [
             "u12",
             "a2-word",
@@ -4383,7 +4578,8 @@
           "audioText": "くすりを のみます。",
           "note": "のむ is used for medicine as well as drink.",
           "difficulty": "A2",
-          "frequencyRank": 196,
+          "courseOrder": 196,
+          "corpusRank": null,
           "tags": [
             "u12",
             "a2-grammar",
@@ -4403,7 +4599,8 @@
           "audioText": "あたまが いたい です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 197,
+          "courseOrder": 197,
+          "corpusRank": null,
           "tags": [
             "u12",
             "a2-phrase",
@@ -4423,7 +4620,8 @@
           "audioText": "おなかが いたい です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 198,
+          "courseOrder": 198,
+          "corpusRank": null,
           "tags": [
             "u12",
             "a2-phrase",
@@ -4443,7 +4641,8 @@
           "audioText": "ねつが あります。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 199,
+          "courseOrder": 199,
+          "corpusRank": null,
           "tags": [
             "u12",
             "a2-phrase",
@@ -4463,7 +4662,8 @@
           "audioText": "くすりが ほしい です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 200,
+          "courseOrder": 200,
+          "corpusRank": null,
           "tags": [
             "u12",
             "a2-phrase",
@@ -4483,7 +4683,8 @@
           "audioText": "いしゃに いきます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 201,
+          "courseOrder": 201,
+          "corpusRank": null,
           "tags": [
             "u12",
             "a2-phrase",
@@ -4503,7 +4704,8 @@
           "audioText": "くすりやは ちかい です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 202,
+          "courseOrder": 202,
+          "corpusRank": null,
           "tags": [
             "u12",
             "a2-phrase",
@@ -4523,7 +4725,8 @@
           "audioText": "もうすこし やすみましょう。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 203,
+          "courseOrder": 203,
+          "corpusRank": null,
           "tags": [
             "u12",
             "a2-line",
@@ -4543,7 +4746,8 @@
           "audioText": "ゆっくり やすんで ください。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 204,
+          "courseOrder": 204,
+          "corpusRank": null,
           "tags": [
             "u12",
             "a2-line",
@@ -4605,7 +4809,8 @@
           "audioText": "オフィス",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 205,
+          "courseOrder": 205,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-word",
@@ -4625,7 +4830,8 @@
           "audioText": "しごと",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 206,
+          "courseOrder": 206,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-word",
@@ -4645,7 +4851,8 @@
           "audioText": "かいぎ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 207,
+          "courseOrder": 207,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-word",
@@ -4665,7 +4872,8 @@
           "audioText": "だいがく",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 208,
+          "courseOrder": 208,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-word",
@@ -4685,7 +4893,8 @@
           "audioText": "しけん",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 209,
+          "courseOrder": 209,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-word",
@@ -4705,7 +4914,8 @@
           "audioText": "べんきょう",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 210,
+          "courseOrder": 210,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-word",
@@ -4725,7 +4935,8 @@
           "audioText": "まなびます",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 211,
+          "courseOrder": 211,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-word",
@@ -4745,7 +4956,8 @@
           "audioText": "せんもん",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 212,
+          "courseOrder": 212,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-word",
@@ -4765,7 +4977,8 @@
           "audioText": "まいにち べんきょう します。",
           "note": "する follows a noun to make a verb: べんきょう します.",
           "difficulty": "A2",
-          "frequencyRank": 213,
+          "courseOrder": 213,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-grammar",
@@ -4785,7 +4998,8 @@
           "audioText": "オフィスで はたらきます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 214,
+          "courseOrder": 214,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-phrase",
@@ -4805,7 +5019,8 @@
           "audioText": "しごとが すき です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 215,
+          "courseOrder": 215,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-phrase",
@@ -4825,7 +5040,8 @@
           "audioText": "じゅうじに かいぎが あります。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 216,
+          "courseOrder": 216,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-phrase",
@@ -4845,7 +5061,8 @@
           "audioText": "だいがくで べんきょう します。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 217,
+          "courseOrder": 217,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-phrase",
@@ -4865,7 +5082,8 @@
           "audioText": "あした しけんが あります。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 218,
+          "courseOrder": 218,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-phrase",
@@ -4885,7 +5103,8 @@
           "audioText": "もっと まなびます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 219,
+          "courseOrder": 219,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-phrase",
@@ -4905,7 +5124,8 @@
           "audioText": "せんもんは なん ですか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 220,
+          "courseOrder": 220,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-line",
@@ -4925,7 +5145,8 @@
           "audioText": "しごとと べんきょうを します。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 221,
+          "courseOrder": 221,
+          "corpusRank": null,
           "tags": [
             "u13",
             "a2-line",
@@ -4987,7 +5208,8 @@
           "audioText": "いえ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 222,
+          "courseOrder": 222,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-word",
@@ -5007,7 +5229,8 @@
           "audioText": "キッチン",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 223,
+          "courseOrder": 223,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-word",
@@ -5027,7 +5250,8 @@
           "audioText": "しんしつ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 224,
+          "courseOrder": 224,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-word",
@@ -5047,7 +5271,8 @@
           "audioText": "リビング",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 225,
+          "courseOrder": 225,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-word",
@@ -5067,7 +5292,8 @@
           "audioText": "ソファ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 226,
+          "courseOrder": 226,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-word",
@@ -5087,7 +5313,8 @@
           "audioText": "きれい",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 227,
+          "courseOrder": 227,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-word",
@@ -5107,7 +5334,8 @@
           "audioText": "あらいます",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 228,
+          "courseOrder": 228,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-word",
@@ -5127,7 +5355,8 @@
           "audioText": "さら",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 229,
+          "courseOrder": 229,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-word",
@@ -5147,7 +5376,8 @@
           "audioText": "いえを そうじ します。",
           "note": "そうじ します means to clean.",
           "difficulty": "A2",
-          "frequencyRank": 230,
+          "courseOrder": 230,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-grammar",
@@ -5167,7 +5397,8 @@
           "audioText": "わたしの いえは ちいさい です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 231,
+          "courseOrder": 231,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-phrase",
@@ -5187,7 +5418,8 @@
           "audioText": "キッチンは きれい です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 232,
+          "courseOrder": 232,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-phrase",
@@ -5207,7 +5439,8 @@
           "audioText": "しんしつに ベッドが あります。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 233,
+          "courseOrder": 233,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-phrase",
@@ -5227,7 +5460,8 @@
           "audioText": "リビングに ソファが あります。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 234,
+          "courseOrder": 234,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-phrase",
@@ -5247,7 +5481,8 @@
           "audioText": "さらを あらいます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 235,
+          "courseOrder": 235,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-phrase",
@@ -5267,7 +5502,8 @@
           "audioText": "どようびに トイレを そうじ します。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 236,
+          "courseOrder": 236,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-phrase",
@@ -5287,7 +5523,8 @@
           "audioText": "てつだって くれますか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 237,
+          "courseOrder": 237,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-line",
@@ -5307,7 +5544,8 @@
           "audioText": "はい、 せんたくを します。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 238,
+          "courseOrder": 238,
+          "corpusRank": null,
           "tags": [
             "u14",
             "a2-line",
@@ -5369,7 +5607,8 @@
           "audioText": "おもいます",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 239,
+          "courseOrder": 239,
+          "corpusRank": null,
           "tags": [
             "u15",
             "a2-word",
@@ -5389,7 +5628,8 @@
           "audioText": "かんがえます",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 240,
+          "courseOrder": 240,
+          "corpusRank": null,
           "tags": [
             "u15",
             "a2-word",
@@ -5409,7 +5649,8 @@
           "audioText": "すき",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 241,
+          "courseOrder": 241,
+          "corpusRank": null,
           "tags": [
             "u15",
             "a2-word",
@@ -5429,7 +5670,8 @@
           "audioText": "だいすき",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 242,
+          "courseOrder": 242,
+          "corpusRank": null,
           "tags": [
             "u15",
             "a2-word",
@@ -5449,7 +5691,8 @@
           "audioText": "いい",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 243,
+          "courseOrder": 243,
+          "corpusRank": null,
           "tags": [
             "u15",
             "a2-word",
@@ -5469,7 +5712,8 @@
           "audioText": "わるい",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 244,
+          "courseOrder": 244,
+          "corpusRank": null,
           "tags": [
             "u15",
             "a2-word",
@@ -5489,7 +5733,8 @@
           "audioText": "いけん",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 245,
+          "courseOrder": 245,
+          "corpusRank": null,
           "tags": [
             "u15",
             "a2-word",
@@ -5509,7 +5754,8 @@
           "audioText": "さんせい",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 246,
+          "courseOrder": 246,
+          "corpusRank": null,
           "tags": [
             "u15",
             "a2-word",
@@ -5529,7 +5775,8 @@
           "audioText": "わたしも そう おもいます。",
           "note": "も means also or too.",
           "difficulty": "A2",
-          "frequencyRank": 247,
+          "courseOrder": 247,
+          "corpusRank": null,
           "tags": [
             "u15",
             "a2-grammar",
@@ -5549,7 +5796,8 @@
           "audioText": "いい アイデアだと おもいます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 248,
+          "courseOrder": 248,
+          "corpusRank": null,
           "tags": [
             "u15",
             "a2-phrase",
@@ -5569,7 +5817,8 @@
           "audioText": "むずかしいと かんがえます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 249,
+          "courseOrder": 249,
+          "corpusRank": null,
           "tags": [
             "u15",
             "a2-phrase",
@@ -5589,7 +5838,8 @@
           "audioText": "コーヒーが すき です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 250,
+          "courseOrder": 250,
+          "corpusRank": null,
           "tags": [
             "u15",
             "a2-phrase",
@@ -5609,7 +5859,8 @@
           "audioText": "この うたが だいすき です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 251,
+          "courseOrder": 251,
+          "corpusRank": null,
           "tags": [
             "u15",
             "a2-phrase",
@@ -5629,7 +5880,8 @@
           "audioText": "やすむ ほうが いい です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 252,
+          "courseOrder": 252,
+          "corpusRank": null,
           "tags": [
             "u15",
             "a2-phrase",
@@ -5649,7 +5901,8 @@
           "audioText": "まつ ほうが わるい です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 253,
+          "courseOrder": 253,
+          "corpusRank": null,
           "tags": [
             "u15",
             "a2-phrase",
@@ -5669,7 +5922,8 @@
           "audioText": "さんせい ですか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 254,
+          "courseOrder": 254,
+          "corpusRank": null,
           "tags": [
             "u15",
             "a2-line",
@@ -5689,7 +5943,8 @@
           "audioText": "はい、 わたしの いけん です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 255,
+          "courseOrder": 255,
+          "corpusRank": null,
           "tags": [
             "u15",
             "a2-line",
@@ -5751,7 +6006,8 @@
           "audioText": "よてい",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 256,
+          "courseOrder": 256,
+          "corpusRank": null,
           "tags": [
             "u16",
             "a2-word",
@@ -5771,7 +6027,8 @@
           "audioText": "パーティー",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 257,
+          "courseOrder": 257,
+          "corpusRank": null,
           "tags": [
             "u16",
             "a2-word",
@@ -5791,7 +6048,8 @@
           "audioText": "さそいます",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 258,
+          "courseOrder": 258,
+          "corpusRank": null,
           "tags": [
             "u16",
             "a2-word",
@@ -5811,7 +6069,8 @@
           "audioText": "あいましょう",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 259,
+          "courseOrder": 259,
+          "corpusRank": null,
           "tags": [
             "u16",
             "a2-word",
@@ -5831,7 +6090,8 @@
           "audioText": "いきましょう",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 260,
+          "courseOrder": 260,
+          "corpusRank": null,
           "tags": [
             "u16",
             "a2-word",
@@ -5851,7 +6111,8 @@
           "audioText": "いっしょに",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 261,
+          "courseOrder": 261,
+          "corpusRank": null,
           "tags": [
             "u16",
             "a2-word",
@@ -5871,7 +6132,8 @@
           "audioText": "きんようび",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 262,
+          "courseOrder": 262,
+          "corpusRank": null,
           "tags": [
             "u16",
             "a2-word",
@@ -5891,7 +6153,8 @@
           "audioText": "たのしみ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 263,
+          "courseOrder": 263,
+          "corpusRank": null,
           "tags": [
             "u16",
             "a2-word",
@@ -5911,7 +6174,8 @@
           "audioText": "きんようびは どう ですか。",
           "note": "どう ですか asks for an opinion or suggestion.",
           "difficulty": "A2",
-          "frequencyRank": 264,
+          "courseOrder": 264,
+          "corpusRank": null,
           "tags": [
             "u16",
             "a2-grammar",
@@ -5931,7 +6195,8 @@
           "audioText": "きんようびに よていが ありますか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 265,
+          "courseOrder": 265,
+          "corpusRank": null,
           "tags": [
             "u16",
             "a2-phrase",
@@ -5951,7 +6216,8 @@
           "audioText": "どようびに パーティーが あります。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 266,
+          "courseOrder": 266,
+          "corpusRank": null,
           "tags": [
             "u16",
             "a2-phrase",
@@ -5971,7 +6237,8 @@
           "audioText": "ゆうしょくに さそいます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 267,
+          "courseOrder": 267,
+          "corpusRank": null,
           "tags": [
             "u16",
             "a2-phrase",
@@ -5991,7 +6258,8 @@
           "audioText": "はちじに あいましょう。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 268,
+          "courseOrder": 268,
+          "corpusRank": null,
           "tags": [
             "u16",
             "a2-phrase",
@@ -6011,7 +6279,8 @@
           "audioText": "いっしょに えいがに いきましょう。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 269,
+          "courseOrder": 269,
+          "corpusRank": null,
           "tags": [
             "u16",
             "a2-phrase",
@@ -6031,7 +6300,8 @@
           "audioText": "よていが なければ いきましょう。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 270,
+          "courseOrder": 270,
+          "corpusRank": null,
           "tags": [
             "u16",
             "a2-phrase",
@@ -6051,7 +6321,8 @@
           "audioText": "たのしみに しています。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 271,
+          "courseOrder": 271,
+          "corpusRank": null,
           "tags": [
             "u16",
             "a2-line",
@@ -6071,7 +6342,8 @@
           "audioText": "ごめんなさい、 いけません。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 272,
+          "courseOrder": 272,
+          "corpusRank": null,
           "tags": [
             "u16",
             "a2-line",
@@ -6133,7 +6405,8 @@
           "audioText": "みせ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 273,
+          "courseOrder": 273,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-word",
@@ -6153,7 +6426,8 @@
           "audioText": "サイズ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 274,
+          "courseOrder": 274,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-word",
@@ -6173,7 +6447,8 @@
           "audioText": "しちゃくしつ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 275,
+          "courseOrder": 275,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-word",
@@ -6193,7 +6468,8 @@
           "audioText": "シャツ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 276,
+          "courseOrder": 276,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-word",
@@ -6213,7 +6489,8 @@
           "audioText": "ズボン",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 277,
+          "courseOrder": 277,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-word",
@@ -6233,7 +6510,8 @@
           "audioText": "あおい",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 278,
+          "courseOrder": 278,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-word",
@@ -6253,7 +6531,8 @@
           "audioText": "やすい",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 279,
+          "courseOrder": 279,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-word",
@@ -6273,7 +6552,8 @@
           "audioText": "おおきい",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 280,
+          "courseOrder": 280,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-word",
@@ -6293,7 +6573,8 @@
           "audioText": "この シャツは あおい です。",
           "note": "い-adjectives come before です.",
           "difficulty": "A2",
-          "frequencyRank": 281,
+          "courseOrder": 281,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-grammar",
@@ -6313,7 +6594,8 @@
           "audioText": "みせに いきます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 282,
+          "courseOrder": 282,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-phrase",
@@ -6333,7 +6615,8 @@
           "audioText": "もっと おおきい サイズは ありますか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 283,
+          "courseOrder": 283,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-phrase",
@@ -6353,7 +6636,8 @@
           "audioText": "しちゃくしつは あちら です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 284,
+          "courseOrder": 284,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-phrase",
@@ -6373,7 +6657,8 @@
           "audioText": "この シャツが すき です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 285,
+          "courseOrder": 285,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-phrase",
@@ -6393,7 +6678,8 @@
           "audioText": "この ズボンは あおい です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 286,
+          "courseOrder": 286,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-phrase",
@@ -6413,7 +6699,8 @@
           "audioText": "やすい です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 287,
+          "courseOrder": 287,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-phrase",
@@ -6433,7 +6720,8 @@
           "audioText": "しちゃくしても いい ですか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 288,
+          "courseOrder": 288,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-line",
@@ -6453,7 +6741,8 @@
           "audioText": "てんいんを よびます。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 289,
+          "courseOrder": 289,
+          "corpusRank": null,
           "tags": [
             "u17",
             "a2-line",
@@ -6515,7 +6804,8 @@
           "audioText": "さいしょ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 290,
+          "courseOrder": 290,
+          "corpusRank": null,
           "tags": [
             "u18",
             "a2-word",
@@ -6535,7 +6825,8 @@
           "audioText": "さいご",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 291,
+          "courseOrder": 291,
+          "corpusRank": null,
           "tags": [
             "u18",
             "a2-word",
@@ -6555,7 +6846,8 @@
           "audioText": "あいだ",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 292,
+          "courseOrder": 292,
+          "corpusRank": null,
           "tags": [
             "u18",
             "a2-word",
@@ -6575,7 +6867,8 @@
           "audioText": "とき",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 293,
+          "courseOrder": 293,
+          "corpusRank": null,
           "tags": [
             "u18",
             "a2-word",
@@ -6595,7 +6888,8 @@
           "audioText": "はじまり",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 294,
+          "courseOrder": 294,
+          "corpusRank": null,
           "tags": [
             "u18",
             "a2-word",
@@ -6615,7 +6909,8 @@
           "audioText": "おわり",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 295,
+          "courseOrder": 295,
+          "corpusRank": null,
           "tags": [
             "u18",
             "a2-word",
@@ -6635,7 +6930,8 @@
           "audioText": "ものがたり",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 296,
+          "courseOrder": 296,
+          "corpusRank": null,
           "tags": [
             "u18",
             "a2-word",
@@ -6655,7 +6951,8 @@
           "audioText": "おきました",
           "note": "The example shows this word in a real sentence.",
           "difficulty": "A2",
-          "frequencyRank": 297,
+          "courseOrder": 297,
+          "corpusRank": null,
           "tags": [
             "u18",
             "a2-word",
@@ -6675,7 +6972,8 @@
           "audioText": "はじまりは よかった です。",
           "note": "は marks the topic of the sentence.",
           "difficulty": "A2",
-          "frequencyRank": 298,
+          "courseOrder": 298,
+          "corpusRank": null,
           "tags": [
             "u18",
             "a2-grammar",
@@ -6695,7 +6993,8 @@
           "audioText": "さいしょに いちばに いきました。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 299,
+          "courseOrder": 299,
+          "corpusRank": null,
           "tags": [
             "u18",
             "a2-phrase",
@@ -6715,7 +7014,8 @@
           "audioText": "それから まちを あるきました。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 300,
+          "courseOrder": 300,
+          "corpusRank": null,
           "tags": [
             "u18",
             "a2-phrase",
@@ -6735,7 +7035,8 @@
           "audioText": "さいごに びじゅつかんを みつけました。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 301,
+          "courseOrder": 301,
+          "corpusRank": null,
           "tags": [
             "u18",
             "a2-phrase",
@@ -6755,7 +7056,8 @@
           "audioText": "あるいている あいだに あめが ふりました。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 302,
+          "courseOrder": 302,
+          "corpusRank": null,
           "tags": [
             "u18",
             "a2-phrase",
@@ -6775,7 +7077,8 @@
           "audioText": "ついたとき、 しまって いました。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 303,
+          "courseOrder": 303,
+          "corpusRank": null,
           "tags": [
             "u18",
             "a2-phrase",
@@ -6795,7 +7098,8 @@
           "audioText": "ものがたりは こうして はじまりました。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 304,
+          "courseOrder": 304,
+          "corpusRank": null,
           "tags": [
             "u18",
             "a2-phrase",
@@ -6815,7 +7119,8 @@
           "audioText": "それで、 なにが おきましたか。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 305,
+          "courseOrder": 305,
+          "corpusRank": null,
           "tags": [
             "u18",
             "a2-line",
@@ -6835,7 +7140,8 @@
           "audioText": "おわりは よかった です。",
           "note": "Learn this as one block; say it aloud before checking the translation.",
           "difficulty": "A2",
-          "frequencyRank": 306,
+          "courseOrder": 306,
+          "corpusRank": null,
           "tags": [
             "u18",
             "a2-line",

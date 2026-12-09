@@ -15,12 +15,15 @@
     "content:generate": "node scripts/content-generate.mjs && tsx scripts/landing-demo.ts",
     "content:check": "node scripts/content-check.mjs",
     "content:review": "node scripts/content-review.mjs",
+    "content:crosscheck": "node scripts/content-crosscheck.mjs",
+    "content:frequency": "node scripts/content-frequency.mjs",
     "screenshots": "node scripts/capture-screenshots.mjs after",
     "screenshots:r2": "node scripts/capture-screenshots.mjs after-r2",
     "test:e2e": "node scripts/smoke.mjs",
     "test:unit-e2e": "tsx scripts/full-unit.ts",
     "test:offline": "node scripts/offline-smoke.mjs",
-    "lighthouse:r2": "node scripts/lighthouse-r2.cjs"
+    "lighthouse:r2": "node scripts/lighthouse-r2.cjs",
+    "lighthouse:r3": "node scripts/lighthouse-r3.cjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.23",
