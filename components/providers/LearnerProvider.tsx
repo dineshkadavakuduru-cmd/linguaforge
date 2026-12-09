@@ -51,8 +51,6 @@ export function LearnerProvider({ children }: Readonly<{ children: React.ReactNo
   const [ready, setReady] = useState(false);
   const [syncing, setSyncing] = useState<LearnerContextValue["syncing"]>("idle");
   const loadedUid = useRef<string | null>(null);
-  const stateRef = useRef(state);
-  stateRef.current = state;
 
   useEffect(() => {
     if (authLoading) return;

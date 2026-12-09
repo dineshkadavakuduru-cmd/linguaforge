@@ -6,13 +6,15 @@ import { getPack, getSkill } from "@/lib/content/packs";
 import { seedFor } from "@/lib/content/seed";
 
 interface LessonPageProps {
-  params: { lang: string; skillId: string };
-  searchParams?: { mix?: string | string[] };
+  // Next 16 hands route params and search params to the page as promises.
+  params: Promise<{ lang: string; skillId: string }>;
+  searchParams: Promise<{ mix?: string | string[] }>;
 }
 
-export function generateMetadata({ params }: LessonPageProps): Metadata {
-  const pack = getPack(params.lang);
-  const skill = getSkill(params.lang, params.skillId);
+export async function generateMetadata({ params }: LessonPageProps): Promise<Metadata> {
+  const { lang, skillId } = await params;
+  const pack = getPack(lang);
+  const skill = getSkill(lang, skillId);
   if (!pack || !skill) return { title: "Lesson not found" };
   return {
     title: `${skill.title} · ${pack.name}`,
@@ -21,11 +23,12 @@ export function generateMetadata({ params }: LessonPageProps): Metadata {
   };
 }
 
-export default function LessonPage({ params, searchParams }: LessonPageProps) {
-  const pack = getPack(params.lang);
-  const skill = getSkill(params.lang, params.skillId);
+export default async function LessonPage({ params, searchParams }: LessonPageProps) {
+  const [{ lang, skillId }, query] = await Promise.all([params, searchParams]);
+  const pack = getPack(lang);
+  const skill = getSkill(lang, skillId);
   if (!pack || !skill) notFound();
-  const mix = searchParams?.mix === "1" || (Array.isArray(searchParams?.mix) && searchParams.mix.includes("1"));
+  const mix = query.mix === "1" || (Array.isArray(query.mix) && query.mix.includes("1"));
   const seed = seedFor(`${pack.id}:${skill.id}`);
   const initialExercises = mix
     ? buildMixedSession({ lang: pack.id, skillId: skill.id, size: 8, seed })

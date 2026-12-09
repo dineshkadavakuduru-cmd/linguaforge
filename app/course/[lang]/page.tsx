@@ -4,11 +4,12 @@ import { CourseClient } from "@/components/course/CourseClient";
 import { getPack } from "@/lib/content/packs";
 
 interface CoursePageProps {
-  params: { lang: string };
+  params: Promise<{ lang: string }>;
 }
 
-export function generateMetadata({ params }: CoursePageProps): Metadata {
-  const pack = getPack(params.lang);
+export async function generateMetadata({ params }: CoursePageProps): Promise<Metadata> {
+  const { lang } = await params;
+  const pack = getPack(lang);
   if (!pack) return { title: "Course not found" };
   return {
     title: `${pack.name} path`,
@@ -17,8 +18,9 @@ export function generateMetadata({ params }: CoursePageProps): Metadata {
   };
 }
 
-export default function CoursePage({ params }: CoursePageProps) {
-  const pack = getPack(params.lang);
+export default async function CoursePage({ params }: CoursePageProps) {
+  const { lang } = await params;
+  const pack = getPack(lang);
   if (!pack) notFound();
   return <CourseClient lang={pack.id} />;
 }
