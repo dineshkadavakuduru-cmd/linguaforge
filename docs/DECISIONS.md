@@ -3,6 +3,70 @@
 Newest first. Each entry records a decision made autonomously, with the reason and the alternative
 that was rejected.
 
+## 2026-12-09 — Round 3: the first lesson question is built on the server
+
+**Decision:** `app/learn/[lang]/[skillId]/page.tsx` builds the eight-exercise session and passes it to
+`LessonPlayer` as `initialExercises`. The exercise engine is imported dynamically only when the learner
+asks for another round. While auth and learner state resolve, the prompt and its controls render
+immediately but every control is inert (`disabled`), and no answer state is shown. Grading helpers moved
+to `lib/content/answers.ts`; the deterministic seed moved to `lib/content/seed.ts`.
+
+**Why:** Building the session in the browser meant the lesson route compiled all four curricula before
+its first paint: main-thread work 5.9 s, script bootup 4.4 s, LCP 3.1 s, lesson median 90 with one run
+at 78. After the split, first-load JS on `/learn/*` fell from 192 kB to 131 kB and LCP to 2.1–2.6 s.
+Painting the prompt during auth resolution (rather than a skeleton) is what keeps LCP off the JS
+critical path; keeping the buttons in their final geometry while inert is what keeps CLS at zero, which
+a first attempt at `visibility`/height juggling did not.
+
+**Honesty:** This is a loading-order change only. Exercises are still graded on the client and the
+answer key is still in the payload, so it is not a security improvement. `content:check` now also
+verifies that the generated catalog matches each compiled course's skill ids, titles, levels and unit
+ids in order, because the learner's next-skill path walks that list. A failed dynamic import on restart
+keeps the finished summary and re-enables the button rather than rejecting unhandled.
+
+**Rejected:** Keeping the client-side build and preloading only the active pack (still ships every
+course in the shared graph), or hiding the prompt behind the existing skeleton until auth resolves
+(makes LCP depend on Firebase/localStorage again).
+
+## 2026-12-09 — Round 3 code review was done in-process
+
+**Decision:** Review the branch against `master` in this session and record the outcome in
+`docs/CODE-REVIEW-R3.md`. Fix the four real findings (fragile demo loop counter, catalog drift check
+that only compared totals, keyboard focus lost when the typed input mounts disabled, unhandled
+rejection on the restart import) and accept two cosmetic ones with reasons.
+
+**Why:** The reviewer subagents are still unavailable at the provider quota, and shipping a change
+marked "reviewed" without saying who reviewed it would be dishonest. A single-reviewer pass with the
+findings and the accepted gaps written down is worth more than an unlabelled claim.
+
+**Honesty:** This is not an independent review and does not replace one. Nothing in the review certifies
+the Firebase paths, which still need a real project and the emulator cases in `docs/SECURITY.md`.
+
+## 2026-12-08 — Round 3 Phase B: patch/minor dependencies, fix the client payload, cap bodies
+
+**Decision:** Stay on Next 14.2.35 and Firebase 10 / Admin 12 / Zod 3. Accept npm audit's remaining
+10 production advisories and document per-advisory reachability and a migration order in
+`docs/DEPENDENCY-RISK.md`. Use three `overrides` (Next's nested `postcss`, Firebase's pinned `undici`,
+Firebase Admin's `@grpc/grpc-js`) to stay inside those packages' existing majors. Fix the learner sync
+payload to include `uid` instead of relaxing the Firestore rule that rejected it. Cap every API POST
+body at 8 KB before parsing and make `/api/health` booleans only.
+
+**Why:** The brief allows patch/minor updates and forbids forced majors; Next 16, Admin 14 and Zod 4
+are stack migrations that need their own regression pass. The critical Next advisories are Windows
+RCE and image-optimizer RCE, neither reachable on Vercel Linux with default image settings, but that
+is a judgement with an expiry date, so it is treated as a blocking migration rather than a clean bill
+of health. The `uid` mismatch meant cloud sync had silently never written; fixing the client keeps the
+stricter rule, and because creates were denied too there are no stale documents to migrate.
+
+**Honesty:** No Firestore emulator, Firebase project, or isolated exploit sandbox exists here, so live
+exploit validation is not claimed. `npm run check`, build, and all three E2E suites pass; the
+Firebase-specific paths (token refresh under the `undici` override, Firestore reads/writes under the
+`@grpc/grpc-js` override) are manual acceptance steps in `docs/DEPLOY.md`.
+
+**Rejected:** `npm audit fix --force` (jumps Next 16 / Admin 14 / Zod 4 in one unverified step), and
+loosening `firestore.rules` to accept a payload without `uid` (would let a document be written without
+proving the owner field).
+
 ## 2026-12-08 — Round 3 Phase A: split the content catalog off the route bundle
 
 **Decision:** Add `content/catalog.json` (generated) plus `lib/content/catalog.ts` containing only

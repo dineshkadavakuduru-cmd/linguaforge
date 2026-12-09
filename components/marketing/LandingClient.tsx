@@ -19,7 +19,7 @@ import { ForgeField } from "@/components/marketing/ForgeField";
 import { ThemeToggle } from "@/components/app/ThemeToggle";
 import { useAuth } from "@/components/providers/AuthProvider";
 import type { Exercise } from "@/lib/content/exercises";
-import { corpusSize, languageCatalog } from "@/lib/content/catalog";
+import { corpusSize, languageCatalog, languageCatalogById } from "@/lib/content/catalog";
 import landingDemo from "@/content/landing-demo.json";
 import { speak } from "@/lib/speech";
 import { cn } from "@/lib/utils";
@@ -91,11 +91,12 @@ function LiveExercise() {
   if (!exercise) return null;
   const answered = picked !== null;
   const correct = answered && picked === exercise.answer;
+  const unitLabel = (languageCatalogById.es.skills.find((skill) => skill.id === exercise.skillId)?.title ?? "First hellos").split(":")[0];
 
   return (
     <div className="relative rounded-lg bg-surface p-5 shadow-float sm:p-6">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-muted">Spanish · First hellos</p>
+        <p className="text-sm font-semibold text-muted">Spanish · {unitLabel}</p>
         <span className="rounded-full bg-elevated px-2.5 py-1 text-xs font-semibold text-muted">Live demo</span>
       </div>
 

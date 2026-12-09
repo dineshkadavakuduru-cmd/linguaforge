@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, ChevronLeft, RotateCcw, Sparkles, X } from "lucide-react";
 import { useAuth, useRequireAuth } from "@/components/providers/AuthProvider";
 import { useLearner } from "@/components/providers/LearnerProvider";
-import { PageSkeleton } from "@/components/ui/PageSkeleton";
-import { buildMixedSession, buildSession, type Exercise } from "@/lib/content/exercises";
+import { PageSkeleton, ErrorState } from "@/components/ui/PageSkeleton";
+import type { Exercise } from "@/lib/content/exercises";
+import { seedFor } from "@/lib/content/seed";
 import { progressKey, type LearnerState } from "@/lib/learner/state";
 import { ExerciseStage } from "@/components/lesson/ExerciseStage";
 import { cn } from "@/lib/utils";
@@ -19,15 +20,8 @@ interface LessonPlayerProps {
   speechLocale: string;
   summary: string;
   mix?: boolean;
-}
-
-function seedFor(value: string) {
-  let hash = 2166136261;
-  for (let index = 0; index < value.length; index += 1) {
-    hash ^= value.charCodeAt(index);
-    hash = Math.imul(hash, 16777619);
-  }
-  return hash >>> 0;
+  /** Built on the server so the first question paints before the engine loads. */
+  initialExercises: Exercise[];
 }
 
 function dueLabel(state: LearnerState, lang: string, skillId: string) {
@@ -40,17 +34,13 @@ function dueLabel(state: LearnerState, lang: string, skillId: string) {
   return `In ${days} days.`;
 }
 
-export function LessonPlayer({ lang, skillId, skillTitle, languageName, speechLocale, summary, mix = false }: LessonPlayerProps) {
-  const { loading, user } = useRequireAuth();
+export function LessonPlayer({ lang, skillId, skillTitle, languageName, speechLocale, summary, mix = false, initialExercises }: LessonPlayerProps) {
+  const { loading, user, error, retry } = useRequireAuth();
   const { isCloudConfigured } = useAuth();
   const { state, ready, recordAnswer, finishLesson } = useLearner();
   const [round, setRound] = useState(0);
-  const exercises = useMemo<Exercise[]>(() => {
-    const seed = seedFor(`${lang}:${skillId}`) + round * 7919;
-    return mix
-      ? buildMixedSession({ lang, skillId, size: 8, seed })
-      : buildSession({ lang, skillId, size: 8, seed });
-  }, [lang, skillId, round, mix]);
+  const [exercises, setExercises] = useState<Exercise[]>(initialExercises);
+  const [restarting, setRestarting] = useState(false);
   const [index, setIndex] = useState(0);
   const [feedback, setFeedback] = useState<{ correct: boolean; given: string } | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
@@ -58,6 +48,9 @@ export function LessonPlayer({ lang, skillId, skillTitle, languageName, speechLo
   const [done, setDone] = useState(false);
   const startedAt = useRef(0);
   const lessonStartedAt = useRef(0);
+  // The question is static content, so it paints before auth and learner state resolve.
+  // Answers stay locked until both are ready, so nothing is recorded against a blank state.
+  const blocked = loading || !ready;
 
   useEffect(() => {
     startedAt.current = performance.now();
@@ -92,9 +85,21 @@ export function LessonPlayer({ lang, skillId, skillTitle, languageName, speechLo
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [feedback, index]);
 
-  if (loading || !ready) return <PageSkeleton label="Preparing your lesson" />;
-  if (!user) return null;
-
+  if (error) {
+    return (
+      <ErrorState
+        title="We could not start the lesson"
+        message="Your sign-in did not finish. Retry, or go back to the dashboard and try again."
+        action={
+          <button type="button" onClick={retry} className="btn btn-primary">
+            Try again
+          </button>
+        }
+      />
+    );
+  }
+  if (restarting) return <PageSkeleton label="Shuffling a fresh set" />;
+  if (!user && !loading) return null;
   if (exercises.length === 0) {
     return (
       <div className="mx-auto max-w-md px-4 py-20 text-center">
@@ -110,7 +115,7 @@ export function LessonPlayer({ lang, skillId, skillTitle, languageName, speechLo
   const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
 
   function handleAnswer(correct: boolean, given: string) {
-    if (feedback) return;
+    if (blocked || feedback) return;
     const elapsed = performance.now() - startedAt.current;
     recordAnswer(current, correct, elapsed);
     setFeedback({ correct, given });
@@ -129,14 +134,30 @@ export function LessonPlayer({ lang, skillId, skillTitle, languageName, speechLo
   }
 
   function restart() {
-    setRound((value) => value + 1);
-    setIndex(0);
-    setFeedback(null);
-    setCorrectCount(0);
-    setAnsweredCount(0);
-    setDone(false);
-    startedAt.current = performance.now();
-    lessonStartedAt.current = performance.now();
+    const nextRound = round + 1;
+    const seed = seedFor(`${lang}:${skillId}`) + nextRound * 7919;
+    setRestarting(true);
+    // The exercise engine is only needed again here, so it stays out of the first load.
+    void import("@/lib/content/exercises")
+      .then(({ buildMixedSession, buildSession }) => {
+        setExercises(
+          mix
+            ? buildMixedSession({ lang, skillId, size: 8, seed })
+            : buildSession({ lang, skillId, size: 8, seed }),
+        );
+        setRound(nextRound);
+        setIndex(0);
+        setFeedback(null);
+        setCorrectCount(0);
+        setAnsweredCount(0);
+        setDone(false);
+        startedAt.current = performance.now();
+        lessonStartedAt.current = performance.now();
+      })
+      .catch(() => {
+        // Keep the summary on failure; the restart button becomes usable again.
+      })
+      .finally(() => setRestarting(false));
   }
 
   if (done) {
@@ -178,7 +199,7 @@ export function LessonPlayer({ lang, skillId, skillTitle, languageName, speechLo
               <p className="mt-1 text-sm leading-6 text-muted">{summary}</p>
             </div>
 
-            {user.isAnonymous ? (
+            {user?.isAnonymous ? (
               <div className="mt-5 rounded-sm bg-forest-soft px-4 py-3">
                 <p className="text-sm font-bold">This lesson is saved on this device only.</p>
                 <p className="mt-1 text-sm leading-6 text-muted">
@@ -230,7 +251,7 @@ export function LessonPlayer({ lang, skillId, skillTitle, languageName, speechLo
       </header>
 
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-6 sm:py-10">
-        <ExerciseStage key={current.id} exercise={current} locale={speechLocale} locked={feedback !== null} onAnswer={handleAnswer} />
+        <ExerciseStage key={current.id} exercise={current} locale={speechLocale} locked={feedback !== null} disabled={blocked} onAnswer={handleAnswer} />
 
         <div className="mt-8 min-h-[116px]" aria-live="polite">
           {feedback ? (

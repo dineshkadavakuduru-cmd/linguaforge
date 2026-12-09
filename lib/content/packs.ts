@@ -1,4 +1,5 @@
 import { courses, getUnitGrammar, type CefrLevel, type CurriculumUnit, type ItemKind } from "@/lib/content/curriculum";
+import { skillUnitIndex, isLanguageId } from "@/lib/content/catalog";
 import { languageMeta, type LanguageId } from "@/lib/content/languages";
 
 export type { LanguageId };
@@ -118,9 +119,7 @@ export const languagePacks: Record<LanguageId, LanguagePack> = {
 };
 export const languageList: LanguagePack[] = [languagePacks.es, languagePacks.ja, languagePacks.fr, languagePacks.de];
 
-export function isLanguageId(value: string): value is LanguageId {
-  return value === "es" || value === "ja" || value === "fr" || value === "de";
-}
+export { isLanguageId, skillUnitIndex } from "@/lib/content/catalog";
 
 export function getPack(lang: string): LanguagePack | undefined {
   return isLanguageId(lang) ? languagePacks[lang] : undefined;
@@ -142,12 +141,7 @@ export function getUnitView(lang: string, unitId: string): UnitView | undefined 
   return getPack(lang)?.units.find((unit) => unit.id === unitId);
 }
 
-/** Unit number (1-based) for a skill id such as u05-core. */
-export function skillUnitIndex(skillId: string): number {
-  const match = /^u(\d{2})-/.exec(skillId);
-  return match ? Number(match[1]) : 0;
-}
-
+/** The unit that contains a skill id such as u05-core. */
 export function getSkillUnit(lang: string, skillId: string): UnitView | undefined {
   const index = skillUnitIndex(skillId);
   return getUnits(lang).find((unit) => unit.index === index);

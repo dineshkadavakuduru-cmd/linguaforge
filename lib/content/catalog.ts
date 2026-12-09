@@ -47,7 +47,7 @@ export const languageCatalogById: Record<LanguageId, CatalogLanguage> = Object.f
 export const corpusSize = catalogData.corpusSize;
 
 export function isLanguageId(value: string): value is LanguageId {
-  return value === "es" || value === "ja" || value === "fr" || value === "de";
+  return (languageIds as string[]).includes(value);
 }
 
 /** Skills for a language in course order, without loading phrase text. */

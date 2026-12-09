@@ -1,3 +1,4 @@
+import { normalizeAnswer, isAnswerCorrect } from "@/lib/content/answers";
 import {
   getNextSkillId,
   getPack,
@@ -8,6 +9,8 @@ import {
   type Phrase,
   type Skill,
 } from "@/lib/content/packs";
+
+export { normalizeAnswer, isAnswerCorrect };
 
 export type ExerciseKind = "choice" | "translate" | "wordbank" | "listen" | "speak" | "match";
 
@@ -79,23 +82,6 @@ function pickDistractors(pack: LanguagePack, phrase: Phrase, count: number, rand
 
 function targetAccepted(phrase: Phrase) {
   return unique([phrase.target, phrase.romanization].filter((value): value is string => Boolean(value)));
-}
-
-/** Diacritics are optional for typed answers; punctuation and casing are ignored. */
-export function normalizeAnswer(value: string) {
-  return value
-    .toLocaleLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[¿?¡!.,;:。、，！？'"«»“”‘’]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-export function isAnswerCorrect(exercise: Exercise, response: string) {
-  const normalized = normalizeAnswer(response);
-  if (!normalized) return false;
-  return exercise.accepted.some((answer) => normalizeAnswer(answer) === normalized);
 }
 
 function makeChoice(pack: LanguagePack, skill: Skill, phrase: Phrase, random: () => number, index: number): Exercise {

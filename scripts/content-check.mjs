@@ -65,13 +65,31 @@ try {
   for (const language of languages) {
     const course = JSON.parse(fs.readFileSync(path.join(dir, `${language}.json`), "utf8"));
     const byId = new Map(course.units.flatMap((unit) => unit.items.map((item) => [item.id, item])));
+    const expectedSkillList = [];
     for (const unit of course.units) {
       for (const skill of unit.skills) {
         expectedSkills += 1;
+        expectedSkillList.push({
+          id: skill.id,
+          title: `${unit.title}: ${skill.title}`,
+          level: unit.cefr,
+          unitId: unit.id,
+        });
         for (const itemId of skill.itemIds) {
           if (byId.get(itemId)?.kind !== "grammar") expectedCorpus += 1;
         }
       }
+    }
+    // Order matters: the learner picks the next skill by walking this list.
+    const actual = catalog.languages?.[language];
+    if (!actual) throw new Error(`catalog is missing ${language}`);
+    const actualIds = (actual.skills ?? []).map((skill) => `${skill.id}|${skill.title}|${skill.level}|${skill.unitId}`);
+    const expectedIds = expectedSkillList.map((skill) => `${skill.id}|${skill.title}|${skill.level}|${skill.unitId}`);
+    if (actualIds.join("\n") !== expectedIds.join("\n")) {
+      throw new Error(`catalog ${language} skills drifted from content/curriculum/${language}.json`);
+    }
+    if (actual.sample && ![...byId.values()].some((item) => item.kind !== "grammar" && item.target === actual.sample.target)) {
+      throw new Error(`catalog ${language} sample is not a real curriculum item`);
     }
   }
   if (catalog.corpusSize !== expectedCorpus) {
@@ -87,15 +105,20 @@ try {
   const es = JSON.parse(fs.readFileSync(path.join(dir, "es.json"), "utf8"));
   const esItemIds = new Set(es.units.flatMap((unit) => unit.items.map((item) => item.id)));
   if (!Array.isArray(demo.exercises) || demo.exercises.length === 0) throw new Error("landing demo has no exercises");
+  const demoKeys = new Set();
   for (const exercise of demo.exercises) {
+    if (exercise.kind !== "choice") throw new Error(`landing demo ${exercise.id}: the marketing card only renders choice exercises`);
     if (!Array.isArray(exercise.options) || !exercise.options.includes(exercise.answer)) {
       throw new Error(`landing demo ${exercise.id}: answer is not one of the options`);
     }
     if (!Array.isArray(exercise.itemIds) || exercise.itemIds.some((itemId) => !esItemIds.has(itemId))) {
       throw new Error(`landing demo ${exercise.id}: unknown item id`);
     }
+    const fingerprint = `${exercise.prompt}|${exercise.answer}`;
+    if (demoKeys.has(fingerprint)) throw new Error(`landing demo repeats ${JSON.stringify(exercise.prompt)}`);
+    demoKeys.add(fingerprint);
   }
-  console.log(`✓ content/landing-demo.json: ${demo.exercises.length} real exercises`);
+  console.log(`✓ content/landing-demo.json: ${demo.exercises.length} distinct real exercises`);
 } catch (error) {
   failed = true;
   console.error(`✗ generated catalog/demo: ${error.message}`);

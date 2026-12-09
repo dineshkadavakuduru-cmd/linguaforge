@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Check, Eraser, RotateCcw, Volume2, X } from "lucide-react";
-import { isAnswerCorrect, normalizeAnswer, type Exercise } from "@/lib/content/exercises";
+import { isAnswerCorrect, normalizeAnswer } from "@/lib/content/answers";
+import type { Exercise } from "@/lib/content/exercises";
 import { canSpeak, hasVoiceFor, speak } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 
@@ -10,6 +11,8 @@ interface ExerciseStageProps {
   exercise: Exercise;
   locale: string;
   locked: boolean;
+  /** The prompt can paint before auth resolves; the controls wait behind this. */
+  disabled?: boolean;
   onAnswer: (correct: boolean, given: string) => void;
 }
 
@@ -53,12 +56,13 @@ function PlayButton({ text, locale, label = "Play audio" }: { text: string; loca
   );
 }
 
-function ChoiceStage({ exercise, locked, onAnswer }: ExerciseStageProps) {
+function ChoiceStage({ exercise, locked, onAnswer, disabled = false }: ExerciseStageProps) {
   const [picked, setPicked] = useState<string | null>(null);
   const options = useMemo(() => exercise.options ?? [], [exercise.options]);
+  const inert = locked || disabled;
 
   useEffect(() => {
-    if (locked) return;
+    if (inert) return;
     function onKey(event: KeyboardEvent) {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const index = Number(event.key) - 1;
@@ -71,7 +75,7 @@ function ChoiceStage({ exercise, locked, onAnswer }: ExerciseStageProps) {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [exercise.answer, locked, onAnswer, options]);
+  }, [exercise.answer, inert, onAnswer, options]);
 
   return (
     <div className="grid gap-2.5" role="group" aria-label="Answer choices">
@@ -83,17 +87,18 @@ function ChoiceStage({ exercise, locked, onAnswer }: ExerciseStageProps) {
           <button
             key={`${option}-${index}`}
             type="button"
-            disabled={locked}
+            disabled={inert}
             onClick={() => {
               setPicked(option);
               onAnswer(isRight, option);
             }}
             className={cn(
               "flex min-h-[56px] items-center gap-3 rounded-sm border bg-surface px-4 py-3 text-left text-[16px] font-medium transition-colors",
-              !locked && "border-line hover:border-ink/40 hover:bg-elevated",
+              !inert && "border-line hover:border-ink/40 hover:bg-elevated",
               locked && isRight && "border-correct bg-correct-soft",
               locked && isPicked && !isRight && "border-wrong bg-wrong-soft",
               locked && !isPicked && !isRight && "border-line opacity-55",
+              disabled && "border-line",
             )}
           >
             <span className="grid h-7 w-7 shrink-0 place-items-center rounded-xs bg-elevated text-xs font-bold text-muted" aria-hidden="true">
@@ -113,10 +118,20 @@ function ChoiceStage({ exercise, locked, onAnswer }: ExerciseStageProps) {
 function TypedStage({ exercise, locked, onAnswer, listening = false }: ExerciseStageProps & { listening?: boolean }) {
   const [value, setValue] = useState("");
   const [audioSupported, setAudioSupported] = useState(true);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     setAudioSupported(canSpeak());
   }, []);
+
+  // The input mounts disabled while auth resolves, so `autoFocus` alone is a no-op.
+  // Focus it once the controls wake up; the element is already laid out, so this
+  // costs no layout shift.
+  useEffect(() => {
+    if (locked) return;
+    const id = window.setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 0);
+    return () => window.clearTimeout(id);
+  }, [locked]);
 
   function submit(event?: FormEvent) {
     event?.preventDefault();
@@ -138,6 +153,7 @@ function TypedStage({ exercise, locked, onAnswer, listening = false }: ExerciseS
 
       <label htmlFor={`answer-${exercise.id}`} className="sr-only">Your answer</label>
       <input
+        ref={inputRef}
         id={`answer-${exercise.id}`}
         value={value}
         onChange={(event) => setValue(event.target.value)}
@@ -147,7 +163,6 @@ function TypedStage({ exercise, locked, onAnswer, listening = false }: ExerciseS
         autoCorrect="off"
         spellCheck={false}
         enterKeyHint="done"
-        autoFocus
         placeholder={
           exercise.lang === "ja"
             ? "Type in romaji"
@@ -447,6 +462,9 @@ function MatchStage({ exercise, locked, onAnswer }: ExerciseStageProps) {
 
 export function ExerciseStage(props: ExerciseStageProps) {
   const { exercise } = props;
+  // While auth resolves, every control is inert but nothing is revealed: the question
+  // paints at first byte and the layout does not shift when the controls wake up.
+  const inert = props.locked || Boolean(props.disabled);
   return (
     <div>
       <div className="flex flex-wrap items-center gap-2">
@@ -464,11 +482,11 @@ export function ExerciseStage(props: ExerciseStageProps) {
 
       <div className="mt-6">
         {exercise.kind === "choice" ? <ChoiceStage {...props} /> : null}
-        {exercise.kind === "translate" ? <TypedStage {...props} /> : null}
-        {exercise.kind === "wordbank" ? <WordBankStage {...props} /> : null}
-        {exercise.kind === "listen" ? <TypedStage {...props} listening /> : null}
-        {exercise.kind === "speak" ? <SpeakStage {...props} /> : null}
-        {exercise.kind === "match" ? <MatchStage {...props} /> : null}
+        {exercise.kind === "translate" ? <TypedStage {...props} locked={inert} /> : null}
+        {exercise.kind === "wordbank" ? <WordBankStage {...props} locked={inert} /> : null}
+        {exercise.kind === "listen" ? <TypedStage {...props} locked={inert} listening /> : null}
+        {exercise.kind === "speak" ? <SpeakStage {...props} locked={inert} /> : null}
+        {exercise.kind === "match" ? <MatchStage {...props} locked={inert} /> : null}
       </div>
     </div>
   );
