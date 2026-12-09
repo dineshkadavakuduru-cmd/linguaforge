@@ -1,6 +1,69 @@
 # Verification
 
-## Latest: Round 2 closeout — 2026-12-05
+## Latest: Round 3 closeout — 2026-12-09
+
+Production build (`npm run build` + `npm start -- -p 3002`), Windows 11, Node 24, local Chrome,
+guest-only configuration with no Firebase project and no OpenRouter key. Everything below was run on
+that build; nothing is carried over from Round 2 except where it says so.
+
+| Check | Result |
+| --- | --- |
+| `npm run check` | Pass: typecheck, lint, 40 tests in 8 files, `content:check` |
+| `npm run build` | Pass: Next 14.2.35 production build, 18 routes |
+| `npm run test:e2e` | Pass: 10/10 guest-flow steps, zero console errors |
+| `npm run test:unit-e2e` | Pass: placement 6/6 → unit 15; unit 01 core + use 16/16 correct; mastery and path persisted; zero console errors |
+| `npm run test:offline` | Pass: warmed lesson reloads offline, accepts an answer, shows “Audio unavailable” when `speechSynthesis` is missing |
+| `npm run screenshots` (after-r3) | 33/33 HTTP 200, zero console errors; 11 routes at 390 / 768 / 1440 in `docs/after-r3/` |
+| `npm run content:check` | Pass: 1,224 items; course order contiguous; 846/1,152 quizzable items carry a licensed corpus rank, the rest explicitly `null` |
+| `npm run content:crosscheck` | Skips cleanly and exits 0 without `OPENROUTER_API_KEY`; not run against a live model here |
+| `GET /api/health` | `{"ok":true,"cloudAuth":false,"admin":false,"llm":false,"appleAuth":false}` — booleans only |
+| `npm audit --omit=dev` | 10 production advisories (8 moderate, 1 high, 1 critical) in 4 chains; triage and migration order in `docs/DEPENDENCY-RISK.md` |
+
+### Lighthouse — three runs, median reported
+
+Command: `node scripts/lighthouse-r3.cjs http://localhost:3002 r3g{1,2,3}`. Default mobile
+configuration, one guest learner, real navigation. The machine was otherwise idle for this series
+(CPU load 4%, zero browser processes from other projects).
+
+| Route | Performance, runs 1 / 2 / 3 | Median | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- | --- |
+| `/` | 95 / 95 / 86 | **95** | 100 | 100 | 100 |
+| `/auth` | 96 / 95 / 93 | **95** | 100 | 100 | 100 |
+| `/learn/es/u01-core` | 96 / 95 / 82 | **95** | 100 | 100 | 63 |
+
+Run 1 and 2: FCP 1.1–1.5 s, LCP 2.4–2.7 s, TBT 60–180 ms, CLS 0, 252–322 kB transferred. Run 3 was
+taken while the host was busy again (TBT 510–710 ms) and is the reason the median, not the mean, is
+reported. Round 2 ended at home **82** median after the mobile-header fix; the Round 3 starting
+measurement on this host was **70**. The catalog split, server-built first session and lazy exercise
+engine are what moved it, and the design did not change.
+
+An intermediate series (`r3f1–3`) was taken while another project's Playwright run saturated the same
+machine: home 63 / 72 / 70, auth 82 / 87 / 88, lesson 68 / 90 / 76. Those numbers are retained in
+`docs/after-r3/` but are not used as the product's result. This host is the dominant variable in these
+measurements; a quiet CI machine or a real phone will differ.
+
+Lesson SEO stays 63 by design: learner routes are `noindex`, so the audit's crawlable-content checks
+fail on purpose. The lesson LCP is the already-painted question; controls stay inert until auth
+resolves, and CLS is 0 in all six measured runs.
+
+### Observed versus assumed / still manual
+
+Observed here: guest lesson end to end in a real browser, placement, persisted mastery, offline reload,
+missing-speech fallback, 33 responsive captures, the Lighthouse series above, and the content pipeline
+regenerating byte-identical output (`content:generate` then `git diff --exit-code -- content`).
+
+Assumed, not proven: the CI workflow has never executed on GitHub (no push from this checkout, no
+runner); the 12 same-major advisory fixes were validated by build + tests, not by a scanner re-report
+of each advisory as unreachable; and the crosscheck script's model path is untested without a key.
+
+Manual, owner only: live Firebase sign-in, provider linking, guest→account merge, cross-device sync,
+deploying `firestore.rules`, rotating the historical web key from `a3d3f24`, native review of the
+curriculum, OS/PWA install, and iOS audio.
+
+Remaining engineering: the Next 16 / Admin 14 / Zod 4 migrations in `docs/DEPENDENCY-RISK.md`; B1
+content; per-item FSRS (cards are still skill-level); globally unseen-item mixing.
+
+## Round 2 closeout — 2026-12-05
 
 This section supersedes the Round 1 counts and earlier performance claims below.
 Production build at `http://localhost:3002`; Windows, local Chrome, guest-only
