@@ -19,7 +19,7 @@ const links = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { user } = useAuth();
+  const { user, isCloudConfigured } = useAuth();
   const { state } = useLearner();
   const streak = computeStreak(state.activeDays);
 
@@ -60,6 +60,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </Link>
           </div>
         </div>
+        {!isCloudConfigured ? (
+          <p
+            className="border-t border-line bg-elevated/60 px-4 py-1.5 text-center text-[11px] font-semibold leading-5 text-muted sm:px-6 lg:px-8"
+            role="status"
+          >
+            Local mode: progress stays in this browser. Cloud sync is not configured on this
+            deployment.
+          </p>
+        ) : null}
       </header>
 
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-page px-4 pb-28 pt-8 sm:px-6 md:pt-10 lg:px-8 lg:pb-16">

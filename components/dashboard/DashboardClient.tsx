@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { ArrowRight, BookOpen, CalendarDays, Check, Flame, RotateCcw, Snowflake, Target } from "lucide-react";
 import { AppShell } from "@/components/app/AppShell";
 import { GuestSaveBanner } from "@/components/app/GuestSaveBanner";
-import { useAuth, useRequireAuth } from "@/components/providers/AuthProvider";
+import { useRequireAuth } from "@/components/providers/AuthProvider";
 import { useLearner } from "@/components/providers/LearnerProvider";
 import { PageSkeleton } from "@/components/ui/PageSkeleton";
 import { getPack } from "@/lib/content/packs";
@@ -37,7 +37,6 @@ export default function DashboardClient() {
   const router = useRouter();
   const { user } = useRequireAuth();
   const { state, ready, isGuest, dueSkills, newSkills, nextSkill, progressFor, freezeToday } = useLearner();
-  const { isCloudConfigured } = useAuth();
 
   useEffect(() => {
     if (ready && user && !state.settings.onboardingComplete) router.replace("/onboarding");
@@ -252,12 +251,6 @@ export default function DashboardClient() {
               </p>
             ) : null}
           </div>
-          {isGuest && !isCloudConfigured ? (
-            <p className="mt-4 rounded-sm bg-surface px-4 py-3 text-xs leading-5 text-muted">
-              Local mode: progress lives in this browser only. Cloud sign-in is not configured on this
-              deployment.
-            </p>
-          ) : null}
         </section>
       </div>
     </AppShell>

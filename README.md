@@ -85,16 +85,58 @@ No Firebase Analytics, no marketing pixels, no tracking.
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | Next.js ESLint |
 | `npm test` | Vitest unit + rules-guard suite |
-| `npm run check` | Typecheck, lint, and tests in one pass |
+| `npm run check` | Typecheck, lint, unit + rules tests, and `content:check` in one pass |
 | `npm run test:e2e` | Guest browser smoke (production server on 3002) |
 | `npm run test:unit-e2e` | Six-question placement + correct-answer full-unit browser test |
 | `npm run test:offline` | Warmed-lesson offline reload + missing speech fallback |
-| `npm run screenshots:r2` | Round 2 screenshots at 390/768/1440 |
-| `npm run lighthouse:r2` | Mobile audits for home, auth, and a local guest lesson |
-| `npm run screenshots` | Playwright screenshots at 390 / 768 / 1440 into `docs/after/` |
+| `npm run content:generate` | Rebuild `content/curriculum/*.json`, the catalog, the demo and the review queue |
+| `npm run content:check` | Fail on schema, duplicate, example, ordering or stale-frequency problems |
+| `npm run content:review -- es` | Print one language's flagged items as a review checklist |
+| `npm run content:crosscheck` | Optional LLM back-translation triage; skips without `OPENROUTER_API_KEY` |
+| `npm run content:frequency` | Refresh the committed CC BY-SA corpus ranks (network; run rarely) |
+| `npm run screenshots` | Playwright screenshots at 390 / 768 / 1440 |
+| `npm run lighthouse:r3` | Mobile audits for home, auth and a guest lesson (3 runs recommended) |
 
-The screenshot script uses a locally installed Chrome or Edge; it does not download a browser.
-`node scripts/capture-screenshots.mjs before http://localhost:3002` captures the baseline set.
+The screenshot and Lighthouse scripts use a locally installed Chrome or Edge; they do not download a
+browser. Both expect a production server on port 3002 (`npm run build && npm start -- -p 3002`).
+
+---
+
+## Adding or correcting content
+
+1. Edit the language seed in `content/source/<lang>.txt`. Row types are documented at the top of each
+   file; every unit is `U` then two `S` skills, and words must appear in a phrase in the same unit.
+2. Run `npm run content:generate` (all languages) or `npm run content:generate -- es`. This rebuilds
+   `content/curriculum/*.json`, `content/catalog.json`, the landing demo and `docs/REVIEW-QUEUE.md`.
+   Do not hand-edit the generated JSON: `content:check` will reject drift.
+3. Run `npm run content:check`. It fails on duplicate targets, missing examples, broken romanization,
+   non-contiguous `courseOrder`, or a `corpusRank` that disagrees with `content/frequency/`.
+4. If you added words and want real corpus ranks, run `npm run content:frequency` (network) and commit
+   the updated `content/frequency/*.json`. Ranks are CC BY-SA 4.0; see `CREDITS.md`.
+5. Optional: `npm run content:crosscheck` samples items, asks a model to back-translate them and writes
+   a ranked list of disagreements into `docs/REVIEW-QUEUE.md`. It needs `OPENROUTER_API_KEY`, is never
+   run in CI, and **reduces but does not replace** native review. It cannot judge register, politeness
+   or regional usage.
+6. Every item starts as `needs-native-review`. Flip a unit to `reviewed` only after a native speaker has
+   actually checked it.
+
+In the app, every exercise footer links to a prefilled GitHub issue (language, unit, item id, shown
+text). There is no backend for reports and no learner data in the link.
+
+## Deploy
+
+`docs/DEPLOY.md` covers the two modes (local-only vs cloud + guest), every environment variable, the
+Firebase Console checklist, authorized domains, deploying `firestore.rules`, and the post-deploy
+checklist. Short version: with no env vars the app is fully usable in local mode; add the six
+`NEXT_PUBLIC_FIREBASE_*` values and the three `FIREBASE_ADMIN_*` values to enable accounts, sync and
+content reports.
+
+CI (`.github/workflows/ci.yml`) runs `npm run check` and a production build on every pull request. The
+browser E2E suites need a local Chrome and a server on port 3002, so they are a pre-release step rather
+than a merge gate.
+
+Evidence for performance, accessibility and the known gaps lives in `docs/VERIFICATION.md`,
+`docs/CODE-REVIEW-R3.md`, `docs/SECURITY-REVIEW.md` and `docs/DEPENDENCY-RISK.md`.
 
 ---
 
@@ -102,25 +144,33 @@ The screenshot script uses a locally installed Chrome or Edge; it does not downl
 
 ```
 app/                  routes (marketing, auth, onboarding, dashboard, lesson, review, profile, upgrade)
-components/           brand, marketing, lesson, dashboard, review, profile, providers, ui
-lib/content/          4 compiled courses (18 units each) + deterministic exercise assembly
+components/           brand, marketing, lesson, dashboard, review, profile, providers, ui, app shell
+lib/content/          compiled courses, lightweight catalog, exercise assembly, grading, seeds
 lib/learner/          versioned learner state, FSRS application, localStorage persistence
 lib/auth/             AppUser shape, friendly Firebase error mapping
-lib/server/           token verification, in-memory rate limiting
-firestore.rules       owner-only learner docs, read-only curriculum, write-only flags
-tests/                content, scheduling, auth copy, rate limiter, rules guard
+lib/server/           token verification, bounded body reader, in-memory rate limiting
+firestore.rules       owner-only learner docs, read-only curriculum, no direct flag writes
+tests/                content, scheduling, auth copy, body guard, rate limiter, rules guard
 content/source/       authored course seeds (source of truth)
+content/frequency/    committed corpus ranks (CC BY-SA 4.0) used by the generator
 content/curriculum/   generated JSON read by the runtime
-scripts/              content generate/check/review, screenshots, smoke
+content/catalog.json  generated summary used by the landing page and learner state
+scripts/              content generate/check/review/crosscheck/frequency, screenshots, smoke
 ```
 
 **Content is static and deterministic.** `buildSession()` assembles eight exercises from a compiled
 course of 18 units and 306 items per language (1,224 total). The same seed always produces the same
-session, which keeps SSR, offline use, and tests predictable. Authoring happens in `content/source/`;
-`npm run content:generate` rebuilds the JSON and `npm run content:check` enforces schema, duplicates,
-translations, examples and Japanese romanization. The only network path is the optional
-`/api/llm/exercise` route, which requires a verified Firebase ID token and is limited per user and
-per IP.
+session, which keeps SSR, offline use, and tests predictable. The lesson route builds the first session
+on the server, so the first question paints before the exercise engine is downloaded; the engine is
+lazily imported only when the learner starts another round.
+
+**Two ordering fields, two meanings.** `courseOrder` is the authored teaching sequence and claims
+nothing about real-world frequency. `corpusRank` is measured from Hermit Dave's FrequencyWords lists
+(OpenSubtitles 2018, CC BY-SA 4.0) for Spanish, French and German; Japanese keeps `null` because those
+lists tokenise kanji while this course is written in spaced kana. See `CREDITS.md`.
+
+**Content changes are a pipeline, not an edit to generated files.** See "Adding or correcting content"
+above.
 
 **Progress is client-authoritative.** XP, streaks, and FSRS cards live in a versioned `localStorage`
 record and sync to `users/{uid}.learner` for cloud accounts. This keeps the free tier viable and makes

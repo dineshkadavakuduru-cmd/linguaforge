@@ -3,6 +3,53 @@
 Newest first. Each entry records a decision made autonomously, with the reason and the alternative
 that was rejected.
 
+## 2026-12-09 — Round 3 Phase C: reports go to GitHub, evidence goes to the review queue
+
+**Decision:** Every exercise footer (and the lesson summary) links to a prefilled GitHub issue carrying
+only language, unit, skill, item id, the shown prompt and the shown answer. No API route, no storage, no
+account identifier. A quiet "Beta content · awaiting native review" line sits next to it. Add
+`npm run content:crosscheck`, an opt-in OpenRouter back-translation pass that samples items, ranks the
+disagreements by severity and writes them into a delimited section of `docs/REVIEW-QUEUE.md`; without
+`OPENROUTER_API_KEY` it prints a skip line and exits 0. Replace the misleading `frequencyRank` with two
+honest fields: `courseOrder` (teaching sequence) and `corpusRank` (measured, Hermit Dave's FrequencyWords
+/ OpenSubtitles 2018, CC BY-SA 4.0) for es/fr/de.
+
+**Why:** The product claims a checked course that no native speaker has signed off. A one-click report
+is the cheapest honest path, and a GitHub issue is the tracker that already exists. The crosscheck
+reduces how much a reviewer must read, which is the actual bottleneck; it cannot judge register or
+politeness, so it is never described as review. `frequencyRank` was editorial order wearing a data
+label, and 92% of Spanish/French/German items can be matched against a real licensed list without
+guessing. Japanese cannot: the open lists tokenise kanji, this course is spaced kana, so those items
+stay `null` and say why.
+
+**Honesty:** Crosscheck output is model judgement, not native sign-off, and every document says so. The
+GitHub link means the repository URL is part of the product; a fork should change `CONTENT_REPORT_REPO`.
+The derived rank files are CC BY-SA 4.0, which is stricter than the CC BY 4.0 curriculum — recorded in
+`CREDITS.md` and on `/credits`.
+
+**Rejected:** A feedback API with Firestore storage (new attack surface, new quota, PII handling), or
+labelling editorial order as "frequency" and leaving it.
+
+## 2026-12-09 — Round 3 Phase D: one deploy document, a real CI gate, a visible local mode
+
+**Decision:** Rewrite the README around running, deploying and adding content; add `docs/DEPLOY.md` with
+the two deployment modes, every environment variable, the Firebase Console and rules steps, and a
+post-deploy checklist. Add `.github/workflows/ci.yml` running `npm run check` and a production build on
+PRs, plus a client-bundle secret grep. Show a slim "Local mode" strip in the app shell whenever Firebase
+is not configured.
+
+**Why:** The previous README told a reviewer how to run the app but not how to ship it, and the
+Firebase-missing state was only explained inside individual screens. A merge gate that never runs the
+build is not a gate; the browser suites need a local Chrome, so they stay a documented pre-release step
+rather than pretending CI covers them.
+
+**Honesty:** The CI workflow has not executed on GitHub from this checkout (no push, no runner). The
+secret grep is a tripwire, not a proof. The screenshot/Lighthouse scripts still require a local Chrome
+and a server on port 3002.
+
+**Rejected:** Adding Playwright to CI with a downloaded browser (slow and flaky on the free tier), or a
+dismissible local-mode banner (it would hide the one state a reviewer must understand).
+
 ## 2026-12-09 — Round 3: the first lesson question is built on the server
 
 **Decision:** `app/learn/[lang]/[skillId]/page.tsx` builds the eight-exercise session and passes it to

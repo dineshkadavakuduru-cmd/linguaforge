@@ -154,3 +154,19 @@ Still open (not silently assumed): native review of all generated text; empirica
 frequency ordering; live Firebase sign-in/upgrade/sync; OS PWA install; reliable 90+
 mobile performance; dependency migration/security validation. See
 `ROUND2-REVIEW.md` and the latest section of `VERIFICATION.md`.
+
+## Round 3 closeout - 2026-12-09
+
+Implemented: a content catalog so the landing page and learner state stop shipping all
+four courses; the first lesson session is built on the server and the exercise engine
+loads only on restart; request bodies capped at 8 KB; the Firestore payload now carries
+the uid the rules require; `/api/health` booleans only; same-major dependency overrides
+and a written advisory triage; per-exercise "Report a mistake" links; an optional
+back-translation crosscheck; measured corpus ranks for es/fr/de; README, DEPLOY and a CI
+workflow.
+
+Still open: native review of all generated text (the crosscheck only ranks suspects);
+live Firebase sign-in/sync/merge and the emulator exploit cases; Next 16 / Admin 14 /
+Zod 4 migration; iOS audio and PWA install on real devices. Lighthouse numbers remain
+host-sensitive on this Windows machine; three-run medians are in `VERIFICATION.md` and
+the raw runs are in `docs/after-r3/`.
