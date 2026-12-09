@@ -1,104 +1,131 @@
-# Dependency risk register (Round 3)
+# Dependency risk register (Round 3.5)
 
-Measured on 2026-12-08 against `feat/linguaforge-overhaul`.
+Measured on 2026-12-09 against `feat/linguaforge-overhaul`.
 
 ```
 npm audit --omit=dev     # production graph only
 npm outdated             # what a version bump would cost
 ```
 
-Starting point before Round 3 changes:
+Starting point before Round 3:
 
 ```
 22 vulnerabilities: 1 critical, 7 high, 14 moderate
 ```
 
-After Round 3 non-breaking updates:
+After Round 3 (patch/minor only):
 
 ```
 10 vulnerabilities: 1 critical, 1 high, 8 moderate
 ```
 
-No `--force`, no major version was installed. Everything that remains needs a deliberately
-scheduled migration, which the Round 3 brief forbids doing silently.
+After Round 3.5 (the two majors the advisories actually needed):
 
-## What changed (all patch/minor, inside existing major lines)
+```
+8 vulnerabilities: 0 critical, 0 high, 8 moderate
+```
+
+The critical and the high are gone. The remaining eight are one root cause inside
+`firebase-admin`, described below, and they are not reachable by this code.
+
+## What Round 3.5 changed
 
 | Package | From | To | Why |
 | --- | --- | --- | --- |
-| `next` | 14.2.32 | 14.2.35 | Last 14.2.x patch. Fixes the advisories that were patched inside 14.2. |
-| `postcss` (project + the copy nested in `next`) | 8.5.28 / 8.4.31 | 8.5.34 | Override so Next's pinned copy uses the patched release. Build output is byte-identical in layout. |
-| `undici` (bundled inside `firebase`) | 6.19.7 | 6.29.2 | Firebase pins an old `undici` exactly; the override moves within 6.x, which is the same API surface. |
-| `@grpc/grpc-js` | 1.9.16 / 1.14.5 | 1.14.7 | Same major line, clears the malformed-HTTP/2 DoS advisory that reached `firebase-admin`. |
-| `npm audit fix` | — | — | Applied the remaining in-range transitive patches it could make without a major. |
+| `next` | 14.2.35 | 16.5.1 | The critical (`GHSA-p293-qw3h-jr36`) is patched only on 15.5.24+ / 16.3.3+. Reaching a patched 14 is not possible: the 14.2 line is no longer patched. |
+| `react`, `react-dom` | 18.3.1 | 19.2.9 | Required by Next 16's App Router. |
+| `eslint` | 8.57.1 | 9.39.5 | `eslint-config-next@16` requires ESLint ≥ 9. |
+| `eslint-config-next` | 14.2.35 | 16.5.1 | Ships the flat config and the Next 16 rule set. |
+| `zod` | 3.25.76 | 4.6.7 | `GHSA-mrhx-c7xc-m3w5` is patched in 4.6.6+; the registry's 4.6.7 is the current 4.x. |
 
-Verification after the batch: `npm run check` (typecheck, lint, 40 tests, content check), `npm run build`
-(18 routes), `npm run test:e2e` (10/10), `npm run test:unit-e2e` (placement → 16/16 unit), and
-`npm run test:offline` all pass. Two Firebase/Next-specific paths cannot be exercised here because no
-Firebase project is configured: Firebase Auth token refresh (the `undici` override) and Firestore
-`getDoc`/`setDoc` (the `@grpc/grpc-js` override). Both are same-major patches with stable APIs, but the
-first run against a real project is the acceptance test. See `docs/DEPLOY.md`.
+### Why the Next major was taken instead of staying on 14.2.35
+
+Round 3 recorded the advisory text and concluded the critical was not exploitable
+in the intended deployment. That reading still holds:
+
+- `GHSA-p293-qw3h-jr36` (CVE-2026-75604) is an unauthenticated RCE in a
+  **self-hosted, Windows-hosted** Next server. Vercel runs Linux, so the deployed
+  shape is not affected.
+- `GHSA-2xp9-vwfh-vxw4` (AVIF/libheif) and `GHSA-2464-fhr4-w9xw` (SVG) need
+  `images.formats`/`dangerouslyAllowSVG` or `next/image` at all; none is used.
+
+Two facts still made the upgrade the right call rather than a deferral:
+
+1. The local production server (`npm run build && npm start`) runs on Windows.
+   It is not internet-facing today, but it is the same binary the deploy story
+   tells people to run, and "the file is only unsafe on the OS every contributor
+   uses" is not a property worth keeping.
+2. `14.2.35` was the last patch the 14 line received. Every future advisory for
+   this framework would have had no fix available at all.
+
+The regression cost is real and is recorded in the commit and in
+`docs/VERIFICATION.md`: transfer weight rises from 252 kB to about 300 kB
+(home) because React 19's client runtime is larger, and Turbopack's default
+build is used. No application features changed.
+
+### Why Zod's high was taken
+
+`GHSA-mrhx-c7xc-m3w5` is memory exhaustion while validating a very large array
+against a bounded schema. Two caps already sat in front of it: the request body
+is limited to 8 KB (`lib/server/body.ts`) and the model reply to
+`max_tokens: 400`. So the advisory was already unreachable in this deployment.
+
+It was still taken because it is a one-file migration: `/api/llm/exercise` was
+the only consumer of Zod in the app. The two schemas moved to
+`lib/server/exercise-schema.ts` so a test can exercise the same objects the route
+parses — the route sits behind `requireUser`, so a local curl cannot reach the
+parse step. `tests/exercise-schema.test.ts` (15 cases) proves the Zod 4 bump on
+the real schemas: valid shape accepted, wrong-length language, missing skill,
+49-character skill id, unknown `kind`, and unknown keys stripped rather than
+forwarded into the prompt. The 8 KB cap is proven in the same file to reject an
+oversized body before the schema runs.
 
 ## Remaining advisories, with reachability
 
-### `next@14.2.35` — critical (23 advisories rolled into one entry)
+### `firebase-admin@12.7.0` chain — 8 moderate, one root
 
-`npm audit` marks the whole `next` package critical because one of its advisories is critical. A fix
-exists only in `next@16.5.1`, a two-major jump (React 18 → 19, App Router changes, middleware naming).
-That is a stack migration and is out of scope for this round; it needs its own branch, its own
-regression pass, and a decision in `DECISIONS.md`.
+`@google-cloud/firestore`, `@google-cloud/storage`, `firebase-admin`, `gaxios`,
+`google-gax`, `retry-request`, `teeny-request`, and `uuid` all resolve to a single
+finding: `uuid < 11.1.1` has a missing buffer bounds check in v3/v5/v6 when a
+caller supplies a `buf`. The other seven entries are the path that pulls `uuid`
+in.
 
-Reachability of each advisory class in *this* deployment:
+This code never calls `uuid` with a buffer. The server uses `auth.verifyIdToken()`
+and `db.collection("flags").add()`, and neither passes a buffer to `uuid`. The
+affected path is server-side only and is not shipped to the browser.
 
-| Advisory class | Reachable here? | Why |
-| --- | --- | --- |
-| Unauthenticated RCE, Windows-hosted self-server (`GHSA-p293-qw3h-jr36`) | No in production | Deployed on Vercel (Linux). Only a local Windows dev server is affected, and it is not internet-facing. |
-| RCE in Image Optimization with AVIF (`GHSA-2xp9-vwfh-vxw4`) | No | `images.formats` is not configured; Next 14 defaults to WebP only. |
-| RCE in Image Optimization with SVG (`GHSA-2464-fhr4-w9xw`) | No | `dangerouslyAllowSVG` is not enabled. |
-| Image Optimizer SSRF / `remotePatterns` DoS | No | `next/image` is not imported anywhere and no `remotePatterns` are configured, so remote URLs are rejected. |
-| SSRF in rewrites / rewrite smuggling | No | `next.config.mjs` defines no `rewrites`. |
-| Middleware redirect cache poisoning, Pages Router i18n bypass | No | No middleware and no i18n routing. |
-| Server Actions DoS / SSRF / payload advisories | No | The app has no `"use server"` actions. |
-| CSP-nonce XSS, `beforeInteractive` XSS | No | No CSP nonce plumbing; no `next/script` `beforeInteractive`. |
-| RSC cache-confusion / cache-poisoning | Partly | App Router streams RSC payloads. Impact is cache confusion/DoS, not data disclosure; Vercel's cache fronts the app. |
-| Server Component DoS (`GHSA-q4gf-8mx6-v5v3`, `-8h8q`, `-m99w`) | Yes | Any public RSC endpoint can be hammered. Impact is availability, mitigated by hosting-level rate limits, not by app code. |
+The only fix is `firebase-admin@14`. That is now the next migration in line:
+Admin 14 changes the Firestore client major, and the Firestore paths
+(`getDoc`/`setDoc`, `verifyIdToken`) cannot be exercised without a real project.
+Doing it blind would trade a documented, unreachable moderate for an unverified
+break in the two functions the app depends on. Decision: keep 12.7.0 until a
+Firebase project is available for the acceptance test written in
+`docs/DEPLOY.md`.
 
-Net: the severe items are not exploitable in the intended deployment, but this is a judgement call
-that expires. The concrete risk is availability, and the fix is a Next 16 migration.
+### Nothing else
 
-**Plan (not done, needs approval):** branch `chore/next-16`, upgrade Next + React + `eslint-config-next`
-together, replace removed APIs, rerun `npm run check`, the three E2E suites, Lighthouse medians, and
-the screenshot set. Keep 14.2.35 patched in the meantime.
-
-### `firebase-admin@12.7.0` — moderate (5 packages: `uuid`, `gaxios`, `google-gax`, `@google-cloud/firestore`, `@google-cloud/storage`)
-
-`uuid@9/gaxios@6` are pulled in by `@google-cloud/*`; the advisory is a missing buffer bounds check in
-`uuid` v3/v5/v6 when a caller supplies a `buf`. We never call `uuid` with a buffer — we call
-`db.collection("flags").add()` and `auth.verifyIdToken()`. The affected path is not reached by this
-code. The only fix is `firebase-admin@14` (major), which also changes the Firestore client major.
-
-Decision: keep 12.7.0, document. Server-side only; not shipped to the browser.
-
-### `zod@3.25.76` — high (`GHSA-mrhx-c7xc-m3w5`)
-
-Memory exhaustion while validating oversized *constrained collections*. Our schemas bound every string
-(`.max(220)`) and every array (`.max(4)`), and the only untrusted document is the request body, which is
-now hard-capped at 8 KB before parsing (`lib/server/body.ts`). The model response is capped by
-`max_tokens: 400`. With those two caps, the pathological input size is bounded well below the point
-where the advisory matters.
-
-The only fix is `zod@4` (major, different API surface). The API route is the sole consumer, and it is
-tested at the boundary; a future PR can port it independently of the rest of the app.
+`npm audit --omit=dev` reports no other production advisory. `next`, `react`,
+`eslint-config-next` and `zod` are clean.
 
 ## Dev-only findings
 
-`npm audit` without `--omit=dev` also reports issues in `eslint`, `tsx`, `vitest`, and Lighthouse's
-`puppeteer-core`/`chromium-bidi`. These never ship and never run in production. `eslint@10` and
-`vitest@4` are majors tied to the lint/test migration, not to the app.
+`npm audit` without `--omit=dev` still reports issues in `tsx`, `vitest`,
+Lighthouse's `puppeteer-core`/`chromium-bidi`, and their `esbuild`/`vite` copies.
+These never ship and never run in production. `vitest@4` is the major that would
+clear them, and it is tied to the test-runner migration, not to the app.
 
-## Upgrade order when migration is approved
+One dev-time consequence of the ESLint 9 move: `eslint-config-next@16` pulls
+`react-hooks` v6, whose `set-state-in-effect` rule fires on eleven existing
+mount-time effects that read `localStorage` and then call `setState` to avoid a
+hydration mismatch. The rule is disabled by name in `eslint.config.mjs`, with the
+reason next to it. Every other v6 rule is active, and the new
+`react-hooks/refs` rule did find a real (unused) ref-in-render in
+`LearnerProvider`, which is deleted.
 
-1. `zod@4` + `/api/llm/exercise` (self-contained, has tests).
-2. `firebase@10 → 12` client SDK, then `firebase-admin@14` (needs a real project to verify).
-3. `next@16` + `react@19` + `eslint-config-next@16` — last, because everything else should already be
-   green before the framework moves.
+## Upgrade order from here
+
+1. `firebase@10 → 12` client SDK, then `firebase-admin@14` — both need a real
+   project, which is the blocker that has not moved since Round 3.
+2. `vitest@4` + `tsx` — dev-only, clears the remaining dev findings.
+3. Re-run the audit after each: the expectation is 0 production advisories after
+   step 1, if `uuid` resolves to 11.1.1+ there.

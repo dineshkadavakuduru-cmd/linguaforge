@@ -1,28 +1,17 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
 import { getPack, getSkill, isLanguageId } from "@/lib/content/packs";
 import type { Exercise } from "@/lib/content/exercises";
 import { getAdminAuth } from "@/lib/firebase/admin";
 import { requireUser, clientIp } from "@/lib/server/auth";
 import { readLimitedJson } from "@/lib/server/body";
+import {
+  exerciseRequestSchema,
+  generatedExerciseSchema,
+  type ExerciseRequest,
+} from "@/lib/server/exercise-schema";
 import { rateLimit } from "@/lib/server/rate-limit";
 
 export const runtime = "nodejs";
-
-const bodySchema = z.object({
-  lang: z.string().min(2).max(2),
-  skillId: z.string().min(1).max(48),
-  kind: z.enum(["choice", "translate"]).optional(),
-});
-
-const generatedSchema = z.object({
-  kind: z.enum(["choice", "translate"]),
-  prompt: z.string().min(4).max(220),
-  detail: z.string().max(220).optional(),
-  answer: z.string().min(1).max(160),
-  explanation: z.string().min(8).max(400),
-  options: z.array(z.string().min(1).max(160)).min(3).max(4).optional(),
-});
 
 const SYSTEM_PROMPT = `You write one extra language-learning exercise for an A1 learner.
 Return a single JSON object and nothing else. No markdown fences.
@@ -73,9 +62,9 @@ export async function POST(request: Request) {
       { status: parsedBody.reason === "too-large" ? 413 : 400 },
     );
   }
-  let body: z.infer<typeof bodySchema>;
+  let body: ExerciseRequest;
   try {
-    body = bodySchema.parse(parsedBody.value);
+    body = exerciseRequestSchema.parse(parsedBody.value);
   } catch {
     return NextResponse.json({ error: "Expected a language and skill." }, { status: 400 });
   }
@@ -133,7 +122,7 @@ ${examples}`;
 
     const payload = (await response.json()) as { choices?: Array<{ message?: { content?: string } }> };
     const content = payload.choices?.[0]?.message?.content ?? "";
-    const parsed = generatedSchema.parse(extractJson(content));
+    const parsed = generatedExerciseSchema.parse(extractJson(content));
 
     if (parsed.kind === "choice") {
       if (!parsed.options || !parsed.options.includes(parsed.answer)) {
