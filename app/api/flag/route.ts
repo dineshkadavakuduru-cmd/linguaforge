@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
 import { getAdminDb } from "@/lib/firebase/admin";
 import { requireUser, clientIp } from "@/lib/server/auth";
+import { readLimitedJson } from "@/lib/server/body";
 import { rateLimit } from "@/lib/server/rate-limit";
 
 export const runtime = "nodejs";
@@ -17,12 +18,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Too many reports. Try again later." }, { status: 429 });
   }
 
-  let body: { exerciseId?: unknown; reason?: unknown };
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Expected a JSON body." }, { status: 400 });
+  const parsedBody = await readLimitedJson(request);
+  if (!parsedBody.ok) {
+    return NextResponse.json(
+      { error: parsedBody.reason === "too-large" ? "That report is too long." : "Expected a JSON body." },
+      { status: parsedBody.reason === "too-large" ? 413 : 400 },
+    );
   }
+  const body = (parsedBody.value ?? {}) as { exerciseId?: unknown; reason?: unknown };
   const exerciseId = typeof body.exerciseId === "string" ? body.exerciseId.slice(0, 120) : "";
   const reason = typeof body.reason === "string" ? body.reason.slice(0, 300) : "";
   if (!exerciseId) return NextResponse.json({ error: "exerciseId is required." }, { status: 400 });

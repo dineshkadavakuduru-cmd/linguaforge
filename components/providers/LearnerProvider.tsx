@@ -128,7 +128,7 @@ export function LearnerProvider({ children }: Readonly<{ children: React.ReactNo
           .then(({ doc, setDoc, serverTimestamp }) =>
             setDoc(
               doc(db, "users", user.uid),
-              { learner: state, updatedAt: serverTimestamp() },
+              { learner: state, uid: user.uid, updatedAt: serverTimestamp() },
               { merge: true },
             ),
           )

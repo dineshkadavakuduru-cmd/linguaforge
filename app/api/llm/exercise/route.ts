@@ -4,6 +4,7 @@ import { getPack, getSkill, isLanguageId } from "@/lib/content/packs";
 import type { Exercise } from "@/lib/content/exercises";
 import { getAdminAuth } from "@/lib/firebase/admin";
 import { requireUser, clientIp } from "@/lib/server/auth";
+import { readLimitedJson } from "@/lib/server/body";
 import { rateLimit } from "@/lib/server/rate-limit";
 
 export const runtime = "nodejs";
@@ -65,9 +66,16 @@ export async function POST(request: Request) {
     );
   }
 
+  const parsedBody = await readLimitedJson(request);
+  if (!parsedBody.ok) {
+    return NextResponse.json(
+      { error: parsedBody.reason === "too-large" ? "That request is too large." : "Expected a language and skill." },
+      { status: parsedBody.reason === "too-large" ? 413 : 400 },
+    );
+  }
   let body: z.infer<typeof bodySchema>;
   try {
-    body = bodySchema.parse(await request.json());
+    body = bodySchema.parse(parsedBody.value);
   } catch {
     return NextResponse.json({ error: "Expected a language and skill." }, { status: 400 });
   }

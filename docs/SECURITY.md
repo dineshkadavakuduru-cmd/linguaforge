@@ -14,7 +14,8 @@ All five routes were removed. The app now has:
 | Learner state | Client-owned; Firestore rules allow `users/{uid}` only for `request.auth.uid == uid` |
 | Curriculum | Read-only; no client writes to `languageConfigs`, `skillGraph`, `configs`, `exercises` |
 | Flags | Client writes denied; authenticated, rate-limited Admin route only |
-| `/api/llm/exercise` | Bearer ID token verified server-side, 8/hour + 25/day per uid, 20/hour per IP |
+| `/api/llm/exercise` | Bearer ID token verified server-side, 8/hour + 25/day per uid, 20/hour per IP, 8 KB body cap |
+| `/api/flag` | Bearer ID token, 10/hour per uid, 30/hour per IP, 8 KB body cap |
 | `/api/health` | Non-secret booleans only |
 | Client secrets | None; only public Firebase web config is exposed |
 
@@ -29,10 +30,22 @@ Limits:
 - AI exercise: 8 per hour and 25 per day per authenticated uid, 20 per hour per IP.
 - Reporting: 10 per hour per uid, 30 per hour per IP.
 
+Per-IP keys come from the first `x-forwarded-for` hop, which the hosting platform sets. They are a cost
+guard, not an access control; the per-uid buckets are authoritative. Authentication happens before any
+body is read, and `lib/server/body.ts` aborts a POST body above 8 KB (413) without buffering it.
+
+## Request bodies
+
+Route handlers have no default body limit, so both POST routes read the body as a stream and stop at
+8 KB. This bounds memory use and keeps the `zod@3` collection-validation advisory out of reach; see
+`docs/DEPENDENCY-RISK.md`.
+
 ## Firestore rules
 
 - `users/{uid}`: owner-only read/delete; create/update require `request.resource.data.uid == uid`.
-  Subcollections inherit the owner check.
+  The client writes that field explicitly (`LearnerProvider`). Subcollections inherit the owner check.
+  Round 3 found that the client payload was missing `uid`, so cloud writes were being denied; the
+  payload was fixed rather than the rule.
 - `languageConfigs`, `skillGraph`, `configs`: public read, no writes.
 - `exercises`: signed-in read, no writes.
 - `flags`: no direct client reads or writes. `/api/flag` verifies the reporter's token,
@@ -77,11 +90,18 @@ raw codes do not leak.
 - Client-side AI exercise validation checks structure and that the answer is one of the options, not
   pedagogical correctness. AI enrichment is optional and off by default; the hand-authored corpus is
   the curriculum.
+- ID tokens are verified without `checkRevoked`, so a disabled account's token can work until it
+  expires (≤ 1 hour). Turning it on adds an Auth round-trip per request.
+- The per-IP bucket trusts `x-forwarded-for`; the per-uid buckets are the real limit.
+- Learner documents are not schema-clamped beyond `sanitizeState`; impact is limited to the writer's
+  own UI, and Firestore caps a document at 1 MiB.
 
-## Round 2 release status
+## Round 3 release status
 
-See `ROUND2-REVIEW.md`: source review and dependency triage completed locally, but
-independent review/exploit validation was blocked. Non-major dependency updates were
-applied; 22 production packages remain flagged by npm audit, including Next 14.
-Major-version remediation needs separate approval under the no-migration rule.
-This checkout is not a security-cleared production release.
+Dependency triage and the in-process security review are in `docs/DEPENDENCY-RISK.md` and
+`docs/SECURITY-REVIEW.md`. Twelve of the 22 production advisories were cleared with patch/minor
+updates and three same-major overrides. The remaining ten need majors: `next@16` (critical, one
+advisory), `firebase-admin@14` (moderate `uuid` chain), `zod@4` (high, bounded by the 8 KB body cap).
+
+Firestore emulator runs and live exploit validation were not possible in this environment. This
+checkout is not a security-cleared production release; the Next 16 migration is the blocking item.
