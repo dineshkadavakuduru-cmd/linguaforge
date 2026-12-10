@@ -29,7 +29,24 @@ describe("firestore rules", () => {
     expect(rules).not.toMatch(/allow create: if signedIn\(\) && request\.resource\.data\.uid == request\.auth\.uid/);
   });
 
-  it("requires a matching uid on user creation", () => {
-    expect(rules).toMatch(/allow create: if owner\(uid\) && request\.resource\.data\.uid == uid/);
+  it("requires a matching uid on every user write", () => {
+    expect(rules).toMatch(/function validLearnerWrite\(uid\)/);
+    expect(rules).toMatch(/data\.uid == uid/);
+    expect(rules).toMatch(/allow create: if owner\(uid\) && validLearnerWrite\(uid\)/);
+    expect(rules).toMatch(/allow update: if owner\(uid\) && validLearnerWrite\(uid\)/);
+  });
+
+  it("bounds what a client may store on its own document", () => {
+    expect(rules).toMatch(/hasOnly\(\["learner", "uid", "updatedAt"\]\)/);
+    expect(rules).toMatch(/data\.learner is map/);
+  });
+
+  it("does not let a recursive subcollection wildcard re-grant the parent document", () => {
+    // `{document=**}` also matches /users/{uid}, so an `allow write` there
+    // silently bypassed the uid and shape checks. Writes under it stay false.
+    const block = rules.match(/match \/\{document=\*\*\} \{[\s\S]*?\n\s{4}\}/);
+    expect(block).not.toBeNull();
+    expect(block?.[0]).not.toMatch(/allow read, write/);
+    expect(block?.[0]).not.toMatch(/allow write: if owner/);
   });
 });

@@ -5,6 +5,8 @@ out/
 .env.local
 .env.*.local
 firebase-debug.log
+firestore-debug.log
+.firebase/
 functions/lib/
 tsconfig.tsbuildinfo
 .vercel/

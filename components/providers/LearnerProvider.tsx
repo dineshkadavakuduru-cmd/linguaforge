@@ -20,6 +20,7 @@ import {
   type LearnerState,
 } from "@/lib/learner/state";
 import { readStoredLearner, writeStoredLearner } from "@/lib/learner/storage";
+import { learnerDocPayload } from "@/lib/learner/payload";
 
 interface LearnerContextValue {
   state: LearnerState;
@@ -126,7 +127,7 @@ export function LearnerProvider({ children }: Readonly<{ children: React.ReactNo
           .then(({ doc, setDoc, serverTimestamp }) =>
             setDoc(
               doc(db, "users", user.uid),
-              { learner: state, uid: user.uid, updatedAt: serverTimestamp() },
+              { ...learnerDocPayload(user.uid, state), updatedAt: serverTimestamp() },
               { merge: true },
             ),
           )

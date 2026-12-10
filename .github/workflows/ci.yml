@@ -16,7 +16,7 @@ jobs:
   verify:
     name: Typecheck, lint, tests, build
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -28,8 +28,11 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Check (typecheck, lint, unit + rules tests, content check)
+      - name: Check (typecheck, lint, unit tests, content check)
         run: npm run check
+
+      - name: Firestore rules against the emulator
+        run: npm run test:rules
 
       - name: Production build (local mode, no secrets)
         run: npm run build
@@ -46,4 +49,6 @@ jobs:
 
 # The browser suites (npm run test:e2e / test:unit-e2e / test:offline) need a
 # production server on :3002 and a local Chrome. They are run locally before a
-# release; the static checks and the build above are the merge gate.
+# release; the static checks, the emulator rules suite and the build above are
+# the merge gate. `test:rules` starts the Firestore emulator through
+# `firebase emulators:exec`, which needs a JVM — ubuntu-latest ships one.

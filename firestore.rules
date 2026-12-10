@@ -9,15 +9,32 @@ service cloud.firestore {
     }
 
     // The whole learner record lives on the user document. Only its owner may
-    // read or write it, and a create must carry the matching uid.
+    // read or write it, and the create/update must carry the matching uid.
+    // Rules cannot know the app's TypeScript shape, but they can refuse a
+    // payload that is not the shape the app writes (learner + uid + updatedAt).
+    // Byte size is deliberately not checked here: Firestore rules expose no
+    // document byte count (`request.resource.size` is Storage-only), so the
+    // 1 MiB platform limit is the size bound.
+    function validLearnerWrite(uid) {
+      let data = request.resource.data;
+      return data.uid == uid
+        && data.keys().hasOnly(["learner", "uid", "updatedAt"])
+        && data.learner is map;
+    }
+
     match /users/{uid} {
       allow read, delete: if owner(uid);
-      allow create: if owner(uid) && request.resource.data.uid == uid;
-      allow update: if owner(uid) && request.resource.data.uid == uid;
+      allow create: if owner(uid) && validLearnerWrite(uid);
+      allow update: if owner(uid) && validLearnerWrite(uid);
 
-      // Future subcollections inherit the same owner check.
+      // Future subcollections inherit the owner read check. Writes stay denied:
+      // a recursive `{document=**}` that allows writes also matches the parent
+      // user document and silently overrides the uid/shape checks above. The
+      // emulator suite in tests/rules-emulator.test.ts caught exactly that, so
+      // this wildcard is read-only by design.
       match /{document=**} {
-        allow read, write: if owner(uid);
+        allow read: if owner(uid);
+        allow write: if false;
       }
     }
 
