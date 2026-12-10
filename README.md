@@ -83,9 +83,10 @@ No Firebase Analytics, no marketing pixels, no tracking.
 | `npm run build` | Env validation + production build |
 | `npm start` | Serve the production build |
 | `npm run typecheck` | `tsc --noEmit` |
-| `npm run lint` | Next.js ESLint |
+| `npm run lint` | ESLint CLI (flat config, `app`/`components`/`lib`) |
 | `npm test` | Vitest unit + rules-guard suite |
-| `npm run check` | Typecheck, lint, unit + rules tests, and `content:check` in one pass |
+| `npm run test:rules` | Firestore rules against the emulator (`firebase emulators:exec`; needs Java) |
+| `npm run check` | Typecheck, lint, unit tests, and `content:check` in one pass |
 | `npm run test:e2e` | Guest browser smoke (production server on 3002) |
 | `npm run test:unit-e2e` | Six-question placement + correct-answer full-unit browser test |
 | `npm run test:offline` | Warmed-lesson offline reload + missing speech fallback |
@@ -131,9 +132,9 @@ checklist. Short version: with no env vars the app is fully usable in local mode
 `NEXT_PUBLIC_FIREBASE_*` values and the three `FIREBASE_ADMIN_*` values to enable accounts, sync and
 content reports.
 
-CI (`.github/workflows/ci.yml`) runs `npm run check` and a production build on every pull request. The
-browser E2E suites need a local Chrome and a server on port 3002, so they are a pre-release step rather
-than a merge gate.
+CI (`.github/workflows/ci.yml`) runs `npm run check`, the Firestore rules emulator suite, and a
+production build on every pull request. The browser E2E suites need a local Chrome and a server on port
+3002, so they are a pre-release step rather than a merge gate.
 
 Evidence for performance, accessibility and the known gaps lives in `docs/VERIFICATION.md`,
 `docs/CODE-REVIEW-R3.md`, `docs/SECURITY-REVIEW.md` and `docs/DEPENDENCY-RISK.md`.

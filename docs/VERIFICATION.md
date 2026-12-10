@@ -1,6 +1,76 @@
 # Verification
 
-## Latest: Round 3 closeout — 2026-12-09
+## Latest: Round 3.5 — 2026-12-10
+
+Production build (`npm run build` + `npm start -- -p 3002`), Windows 11, Node 24, local Chrome,
+guest-only configuration with no Firebase project and no OpenRouter key, plus the Firestore emulator
+(Java 25, `firebase-tools` 15.39, `demo-linguaforge`). This pass only touched dependencies and the
+rules; no product feature changed.
+
+| Check | Result |
+| --- | --- |
+| `npm audit --omit=dev` | 8 production advisories, all moderate: 0 critical, 0 high, down from 10 (1 critical, 1 high). All 8 are one root, `uuid < 11.1.1` inside `firebase-admin` 12; triage in `docs/DEPENDENCY-RISK.md` |
+| Framework | `next` 14.2.35 → 16.5.1, `react`/`react-dom` 18.3.1 → 19.2.9, `eslint` 8 → 9 with a flat config; `next lint` replaced by the ESLint CLI over `app`, `components`, `lib` |
+| Zod | 3.25.76 → 4.6.7; both schemas moved to `lib/server/exercise-schema.ts`; 15 schema cases in `tests/exercise-schema.test.ts` |
+| `npm run check` | Pass: typecheck, lint, 57 tests in 9 files + 17 emulator cases skipped without a live emulator (visible as skipped, not silently absent), `content:check` |
+| `npm run test:rules` | Pass: 17/17 against the Firestore emulator, covering owner read/write, cross-uid denial, unauthenticated denial, F1 uid cases, non-map and extra-field payloads, 600 kB learner, `flags` denial, curriculum read/write, exercise read gate |
+| `npm run build` | Pass: Next 16.5.1 (Turbopack), 19 routes; dynamic `[lang]` and `[lang]/[skillId]` still render real content (HTTP 200 + lesson text checked) |
+| `npm run test:e2e` | Pass: 10/10 guest-flow steps, zero console errors |
+| `npm run test:unit-e2e` | Pass: placement 6/6 → unit 15; unit 01 core + use 16/16 correct; mastery and path persisted |
+| `npm run test:offline` | Pass: warmed lesson reloads offline, accepts an answer, shows “Audio unavailable” |
+| `POST /api/llm/exercise` | 401 for a signed-out caller before any body parsing (auth gate is first by design); schema behaviour proven in unit tests instead |
+| `GET /api/health` | `{"ok":true,"cloudAuth":false,"admin":false,"llm":false,"appleAuth":false}` — unchanged |
+
+### What the upgrade cost
+
+React 19's client runtime is larger and the number shows up in transfer weight:
+
+| Route | Round 3 (next 14) | Round 3.5 (next 16) |
+| --- | --- | --- |
+| `/` | 252 kB | 294–300 kB |
+| `/auth` | 257 kB | 285–304 kB |
+| `/learn/es/u01-core` | 322 kB | 361–368 kB |
+
+Lighthouse, `node scripts/lighthouse-r3.cjs`, three runs on the Turbopack build (`r35a/b/c`) plus one
+webpack build (`r35w1`). The host was **not** quiet for this series (CPU load 33–64%, another
+project's browser and editor processes running), which is why the spread is wide:
+
+| Route | Runs (Turbopack) | Median | Webpack build | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/` | 90 / 60 / 80 | **80** | 81 | 100 | 100 | 100 |
+| `/auth` | 88 / 92 / 93 | **92** | 87 | 100 | 100 | 100 |
+| `/learn/es/u01-core` | 87 / 81 / 93 | **87** | 83 | 100 | 100 | 63 |
+
+Round 3 measured 95 / 95 / 95 on an idle host, so this is a real regression in main-thread work as well
+as in transfer weight: TBT ranges 110–3,300 ms across these twelve runs, and the 60-score home run has
+3.3 s TBT. One quiet-host re-measurement is the honest way to settle whether 95 survives; until then
+the claim is "high 80s / low 90s on a loaded host", not "95". Webpack scores about the same as
+Turbopack, so the bundler is not the cause. All raw runs are in `docs/after-r3/`.
+
+### Observed versus assumed / still manual
+
+Observed on this machine: `npm audit` before and after, the emulator rules suite (17 cases, including
+the wildcard bypass the emulator found in F14), the Zod 4 schemas through the same objects the route
+parses, the Turbopack and webpack production builds, both page types rendering through the async
+`params` change, and the three browser suites.
+
+Assumed, not proven: the CI workflow still has never run on GitHub, so the new `test:rules` step is
+written and YAML-validated but unexecuted; the emulator is not the deployed project and does not
+enforce Firestore's 1 MiB document limit, so the size ceiling is documented rather than tested; the
+`firebase-admin` write path and `/api/llm/exercise` against a live model remain unexercised without
+credentials; and the Lighthouse comparison is load-confounded, not like-for-like.
+
+Manual, owner only: deploying `firestore.rules`, the first real cloud sync, rotating the historical web
+key from `a3d3f24`, native review of the curriculum.
+
+Remaining engineering: `firebase-admin` 14 (and the `firebase` client 10 → 12 that precedes it), which
+is the last production advisory family; a quiet-host Lighthouse rerun; B1 content; per-item FSRS;
+globally unseen-item mixing.
+
+## Round 3 closeout — 2026-12-09
+
+Superseded in two places by Round 3.5 above: the Next 16 / Zod 4 migrations listed as "remaining" are
+done, and F1's evidence moved from reading the rules to writing through the emulator.
 
 Production build (`npm run build` + `npm start -- -p 3002`), Windows 11, Node 24, local Chrome,
 guest-only configuration with no Firebase project and no OpenRouter key. Everything below was run on

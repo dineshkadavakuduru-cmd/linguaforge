@@ -51,14 +51,18 @@ Route handlers have no default body limit, so both POST routes read the body as 
 - `flags`: no direct client reads or writes. `/api/flag` verifies the reporter's token,
   applies quotas, and writes with the Admin SDK.
 
-`tests/rules.test.ts` is a static guard that fails if a future edit loosens these invariants. For a
-deeper check, run the Firebase emulator and the documented manual cases:
+`tests/rules.test.ts` is a static guard that fails if a future edit loosens these invariants, and
+`npm run test:rules` executes them against the Firestore emulator (17 cases; needs a JVM and
+`firebase-tools`, both installed here). The cases it covers, plus the manual steps an emulator cannot:
 
-1. As user A, reading `users/B` is denied.
-2. As user A, writing `users/A` succeeds; writing `users/B` is denied.
-3. Unauthenticated writes to any collection are denied.
-4. Directly creating `flags/{id}`, even with your own uid, is denied.
-5. Authenticated `/api/flag` still works when Admin storage is configured.
+1. As user A, reading `users/B` is denied. *(automated)*
+2. As user A, writing `users/A` succeeds; writing `users/B` is denied. *(automated, through the same
+   payload builder the client uses)*
+3. A write to `users/A` without a matching `uid` field is denied. *(automated)*
+4. Unauthenticated writes to any collection are denied. *(automated)*
+5. Directly creating `flags/{id}`, even with your own uid, is denied. *(automated)*
+6. Authenticated `/api/flag` still works when Admin storage is configured. *(manual: needs a project
+   and a service account)*
 
 ## Guest data
 
@@ -96,12 +100,18 @@ raw codes do not leak.
 - Learner documents are not schema-clamped beyond `sanitizeState`; impact is limited to the writer's
   own UI, and Firestore caps a document at 1 MiB.
 
-## Round 3 release status
+## Round 3.5 release status
 
 Dependency triage and the in-process security review are in `docs/DEPENDENCY-RISK.md` and
-`docs/SECURITY-REVIEW.md`. Twelve of the 22 production advisories were cleared with patch/minor
-updates and three same-major overrides. The remaining ten need majors: `next@16` (critical, one
-advisory), `firebase-admin@14` (moderate `uuid` chain), `zod@4` (high, bounded by the 8 KB body cap).
+`docs/SECURITY-REVIEW.md`. `next@16`, `react@19` and `zod@4` are taken, so the production graph is down
+to 8 moderate advisories, all one `uuid` path inside `firebase-admin@12` that this code does not reach.
+The critical and high findings are closed.
 
-Firestore emulator runs and live exploit validation were not possible in this environment. This
-checkout is not a security-cleared production release; the Next 16 migration is the blocking item.
+The Firestore rules now run against the emulator (`npm run test:rules`, 17 cases) instead of being
+argued from the rule text, and that suite found a real bypass: a recursive `{document=**}` wildcard was
+re-granting writes to `/users/{uid}`, so the uid check was not authoritative (F14 in
+`docs/SECURITY-REVIEW.md`). It is fixed and guarded.
+
+Live exploit validation is still not possible (no Firebase project, no service account), so this
+checkout is not a security-cleared production release. The remaining blockers are deployment and
+`firebase-admin@14`, not the framework.

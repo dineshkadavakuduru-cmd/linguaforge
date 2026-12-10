@@ -73,8 +73,10 @@ is the real backstop.
    firebase use <project-id>
    firebase deploy --only firestore:rules
    ```
-   The rules allow a user to read/write only `users/{uid}`, deny direct client writes to `/flags`, and
-   make the curriculum read-only. `tests/rules.test.ts` guards the text; deploy is still a manual step.
+   The rules allow a user to read/write only `users/{uid}` (with a matching `uid` field and the app's
+   document shape), deny direct client writes to `/flags`, and make the curriculum read-only.
+   `npm run test:rules` runs them against the emulator before you deploy; `tests/rules.test.ts` guards
+   the text against a regression. Deploy is still a manual step.
 6. **Service account** (only for "report a mistake" → `/api/flag`): create a service account with the
    Cloud Datastore User role, download the JSON, and set the three `FIREBASE_ADMIN_*` variables in the
    host. Do not commit the JSON. `/api/health` reports `admin: true` when all three are present.

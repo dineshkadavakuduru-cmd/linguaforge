@@ -1,7 +1,8 @@
-# Round 3 security review
+# Security review (Round 3, amended in Round 3.5)
 
 In-process, source-level review of the trust boundaries that exist in this checkout, plus the
-dependency triage in `docs/DEPENDENCY-RISK.md`. Date: 2026-12-08.
+dependency triage in `docs/DEPENDENCY-RISK.md`. Date: 2026-12-08, amended 2026-12-10 after the
+Firestore emulator suite was added.
 
 ## Scope and method
 
@@ -11,10 +12,15 @@ Grepped the tree for `dangerouslySetInnerHTML`, `innerHTML`, `eval`, `new Functi
 markers, and CORS headers. Ran the rules guard tests. Cross-checked the client persistence payload
 against the rules that judge it.
 
-**Not done:** Firestore emulator run and live exploit validation. There is no Firebase project, no
-service account, and no OS-isolated sandbox in this environment, so a claim of "exploited / not
-exploited" would be fabricated. Findings below are source-level with explicit reachability reasoning,
-and the manual emulator cases are listed in `docs/SECURITY.md` for the deployment owner.
+**Round 3.5 addition:** the rules are now executed against the Firestore emulator
+(`npm run test:rules`, 17 cases) with Java 25 and `firebase-tools` installed locally, so the claims
+about `/users/{uid}` are observed behaviour rather than a reading of the rule text. The emulator found
+one real bypass (F14) and disproved one assumption (`request.resource.size` does not exist in Firestore
+rules), both corrected below.
+
+**Still not done:** live-project and OS-isolated exploit validation. There is no Firebase project and
+no service account, so the cloud write path is proven against the emulator only; the deployed
+project's rules and index state remain a manual acceptance step in `docs/DEPLOY.md`.
 
 ## Findings
 
@@ -35,6 +41,16 @@ because creates were also denied, no production user document without `uid` exis
 
 **Why the rules test did not catch it:** `tests/rules.test.ts` guards the rule text, not the client
 payload. The new E2E suites run without Firebase. This is recorded as an accepted verification gap.
+
+**Round 3.5 — proven, and the "stricter rule" claim was wrong at first.** The uid field is now written
+by `lib/learner/payload.ts` (`learnerDocPayload`), the same builder `LearnerProvider` uses, and the
+emulator test writes that payload through the real client SDK: allowed. Removing `uid` is denied,
+naming another user's uid is denied, and dropping `uid` from an update is denied. All four are
+observed, not inferred.
+
+The same suite also showed that the uid check had never been the only rule in play: the recursive
+`match /{document=**}` under `/users/{uid}` allowed owner writes and, because `**` also matches the
+parent document, it granted every write that F1 was supposed to guard. See F14.
 
 ### F2 — Authenticated POST bodies were unbounded (fixed)
 
@@ -77,12 +93,20 @@ designed ceiling, and the provider key should also carry its own spend limit (ma
 deleted account's token stays usable until it expires (≤ 1 hour by default). Turning it on costs an
 extra Auth round-trip per request. Accepted for a free deployment; revisit with App Check.
 
-### F7 — Learner documents are unbounded in shape (accepted, documented)
+### F7 — Learner documents are unbounded in shape (partly fixed)
 
 `sanitizeState` spreads the stored object over a fresh state, so a hand-crafted document can carry
 unexpected fields or types. The document belongs to the writer, is rendered as React text (no HTML
-injection), and Firestore caps a document at 1 MiB. Impact is a broken UI for that learner only. Not
-worth a schema migration now; note it for the next state-version bump.
+injection), and Firestore caps a document at 1 MiB. Impact is a broken UI for that learner only.
+
+**Round 3.5:** the rules now refuse a top-level shape other than `learner` + `uid` + `updatedAt`, and
+refuse a `learner` that is not a map (`validLearnerWrite`). That is proven in the emulator, including
+the case where an extra field is rejected. What remains is the *inside* of `learner`: rules cannot
+express the TypeScript shape, so a map full of junk is still accepted. Byte size is also not metered —
+`request.resource.size` is a Storage-rules property and does not exist here (the emulator reports
+`Property size is undefined on object`), so the 1 MiB per-document limit is the ceiling. The emulator
+does not enforce that limit, so it cannot be proven locally. Accepted, with the next state-version
+bump as the place to add per-field checks.
 
 ### F8 — CORS / CSRF (verified, no issue)
 
@@ -128,9 +152,46 @@ result under the target uid. Because the local cache is updated on every state c
 cloud document is mirrored locally, so a cloud-only guest history is not lost. The merge deliberately
 does not copy the guest's uid onto the target document; identity stays the provider's uid.
 
+### F14 — The recursive subcollection wildcard re-granted the parent document (fixed)
+
+**Severity:** high if a user document had ever needed protection from its own owner; in practice a
+policy bypass, not a data exposure. The owner was still the only principal who could write.
+
+`firestore.rules` had:
+
+```
+match /users/{uid} {
+  allow read, delete: if owner(uid);
+  allow create: if owner(uid) && request.resource.data.uid == uid;
+  allow update: if owner(uid) && request.resource.data.uid == uid;
+
+  match /{document=**} {
+    allow read, write: if owner(uid);
+  }
+}
+```
+
+A recursive wildcard matches the parent document too, and Firestore grants access when *any* matching
+rule allows it. So `allow read, write: if owner(uid)` applied to `/users/{uid}` itself and every create
+or update succeeded regardless of the uid field or payload shape. The intent of that block was future
+subcollections; the effect was to make the checks above it decorative.
+
+**Found by:** the emulator suite, on its first run — six payload tests that were expected to fail
+succeeded. Reading the rules alone had missed it, which is exactly why F1's "proven by reading"
+evidence was not good enough.
+
+**Fix:** the wildcard is read-only (`allow read: if owner(uid); allow write: if false;`), so it can
+never grant the parent document again. No subcollection writes exist in the app, so nothing legitimate
+breaks. `tests/rules.test.ts` now greps that block and fails if a write permission reappears in it, and
+`tests/rules-emulator.test.ts` asserts the payload shape, uid mismatch, extra-field and non-map cases
+are denied.
+
 ## Residual risk statement
 
-This checkout is **not security-cleared for production**. The blocking item is Next 14 → 16, which is
-a scheduled migration, not a patch. Everything else that remains is either out of reach in this
-deployment or bounded by quotas and documented above. The emulator cases and the first real cloud sync
-are still manual acceptance steps.
+The Next 14 → 16 upgrade that blocked the previous statement is done (F-clear: the critical advisory is
+patched), and production advisories are down to 8 moderate findings, all one unreachable `uuid` path in
+`firebase-admin` (`docs/DEPENDENCY-RISK.md`). This checkout is still **not security-cleared for
+production** for two reasons that did not change in this pass: there is no live Firebase project, so
+the rules have never been deployed or exercised against real tokens, and no cloud credential exists to
+test that path. What changed is that the rules are now executed rather than read, and the read-only
+claim about client writes is backed by passing tests instead of intention.
