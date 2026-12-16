@@ -11,7 +11,10 @@
 const vercelEnv = process.env.VERCEL_ENV;
 const isProduction = vercelEnv === "production";
 const isPreview = vercelEnv === "preview";
-const enforce = isProduction || isPreview || process.env.ENFORCE_ENV_VALIDATION === "1";
+// ENFORCE_ENV_VALIDATION=0 is the documented guest-only opt-out, so it has to be
+// able to win over the Vercel environment. =1 forces the check anywhere.
+const optedOut = process.env.ENFORCE_ENV_VALIDATION === "0";
+const enforce = process.env.ENFORCE_ENV_VALIDATION === "1" || (!optedOut && (isProduction || isPreview));
 
 const publicFirebase = [
   "NEXT_PUBLIC_FIREBASE_API_KEY",
@@ -42,12 +45,14 @@ if (suspicious.length > 0) {
   console.warn(`\n[env] These variables still contain template or placeholder text: ${suspicious.join(", ")}`);
 }
 
-if (isProduction || isPreview) {
+if (enforce) {
   if (missing.length > 0 || suspicious.length > 0) {
     console.error("[env] Refusing to deploy cloud sign-in without a complete, real Firebase web config.");
     console.error("[env] Set every NEXT_PUBLIC_FIREBASE_* variable in the hosting provider, or intentionally deploy guest-only by setting ENFORCE_ENV_VALIDATION=0.");
     process.exit(1);
   }
+} else if (optedOut && (isProduction || isPreview) && (missing.length > 0 || suspicious.length > 0)) {
+  console.warn("[env] ENFORCE_ENV_VALIDATION=0: deploying guest-only on purpose. Accounts and cloud sync stay hidden on this deployment.");
 }
 
 if (process.env.OPENROUTER_API_KEY && !process.env.OPENROUTER_MODEL) {
