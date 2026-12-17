@@ -1,31 +1,23 @@
-import { Languages } from "lucide-react";
-
-/**
- * Full-page skeleton used while auth state or page data resolves, so users
- * never see an unbounded blank/loading-text screen.
- */
-export function PageSkeleton({ label }: { label?: string }) {
+export function PageSkeleton({ label = "Loading your page" }: { label?: string }) {
   return (
-    <main
-      className="grid min-h-dvh place-items-center bg-base px-6"
-      role="status"
-      aria-live="polite"
-      aria-busy="true"
-    >
-      <div className="w-full max-w-md text-center">
-        <div className="mx-auto grid h-10 w-10 animate-pulse place-items-center rounded-lg bg-white/10">
-          <Languages className="h-5 w-5 text-zinc-400" aria-hidden="true" />
-        </div>
-        <div className="mx-auto mt-6 h-4 w-48 animate-pulse rounded bg-white/10" />
-        <div className="mx-auto mt-3 h-4 w-64 max-w-full animate-pulse rounded bg-white/[0.07]" />
-        <div className="mx-auto mt-8 grid w-full max-w-sm gap-3">
-          <div className="h-12 animate-pulse rounded-md bg-white/[0.07]" />
-          <div className="h-12 animate-pulse rounded-md bg-white/[0.07]" />
-        </div>
-        <span className="sr-only">{label || "Loading…"}</span>
+    <div className="mx-auto w-full max-w-page px-4 py-10 sm:px-6 lg:px-8" role="status" aria-live="polite">
+      <span className="sr-only">{label}</span>
+      <div className="h-8 w-40 animate-pulse rounded-sm bg-elevated" />
+      <div className="mt-6 h-40 animate-pulse rounded-lg bg-elevated" />
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div className="h-28 animate-pulse rounded-lg bg-elevated" />
+        <div className="h-28 animate-pulse rounded-lg bg-elevated" />
       </div>
-    </main>
+    </div>
   );
 }
 
-export default PageSkeleton;
+export function ErrorState({ title, message, action }: { title: string; message: string; action?: React.ReactNode }) {
+  return (
+    <div className="mx-auto my-16 max-w-prose rounded-lg bg-surface p-8">
+      <h1 className="font-display text-3xl font-semibold">{title}</h1>
+      <p className="mt-3 text-base leading-7 text-muted">{message}</p>
+      {action ? <div className="mt-6">{action}</div> : null}
+    </div>
+  );
+}

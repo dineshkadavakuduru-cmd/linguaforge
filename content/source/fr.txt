@@ -1,0 +1,382 @@
+# LinguaForge French source — the source of truth for content/curriculum/fr.json.
+# Row types: U = unit, S = skill, w = word, p = phrase, l = dialogue line, g = grammar note.
+# Every unit has 17 items: 8 words + 1 grammar note in the first skill, 6 phrases + 2 lines in the second.
+# Words are chosen so a phrase or line in the same unit uses them (the generator asserts this).
+
+U|u01|A1|First hellos|Greet someone, ask how they are, and leave politely.
+S|Key words|The words that carry the first conversation.
+w|bonjour|hello
+w|nuit|night
+w|plaisir|pleasure
+w|revoir|to see again
+w|bien|well
+w|merci|thank you
+w|salut|hi
+w|ça|that
+g|Comment allez-vous ?|How are you?|Allez-vous is the polite vous form; use tu with friends.
+S|In use|Say hello, ask how someone is, and say goodbye.
+p|Bonjour, madame.|Hello, madam.
+p|Bonne nuit.|Good night.
+p|Au revoir.|Goodbye.
+p|Comment ça va ?|How's it going?
+p|Avec plaisir.|With pleasure.
+p|À bientôt.|See you soon.
+l|Salut, ça va ?|Hi, how's it going?
+l|Très bien, merci.|Very well, thank you.
+
+U|u02|A1|Names and origins|Say who you are, where you are from, and what you speak.
+S|Key words|The verbs and places in an introduction.
+w|appelle|call
+w|suis|am
+w|habite|live
+w|Paris|Paris
+w|espagnol|Spanish
+w|anglais|English
+w|où|where
+w|viens|come
+g|Je suis de France.|I'm from France.|Origin uses être plus de: je suis de France.
+S|In use|Introduce yourself and ask the same questions back.
+p|Je m'appelle Ana.|My name is Ana.
+p|Comment tu t'appelles ?|What's your name?
+p|J'habite à Paris.|I live in Paris.
+p|Tu viens d'où ?|Where are you from?
+p|Je parle espagnol.|I speak Spanish.
+p|Tu parles anglais ?|Do you speak English?
+l|Enchanté, je suis Carlos.|Nice to meet you, I'm Carlos.
+l|Je suis de Paris, et toi ?|I'm from Paris, and you?
+
+U|u03|A1|Family and people|Talk about the people close to you and how old they are.
+S|Key words|Family words and the verb for having.
+w|mère|mother
+w|père|father
+w|frère|brother
+w|sœur|sister
+w|famille|family
+w|ans|years
+w|fils|son
+w|ai|have
+g|J'ai deux frères.|I have two brothers.|Avoir is irregular: j'ai, tu as, il a.
+S|In use|Introduce family members and ask about siblings.
+p|Voici ma mère.|This is my mother.
+p|Mon père s'appelle Louis.|My father's name is Louis.
+p|J'ai un frère.|I have a brother.
+p|Ma sœur a vingt ans.|My sister is twenty.
+p|Nous sommes une petite famille.|We are a small family.
+p|Mon fils a deux ans.|My son is two.
+l|Tu as des frères ?|Do you have siblings?
+l|Oui, une sœur et un frère.|Yes, one sister and one brother.
+
+U|u04|A1|Numbers and prices|Count, ask a price, and pay for something.
+S|Key words|Numbers and the words that surround a price.
+w|trois|three
+w|douze|twelve
+w|huit|eight
+w|vingt|twenty
+w|quatre|four
+w|cinq|five
+w|euros|euros
+w|combien|how much
+g|Ça coûte deux euros.|It costs two euros.|Coûter is regular: ça coûte, ils coûtent.
+S|In use|Ask what something costs and understand the answer.
+p|J'ai trois livres.|I have three books.
+p|Il y a douze chaises.|There are twelve chairs.
+p|Ça coûte huit euros.|It costs eight euros.
+p|Ça fait vingt euros.|That's twenty euros.
+p|Nous avons besoin de quatre billets.|We need four tickets.
+p|Mon frère a quinze ans.|My brother is fifteen.
+l|Combien ça coûte ?|How much does it cost?
+l|Cinq euros cinquante.|Five euros fifty.
+
+U|u05|A1|Café and food|Order simply, ask for the bill, and say what you like.
+S|Key words|The nouns and the one verb you need at a table.
+w|café|coffee
+w|eau|water
+w|pain|bread
+w|vin|wine
+w|addition|bill
+w|table|table
+w|veux|want
+w|délicieux|delicious
+g|Je voudrais un café.|I'd like a coffee.|Voudrais is the polite conditional of vouloir.
+S|In use|Order food and drink without freezing.
+p|Un café, s'il vous plaît.|A coffee, please.
+p|Je voudrais un verre d'eau.|I'd like a glass of water.
+p|Vous avez du pain ?|Do you have bread?
+p|Un verre de vin, s'il vous plaît.|A glass of wine, please.
+p|L'addition, s'il vous plaît.|The bill, please.
+p|Une table pour deux, s'il vous plaît.|A table for two, please.
+l|Qu'est-ce que tu veux manger ?|What do you want to eat?
+l|Quelque chose de délicieux.|Something delicious.
+
+U|u06|A1|Days and time|Name the days, tell the time, and make a simple arrangement.
+S|Key words|Days, time words, and the question that unlocks a schedule.
+w|lundi|Monday
+w|mardi|Tuesday
+w|samedi|Saturday
+w|dimanche|Sunday
+w|aujourd'hui|today
+w|demain|tomorrow
+w|heure|hour
+w|après-midi|afternoon
+g|Il est une heure.|It's one o'clock.|Use il est for the time; une heure is singular, deux heures plural.
+S|In use|Talk about the week and ask when something happens.
+p|Aujourd'hui, c'est lundi.|Today is Monday.
+p|Demain, c'est mardi.|Tomorrow is Tuesday.
+p|Le samedi, je travaille.|On Saturday I work.
+p|Le dimanche, je me repose.|On Sunday I rest.
+p|Quelle heure est-il ?|What time is it?
+p|Il est trois heures de l'après-midi.|It's three in the afternoon.
+l|À quelle heure ça commence ?|What time does it start?
+l|À huit heures du matin.|At eight in the morning.
+
+U|u07|A1|Town and directions|Find a place, ask where it is, and follow directions.
+S|Key words|Places and the words that put them on a map.
+w|rue|street
+w|place|square
+w|gare|station
+w|marché|market
+w|près|near
+w|loin|far
+w|gauche|left
+w|droite|right
+g|La gare est près d'ici.|The station is near here.|Être describes where something is: elle est près.
+S|In use|Ask for a place and understand the answer.
+p|Où est la gare ?|Where is the station?
+p|La place est près d'ici.|The square is near here.
+p|Le marché est loin.|The market is far.
+p|Tournez à gauche.|Turn left.
+p|Tournez à droite.|Turn right.
+p|Suivez cette rue.|Follow this street.
+l|Pardon, où est le musée ?|Excuse me, where is the museum?
+l|C'est à cinq minutes.|It's five minutes away.
+
+U|u08|A1|Daily routine|Describe an ordinary day from waking up to going to bed.
+S|Key words|The verbs of a normal day.
+w|lève|get up
+w|déjeune|have lunch
+w|travaille|work
+w|dîne|have dinner
+w|dors|sleep
+w|toujours|always
+w|après|afterwards
+w|tôt|early
+g|Je me lève tôt.|I get up early.|Reflexive verbs take me, te, se: je me lève, tu te lèves.
+S|In use|Put a day in order and say when things happen.
+p|Je me lève à sept heures.|I get up at seven.
+p|Je prends un café et du pain.|I have a coffee and some bread.
+p|Je travaille de neuf à cinq.|I work from nine to five.
+p|Je déjeune à une heure.|I have lunch at one.
+p|Je dîne avec ma famille.|I have dinner with my family.
+p|Je dors huit heures.|I sleep eight hours.
+l|Je me lève toujours tôt.|I always get up early.
+l|Après, je travaille.|Afterwards, I work.
+
+U|u09|A1|Weather and clothes|Talk about the weather and what you are wearing.
+S|Key words|Weather nouns and the clothes that answer them.
+w|soleil|sun
+w|pluie|rain
+w|froid|cold
+w|chaud|hot
+w|manteau|coat
+w|tee-shirt|T-shirt
+w|chaussures|shoes
+w|parapluie|umbrella
+g|Il fait froid.|It's cold.|Weather uses faire: il fait froid, il fait chaud.
+S|In use|React to the forecast and choose something to wear.
+p|Aujourd'hui, il y a du soleil.|It's sunny today.
+p|Il y a de la pluie l'après-midi.|There's rain in the afternoon.
+p|Il fait froid en hiver.|It's cold in winter.
+p|Il fait chaud en été.|It's hot in summer.
+p|Je porte un manteau.|I'm wearing a coat.
+p|Je porte un tee-shirt et des chaussures.|I'm wearing a T-shirt and shoes.
+l|J'ai besoin d'un parapluie ?|Do I need an umbrella?
+l|Oui, il va pleuvoir.|Yes, it's going to rain.
+
+U|u10|A1|Travel and tickets|Buy a ticket, find your hotel, and ask about departure.
+S|Key words|The nouns on a ticket and in a station.
+w|train|train
+w|billet|ticket
+w|hôtel|hotel
+w|valise|suitcase
+w|aéroport|airport
+w|voyage|trip
+w|arrivée|arrival
+w|départ|departure
+g|Le train part à sept heures.|The train leaves at seven.|Partir is irregular: je pars, tu pars, il part.
+S|In use|Move through a station without guessing.
+p|Un billet de train, s'il vous plaît.|A train ticket, please.
+p|L'hôtel est près d'ici.|The hotel is near here.
+p|Ma valise est petite.|My suitcase is small.
+p|Je vais à l'aéroport.|I'm going to the airport.
+p|Le voyage dure deux heures.|The trip takes two hours.
+p|L'arrivée est à six heures.|Arrival is at six.
+l|À quelle heure est le départ ?|What time is departure?
+l|À sept heures, porte quatre.|At seven, gate four.
+
+U|u11|A2|Past weekend|Say what you did and how it felt.
+S|Key words|The forms you will reuse in the past.
+w|hier|yesterday
+w|soir|evening
+w|allé|gone
+w|fait|done
+w|vu|seen
+w|mangé|eaten
+w|fatigué|tired
+w|amusant|fun
+g|Je suis allé au cinéma.|I went to the cinema.|The passé composé uses avoir or être plus a past participle.
+S|In use|Tell a short story about the weekend.
+p|Hier, je suis allé au cinéma.|Yesterday I went to the cinema.
+p|Hier soir, j'ai vu un film.|Last night I watched a film.
+p|J'ai fait à manger.|I made something to eat.
+p|J'ai mangé avec mes amis.|I ate with my friends.
+p|J'étais fatigué toute la journée.|I was tired all day.
+p|C'était un week-end amusant.|It was a fun weekend.
+l|Qu'est-ce que tu as fait samedi ?|What did you do on Saturday?
+l|Rien de spécial, je me suis reposé.|Nothing special, I rested.
+
+U|u12|A2|Health and pharmacy|Describe a symptom and ask for help.
+S|Key words|The body, the symptoms, and the places that treat them.
+w|tête|head
+w|estomac|stomach
+w|fièvre|fever
+w|douleur|pain
+w|médecin|doctor
+w|pharmacie|pharmacy
+w|comprimé|pill
+w|repos|rest
+g|J'ai mal au dos.|I have a backache.|Avoir mal à plus a body part: j'ai mal au dos.
+S|In use|Say what hurts and what you need.
+p|J'ai mal à la tête.|I have a headache.
+p|J'ai mal à l'estomac.|My stomach hurts.
+p|J'ai de la fièvre.|I have a fever.
+p|J'ai besoin d'un comprimé pour la douleur.|I need a pill for the pain.
+p|Je vais chez le médecin.|I'm going to the doctor.
+p|La pharmacie est près d'ici.|The pharmacy is nearby.
+l|Tu as besoin de repos.|You need rest.
+l|Bois de l'eau et dors.|Drink water and sleep.
+
+U|u13|A2|Work and study|Talk about a job, a course, and what you are learning.
+S|Key words|The nouns and verbs of work and study.
+w|bureau|office
+w|patron|boss
+w|réunion|meeting
+w|études|studies
+w|examen|exam
+w|étudie|study
+w|apprendre|to learn
+w|métier|profession
+g|J'étudie à l'université.|I study at university.|Étudier is regular: j'étudie, tu étudies, il étudie.
+S|In use|Answer the two questions everyone asks at a new job.
+p|Je travaille dans un bureau.|I work in an office.
+p|Mon patron est sympa.|My boss is friendly.
+p|J'ai une réunion à dix heures.|I have a meeting at ten.
+p|Je fais des études.|I'm studying.
+p|J'ai un examen demain.|I have an exam tomorrow.
+p|Je veux apprendre plus.|I want to learn more.
+l|Qu'est-ce que tu fais comme métier ?|What do you do for a living?
+l|J'étudie et je travaille en même temps.|I study and work at the same time.
+
+U|u14|A2|Home and chores|Describe where you live and what has to be done.
+S|Key words|Rooms, furniture and the verbs of keeping house.
+w|maison|house
+w|cuisine|kitchen
+w|chambre|bedroom
+w|salon|living room
+w|canapé|sofa
+w|propre|clean
+w|lave|wash
+w|assiettes|plates
+g|Il faut ranger la maison.|The house needs tidying.|Falloir is impersonal: il faut plus an infinitive.
+S|In use|Talk about your home and share the chores.
+p|Ma maison est petite.|My house is small.
+p|La cuisine est propre.|The kitchen is clean.
+p|La chambre a un lit.|The bedroom has a bed.
+p|Dans le salon, il y a un canapé.|In the living room there's a sofa.
+p|Je lave les assiettes.|I wash the plates.
+p|Je nettoie la salle de bain le samedi.|I clean the bathroom on Saturdays.
+l|Tu peux m'aider ?|Can you help me?
+l|Oui, je lave le linge.|Yes, I'll wash the laundry.
+
+U|u15|A2|Opinions and feelings|Say what you think, like, prefer, and agree with.
+S|Key words|The verbs that turn a fact into an opinion.
+w|crois|believe
+w|pense|think
+w|plaît|pleases
+w|adore|love
+w|mieux|better
+w|pire|worse
+w|avis|opinion
+w|d'accord|agreed
+g|Le café me plaît.|I like coffee.|Plaire works like plaire à: le café me plaît.
+S|In use|Give an opinion and check whether someone agrees.
+p|Je crois que c'est une bonne idée.|I think it's a good idea.
+p|Je pense que c'est difficile.|I think it's difficult.
+p|Ça me plaît beaucoup.|I like it a lot.
+p|J'adore cette chanson.|I love this song.
+p|C'est mieux de se reposer.|It's better to rest.
+p|C'est pire d'attendre.|It's worse to wait.
+l|Tu es d'accord ?|Do you agree?
+l|Oui, à mon avis, oui.|Yes, in my opinion, yes.
+
+U|u16|A2|Invitations and plans|Invite someone, accept, decline, and make a plan.
+S|Key words|The words that move a plan from idea to calendar.
+w|projets|plans
+w|fête|party
+w|invite|invite
+w|retrouve|meet
+w|allons|let's go
+w|peux|can
+w|vendredi|Friday
+w|cinéma|cinema
+g|On va au cinéma.|We're going to the cinema.|On is the everyday replacement for nous.
+S|In use|Make an invitation without sounding like a textbook.
+p|Tu as des projets pour vendredi ?|Do you have plans for Friday?
+p|Il y a une fête samedi.|There's a party on Saturday.
+p|Je t'invite à dîner.|I'm inviting you to dinner.
+p|On se retrouve à huit heures ?|Shall we meet at eight?
+p|Allons au cinéma.|Let's go to the cinema.
+p|Tu peux venir ?|Can you come?
+l|J'aimerais beaucoup, merci.|I'd love to, thank you.
+l|Désolé, je ne peux pas.|Sorry, I can't.
+
+U|u17|A2|Clothes and shopping|Ask for a size, try something on, and talk about colour and price.
+S|Key words|The shop, the fit, and the adjective that follows.
+w|magasin|shop
+w|taille|size
+w|cabine|fitting room
+w|chemise|shirt
+w|pantalon|trousers
+w|bleu|blue
+w|bon marché|cheap
+w|essayer|to try
+g|Cette chemise est bleue.|This shirt is blue.|Colours follow the noun and agree: un pantalon bleu, une chemise bleue.
+S|In use|Shop without pointing at everything.
+p|Je vais au magasin.|I'm going to the shop.
+p|Tu as une taille plus grande ?|Do you have a bigger size?
+p|La cabine est là-bas.|The fitting room is over there.
+p|J'aime cette chemise.|I like this shirt.
+p|Ce pantalon est bleu.|These trousers are blue.
+p|C'est bon marché.|It's cheap.
+l|Je peux l'essayer ?|Can I try it on?
+l|Bien sûr, la cabine est au fond.|Of course, the fitting room is at the back.
+
+U|u18|A2|Telling a story|Put past events in order and say how they ended.
+S|Key words|The signposts of a story.
+w|d'abord|first
+w|finalement|finally
+w|pendant|while
+w|quand|when
+w|commencé|begun
+w|fini|finished
+w|histoire|story
+w|passé|happened
+g|Il a commencé à pleuvoir.|It started to rain.|Use the passé composé for finished events: il a commencé.
+S|In use|Tell a small story with a beginning, middle and end.
+p|D'abord, nous sommes allés au marché.|First we went to the market.
+p|Ensuite, nous avons marché dans le centre.|Then we walked through the centre.
+p|Finalement, nous avons trouvé le musée.|Finally we found the museum.
+p|Pendant que nous marchions, il a plu.|While we were walking, it rained.
+p|Quand nous sommes arrivés, c'était fermé.|When we arrived, it was closed.
+p|L'histoire a commencé comme ça.|The story began like this.
+l|Et après, qu'est-ce qui s'est passé ?|And then what happened?
+l|Ça s'est bien fini, heureusement.|It ended well, luckily.

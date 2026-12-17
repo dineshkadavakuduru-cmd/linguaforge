@@ -1,111 +1,287 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Check, ChevronDown, Languages, LogOut, Plus, RefreshCw, Save } from "lucide-react";
-import { collection, doc, getDoc, getDocs, query, setDoc, where } from "firebase/firestore";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { db } from "@/lib/firebase/client";
+import { useEffect, useState } from "react";
+import { AlertTriangle, Check, Cloud, CloudOff, Download, Flame, LogOut, Moon, Sun, Trash2, UserRound } from "lucide-react";
+import { AppShell } from "@/components/app/AppShell";
 import { useAuth, useRequireAuth } from "@/components/providers/AuthProvider";
+import { useLearner } from "@/components/providers/LearnerProvider";
 import { useTheme } from "@/components/providers/ThemeProvider";
-import { Avatar } from "@/components/profile/Avatar";
-import { MasteryRing } from "@/components/profile/MasteryRing";
-import { ProgressBar } from "@/components/profile/ProgressBar";
-import { DesktopSidebar } from "@/components/layout/DesktopSidebar";
-import { FloatingNav } from "@/components/layout/FloatingNav";
 import { PageSkeleton } from "@/components/ui/PageSkeleton";
-import { spanishSkills, japaneseSkills } from "@/lib/generation/seedData";
-import type { UserDoc } from "@/types";
-
-const availableLanguages = [{ code: "es", name: "Spanish", nativeName: "Español" }, { code: "ja", name: "Japanese", nativeName: "日本語" }];
+import { languageList } from "@/lib/content/packs";
+import { computeStreak } from "@/lib/learner/state";
+import { cn } from "@/lib/utils";
 
 export default function ProfileClient() {
   const router = useRouter();
-  const { user, loading, error: authError, retry, shouldRedirect } = useRequireAuth();
-  const { signOut } = useAuth();
-  const { theme, setTheme, resolvedTheme } = useTheme();
-  const [profile, setProfile] = useState<Partial<UserDoc> | null>(null);
-  const [goal, setGoal] = useState(10);
-  const [notifications, setNotifications] = useState(true);
-  const [activeLanguages, setActiveLanguages] = useState(["es"]);
-  const [progressData, setProgressData] = useState<Record<string, number>>({});
-  const [saved, setSaved] = useState<"idle" | "saving" | "saved" | "failed">("idle");
-  const [profileError, setProfileError] = useState<string | null>(null);
-  const [reloadToken, setReloadToken] = useState(0);
+  const { user } = useRequireAuth();
+  const { signOut, isCloudConfigured } = useAuth();
+  const { state, ready, syncing, updateSettings, toggleLanguage, resetProgress } = useLearner();
+  const { theme, setTheme } = useTheme();
+  const [name, setName] = useState("");
+  const [savedNotice, setSavedNotice] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!user) return;
-    let active = true;
-    setProfileError(null);
-    void Promise.all([
-      getDoc(doc(db, "users", user.uid)),
-      getDocs(query(collection(db, "userProgress"), where("uid", "==", user.uid))),
-    ]).then(([profileSnapshot, progressSnapshot]) => {
-      if (!active) return;
-      const data = profileSnapshot.data() as UserDoc | undefined;
-      if (data) {
-        setProfile(data); setGoal(data.settings?.dailyGoalMinutes ?? 10); setNotifications(data.settings?.notificationsEnabled ?? true); setTheme(data.settings?.uiTheme ?? "dark"); setActiveLanguages(data.activeLanguages ?? ["es"]);
-      }
-      const progressMap: Record<string, number> = {};
-      progressSnapshot.forEach((progressDoc) => {
-        const progress = progressDoc.data() as { lang?: string; skillId?: string; masteryScore?: number };
-        if (progress.lang && progress.skillId) progressMap[`${progress.lang}_${progress.skillId}`] = progress.masteryScore ?? 0;
-      });
-      setProgressData(progressMap);
-    }).catch(() => {
-      if (!active) return;
-      setProfile(null);
-      setProgressData({});
-      setProfileError("We couldn’t load your profile data. Check your connection and try again.");
-    });
-    return () => { active = false; };
-  }, [user, setTheme, reloadToken]);
+    if (ready && state.settings.name && state.settings.name !== "Learner") setName(state.settings.name);
+  }, [ready, state.settings.name]);
 
-  if (loading || shouldRedirect) return <PageSkeleton label="Loading profile…" />;
-  if (authError && !user) {
-    return (
-      <main className="grid min-h-dvh place-items-center bg-base px-6">
-        <div className="w-full max-w-md rounded-xl border border-default bg-surface p-8 text-center">
-          <h1 className="font-display text-2xl tracking-tight text-white">We couldn&apos;t load your profile</h1>
-          <p role="alert" className="mt-3 text-sm leading-6 text-zinc-300">{authError}</p>
-          <button type="button" onClick={retry} className="mt-6 inline-flex h-10 items-center rounded-md border border-white/10 px-4 text-sm font-medium text-white hover:bg-white/[0.05]">Retry</button>
-        </div>
-      </main>
-    );
-  }
-  if (!user) return null;
+  useEffect(() => {
+    if (ready && user && !state.settings.onboardingComplete) router.replace("/onboarding");
+  }, [ready, user, state.settings.onboardingComplete, router]);
 
-  async function saveSettings() {
-    if (!user) return;
-    if (saved === "saving") return;
-    setSaved("saving");
-    try {
-      await setDoc(doc(db, "users", user.uid), { activeLanguages, settings: { dailyGoalMinutes: goal, notificationsEnabled: notifications, uiTheme: theme } }, { merge: true });
-      setSaved("saved");
-      window.setTimeout(() => setSaved("idle"), 2000);
-    } catch {
-      setSaved("failed");
-      window.setTimeout(() => setSaved("idle"), 4000);
-    }
+  if (!ready || !user || !state.settings.onboardingComplete) {
+    return <PageSkeleton label="Loading your settings" />;
   }
 
-  function toggleLanguage(code: string) { if (code === "es" && activeLanguages.includes("es")) return; setActiveLanguages((current) => current.includes(code) ? current.filter((item) => item !== code) : [...current, code]); }
-  const displayName = profile?.displayName || user.displayName || "Learner";
-  const getLangProgress = (langCode: string) => {
-    const languageSkills = langCode === "ja" ? japaneseSkills : spanishSkills;
-    const scores = languageSkills.map((skill) => progressData[`${langCode}_${skill.skillId}`] ?? 0);
-    return scores.reduce((total, score) => total + score, 0) / scores.length;
-  };
-  const skills = activeLanguages.flatMap((language) => (language === "ja" ? japaneseSkills : spanishSkills).map((skill) => ({ ...skill, lang: language })));
+  const streak = computeStreak(state.activeDays);
+  const guest = user.isAnonymous;
+
+  function saveName() {
+    updateSettings({ name: name.trim().slice(0, 40) || "Learner" });
+    setSavedNotice("Name saved.");
+    setTimeout(() => setSavedNotice(null), 2000);
+  }
+
+  function exportProgress() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `linguaforge-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
 
   async function handleSignOut() {
-    if (saved === "saving") return;
+    const message = guest
+      ? isCloudConfigured
+        ? "You are signed in as an anonymous guest. Signing out detaches this device from that guest account, and a new guest sign-in gets a new ID. Export your progress first, or link an account to keep it. Sign out anyway?"
+        : "You are practising locally. Signing out returns you to the home page; your progress stays on this device and continues when you choose guest mode again. Sign out?"
+      : "Sign out of this account? Your progress is synced and will be here when you sign back in.";
+    if (!window.confirm(message)) return;
     await signOut();
-    router.replace("/auth");
+    router.push("/");
   }
 
-  function retryProfile() {
-    setReloadToken((token) => token + 1);
+  function handleReset() {
+    if (!window.confirm("Reset all XP, streaks, and review history on this device? This cannot be undone. Export your progress first if you want a copy.")) return;
+    resetProgress();
+    setSavedNotice("Progress reset.");
   }
 
-  return <main className="min-h-dvh bg-base pb-28 lg:pl-64"><DesktopSidebar /><div className="mx-auto max-w-6xl px-6 py-8 lg:px-12 lg:py-12"><header className="flex flex-wrap items-center justify-between gap-5 border-b border-white/10 pb-8"><div className="flex items-center gap-4"><Avatar user={user} /><div><p className="text-sm text-zinc-500">Your profile</p><h1 className="mt-1 font-display text-3xl tracking-tight text-white">{displayName}</h1><p className="mt-1 text-sm text-zinc-500">{user.email}</p></div></div><button type="button" onClick={() => void handleSignOut()} className="inline-flex h-10 items-center gap-2 rounded-md border border-white/10 px-3 text-sm text-zinc-400 transition-colors hover:bg-white/[0.04] hover:text-white"><LogOut className="h-4 w-4" /> Sign out</button></header>{profileError && <section role="alert" className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-rose-400/20 bg-rose-400/10 p-5"><p className="text-sm text-rose-100">{profileError}</p><button type="button" onClick={retryProfile} className="inline-flex h-9 items-center gap-2 rounded-md border border-rose-300/20 px-3 text-xs font-medium text-rose-100 hover:bg-rose-300/10"><RefreshCw className="h-3.5 w-3.5" aria-hidden="true" /> Retry</button></section>}<div className="mt-8 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]"><section className="rounded-xl border border-default bg-surface p-6"><div className="flex items-center justify-between"><div><p className="text-sm text-zinc-400">Your mastery</p><h2 className="mt-1 font-display text-2xl text-white">Skills in progress</h2></div><Languages className="h-5 w-5 text-accent-primary" /></div><div className="mt-7 grid gap-6 sm:grid-cols-2">{skills.map((skill) => <MasteryRing key={`${skill.lang}-${skill.skillId}`} label={skill.skillId} value={progressData[`${skill.lang}_${skill.skillId}`] ?? 0} />)}</div></section><section className="rounded-xl border border-default bg-surface p-6"><p className="text-sm text-zinc-400">Language progress</p><h2 className="mt-1 font-display text-2xl text-white">Your languages</h2><div className="mt-7 space-y-6">{availableLanguages.filter((language) => activeLanguages.includes(language.code)).map((language) => <ProgressBar key={language.code} label={`${language.name} · ${language.nativeName}`} value={getLangProgress(language.code)} />)}</div></section></div><div className="mt-6 grid gap-6 lg:grid-cols-2"><section className="rounded-xl border border-default bg-surface p-6"><div className="flex items-center justify-between"><div><p className="text-sm text-zinc-400">Preferences</p><h2 className="mt-1 font-display text-2xl text-white">Practice settings</h2></div><div className="flex items-center gap-3">{saved === "saved" && <span role="status" className="text-xs text-emerald-300">Saved</span>}{saved === "failed" && <span role="alert" className="text-xs text-rose-300">Save failed — check your connection</span>}<button type="button" onClick={() => void saveSettings()} disabled={saved === "saving"} aria-busy={saved === "saving"} className="inline-flex h-9 items-center gap-2 rounded-md bg-accent-primary px-3 text-xs font-semibold text-white disabled:cursor-wait disabled:opacity-70"><Save className="h-3.5 w-3.5" /> {saved === "saving" ? "Saving…" : saved === "saved" ? "Saved" : "Save"}</button></div></div><div className="mt-7 space-y-6"><label className="block"><span className="text-sm text-zinc-300">Daily goal</span><span className="mt-2 flex items-center gap-3"><input type="range" min="5" max="60" step="5" value={goal} onChange={(event) => setGoal(Number(event.target.value))} className="w-full accent-[var(--accent-primary)]" /><span className="w-12 text-right text-sm text-zinc-500">{goal}m</span></span></label><label className="flex items-center justify-between gap-4"><span><span className="block text-sm text-zinc-300">Notifications</span><span className="mt-1 block text-xs text-zinc-500">Practice reminders and progress updates.</span></span><input type="checkbox" checked={notifications} onChange={(event) => setNotifications(event.target.checked)} className="h-4 w-4 accent-[var(--accent-primary)]" /></label><label className="flex items-center justify-between gap-4"><span><span className="block text-sm text-zinc-300">Theme</span><span className="mt-1 block text-xs text-zinc-500">Choose how LinguaForge looks.</span></span><span className="relative"><select value={theme} onChange={(event) => setTheme(event.target.value as UserDoc["settings"]["uiTheme"])} className="h-9 appearance-none rounded-md border border-white/10 bg-white/[0.04] py-1 pl-3 pr-8 text-sm text-zinc-300 outline-none"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select><ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" /></span></label></div></section><section className="rounded-xl border border-default bg-surface p-6"><p className="text-sm text-zinc-400">Language management</p><h2 className="mt-1 font-display text-2xl text-white">Active languages</h2><div className="mt-7 space-y-3">{availableLanguages.map((language) => { const active = activeLanguages.includes(language.code); return <div key={language.code} className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] p-4"><div><p className="text-sm font-medium text-zinc-200">{language.name}</p><p className="mt-1 text-xs text-zinc-500">{language.nativeName}</p></div><button type="button" disabled={language.code === "es"} onClick={() => toggleLanguage(language.code)} className={`inline-flex h-9 items-center gap-2 rounded-md border px-3 text-xs font-medium ${active ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-300" : "border-white/10 text-zinc-500"}`}>{active ? <><Check className="h-3.5 w-3.5" /> Active</> : <><Plus className="h-3.5 w-3.5" /> Add</>}</button></div>})}</div><p className="mt-5 text-xs leading-5 text-zinc-500">Spanish stays active as your starting language. Add Japanese whenever you are ready.</p></section></div></div><FloatingNav /></main>;
+  return (
+    <AppShell>
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p className="eyebrow">Your settings</p>
+          <h1 className="display mt-2 text-4xl sm:text-5xl">Profile and course</h1>
+        </div>
+        <p className="text-sm text-muted">
+          {guest ? "Guest learner" : user.email ?? "Signed in"} ·{" "}
+          {state.xp} XP · {streak} day streak
+        </p>
+      </div>
+
+      {savedNotice ? (
+        <p className="mt-4 rounded-sm bg-correct-soft px-4 py-2.5 text-sm font-semibold text-correct" role="status">{savedNotice}</p>
+      ) : null}
+
+      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1fr]">
+        <section className="rounded-lg bg-surface p-6" aria-labelledby="identity-title">
+          <h2 id="identity-title" className="font-display text-2xl font-semibold">You</h2>
+          <div className="mt-4 flex items-center gap-4">
+            <span className="grid h-14 w-14 place-items-center rounded-full bg-elevated text-xl font-bold">
+              {(state.settings.name || "L").slice(0, 1).toUpperCase()}
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-base font-bold">{state.settings.name}</p>
+              <p className="flex items-center gap-1.5 text-xs text-muted">
+                {guest ? <CloudOff className="h-3.5 w-3.5" aria-hidden="true" /> : <Cloud className="h-3.5 w-3.5" aria-hidden="true" />}
+                {guest ? "Local guest — this device only" : `Cloud account${syncing === "synced" ? " · synced" : syncing === "syncing" ? " · syncing" : ""}`}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-5">
+            <label htmlFor="profile-name" className="mb-1.5 block text-sm font-bold">Display name</label>
+            <div className="flex gap-2">
+              <input
+                id="profile-name"
+                className="field"
+                value={name}
+                maxLength={40}
+                onChange={(event) => setName(event.target.value)}
+                placeholder="Your name"
+              />
+              <button type="button" onClick={saveName} className="btn btn-quiet shrink-0 border border-line px-4">Save</button>
+            </div>
+          </div>
+
+          <div className="mt-5 grid grid-cols-3 gap-2 border-t border-line pt-4">
+            <div>
+              <p className="text-xs text-muted">Total XP</p>
+              <p className="tabular mt-0.5 font-display text-xl font-semibold">{state.xp}</p>
+            </div>
+            <div>
+              <p className="text-xs text-muted">Lessons</p>
+              <p className="tabular mt-0.5 font-display text-xl font-semibold">{state.lessonsCompleted}</p>
+            </div>
+            <div>
+              <p className="text-xs text-muted">Freezes</p>
+              <p className="tabular mt-0.5 font-display text-xl font-semibold">{state.freezes}</p>
+            </div>
+          </div>
+
+          {guest ? (
+            <div className="mt-5 rounded-sm bg-forest-soft p-4">
+              <p className="flex items-center gap-2 text-sm font-bold"><UserRound className="h-4 w-4 text-forest" aria-hidden="true" />Make it portable</p>
+              <p className="mt-1 text-sm leading-6 text-muted">
+                Link an email or Google account and we merge this guest history into it, rather than
+                replacing it.
+              </p>
+              <Link href="/upgrade" className="btn btn-primary mt-3 h-10 px-4 text-sm">Save my progress</Link>
+            </div>
+          ) : null}
+        </section>
+
+        <section className="rounded-lg bg-surface p-6" aria-labelledby="course-title">
+          <h2 id="course-title" className="font-display text-2xl font-semibold">Course</h2>
+          <p className="mt-1 text-sm text-muted">Languages you are learning and the pace you chose.</p>
+
+          <fieldset className="mt-5">
+            <legend className="text-sm font-bold">Languages</legend>
+            <div className="mt-2 grid gap-2">
+              {languageList.map((pack) => {
+                const active = state.settings.activeLanguages.includes(pack.id);
+                return (
+                  <label
+                    key={pack.id}
+                    className={cn(
+                      "flex min-h-[56px] cursor-pointer items-center gap-3 rounded-sm border px-3 py-2.5 transition-colors",
+                      active ? "border-accent bg-canvas" : "border-line",
+                    )}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={active}
+                      onChange={() => toggleLanguage(pack.id)}
+                      className="h-4 w-4 accent-[var(--accent)]"
+                    />
+                    <span className="flex-1 text-sm font-semibold">{pack.name} <span className="font-normal text-muted">· {pack.nativeName}</span></span>
+                    <span className="text-xs text-muted">{pack.code}</span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+
+          <fieldset className="mt-5">
+            <legend className="text-sm font-bold">Daily goal</legend>
+            <div className="mt-2 grid grid-cols-4 gap-1.5">
+              {[20, 40, 60, 100].map((xp) => (
+                <button
+                  key={xp}
+                  type="button"
+                  onClick={() => updateSettings({ dailyGoalXp: xp })}
+                  aria-pressed={state.settings.dailyGoalXp === xp}
+                  className={cn(
+                    "min-h-11 rounded-sm border text-sm font-bold transition-colors",
+                    state.settings.dailyGoalXp === xp ? "border-accent bg-accent text-accent-ink" : "border-line bg-canvas hover:bg-elevated",
+                  )}
+                >
+                  {xp} XP
+                </button>
+              ))}
+            </div>
+          </fieldset>
+
+          <div className="mt-5">
+            <p className="text-sm font-bold">Theme</p>
+            <div className="mt-2 grid grid-cols-3 gap-1.5" role="group" aria-label="Colour theme">
+              {(["light", "dark", "system"] as const).map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => setTheme(option)}
+                  aria-pressed={theme === option}
+                  className={cn(
+                    "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-sm border text-sm font-semibold capitalize transition-colors",
+                    theme === option ? "border-accent bg-elevated" : "border-line bg-canvas hover:bg-elevated",
+                  )}
+                >
+                  {option === "light" ? <Sun className="h-3.5 w-3.5" aria-hidden="true" /> : option === "dark" ? <Moon className="h-3.5 w-3.5" aria-hidden="true" /> : null}
+                  {option}
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <section className="rounded-lg bg-surface p-6" aria-labelledby="account-title">
+          <h2 id="account-title" className="font-display text-2xl font-semibold">Account</h2>
+          <dl className="mt-4 grid gap-3 text-sm">
+            <div className="flex items-center justify-between gap-3">
+              <dt className="text-muted">Type</dt>
+              <dd className="font-semibold">{guest ? "Guest (no email)" : `Signed in · ${user.provider}`}</dd>
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <dt className="text-muted">Cloud sync</dt>
+              <dd className="font-semibold">
+                {!isCloudConfigured ? "Off (local mode)" : guest ? "Available after upgrade" : syncing === "error" ? "Retrying" : "On"}
+              </dd>
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <dt className="text-muted">First lesson</dt>
+              <dd className="font-semibold">{state.firstLessonAt ? new Date(state.firstLessonAt).toLocaleDateString() : "Not yet"}</dd>
+            </div>
+          </dl>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <button type="button" onClick={exportProgress} className="btn btn-quiet h-11 border border-line px-3 text-sm">
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Export data
+            </button>
+            <button type="button" onClick={handleSignOut} className="btn btn-ghost h-11 px-3 text-sm">
+              <LogOut className="h-4 w-4" aria-hidden="true" />
+              Sign out
+            </button>
+          </div>
+          {guest && isCloudConfigured ? (
+            <p className="mt-3 text-xs leading-5 text-muted">
+              Guest progress is tied to this browser&apos;s anonymous ID. Signing out can make it
+              unreachable; save it first.
+            </p>
+          ) : null}
+        </section>
+
+        <section className="rounded-lg bg-surface p-6" aria-labelledby="data-title">
+          <h2 id="data-title" className="flex items-center gap-2 font-display text-2xl font-semibold">
+            <AlertTriangle className="h-5 w-5 text-warning" aria-hidden="true" />
+            Your data
+          </h2>
+          <p className="mt-1 text-sm leading-6 text-muted">
+            Everything the app knows about your learning is one JSON object you can export. There is no
+            analytics profile and no marketing pixel.
+          </p>
+          <ul className="mt-3 grid gap-1.5 text-sm text-muted">
+            <li className="flex items-center gap-2"><Check className="h-3.5 w-3.5 text-correct" aria-hidden="true" /> Export any time, no support ticket</li>
+            <li className="flex items-center gap-2"><Check className="h-3.5 w-3.5 text-correct" aria-hidden="true" /> Local-first: works without a connection</li>
+            <li className="flex items-center gap-2"><Check className="h-3.5 w-3.5 text-correct" aria-hidden="true" /> Reset is immediate and complete</li>
+          </ul>
+          <div className="mt-5 border-t border-line pt-4">
+            <div className="flex items-center gap-2 text-sm font-bold">
+              <Flame className="h-4 w-4 text-accent" aria-hidden="true" />
+              {state.activeDays.length} active day{state.activeDays.length === 1 ? "" : "s"} recorded
+            </div>
+            <button type="button" onClick={handleReset} className="btn mt-3 h-11 border border-wrong/40 px-3 text-sm text-wrong hover:bg-wrong-soft">
+              <Trash2 className="h-4 w-4" aria-hidden="true" />
+              Reset progress
+            </button>
+          </div>
+        </section>
+      </div>
+    </AppShell>
+  );
 }

@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import ProfileClient from "@/components/profile/ProfileClient";
 
 export const metadata: Metadata = {
-  title: "Profile",
-  description: "Manage your LinguaForge profile, practice settings, and active languages.",
-  openGraph: { title: "Profile", description: "Manage your language practice profile.", type: "website" },
+  title: "Settings",
+  description: "Your course, daily goal, theme, and account.",
   robots: { index: false, follow: false },
 };
 
-export default function ProfilePage() { return <ProfileClient />; }
+export default function ProfilePage() {
+  return <ProfileClient />;
+}

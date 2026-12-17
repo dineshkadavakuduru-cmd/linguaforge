@@ -12,62 +12,51 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
+function resolve(theme: Theme): "dark" | "light" {
+  if (theme !== "system") return theme;
+  if (typeof window === "undefined") return "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function applyClass(theme: "dark" | "light") {
+  const root = document.documentElement;
+  root.classList.remove("dark", "light");
+  root.classList.add(theme);
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark");
-  const [resolvedTheme, setResolvedTheme] = useState<"dark" | "light">("dark");
-  const [mounted, setMounted] = useState(false);
+  const [theme, setThemeState] = useState<Theme>("light");
+  const [resolvedTheme, setResolvedTheme] = useState<"dark" | "light">("light");
 
   useEffect(() => {
-    setMounted(true);
-    const stored = localStorage.getItem("theme") as Theme | null;
-    if (stored) {
-      setTheme(stored);
-    }
+    const stored = (localStorage.getItem("theme") as Theme | null) ?? "light";
+    const next = resolve(stored);
+    setThemeState(stored);
+    setResolvedTheme(next);
+    applyClass(next);
   }, []);
 
   useEffect(() => {
-    if (!mounted) return;
-    const root = document.documentElement;
-    let resolved: "dark" | "light" = "dark";
-
-    if (theme === "system") {
-      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    } else {
-      resolved = theme;
-    }
-
-    setResolvedTheme(resolved);
-    root.classList.remove("dark", "light");
-    root.classList.add(resolved);
-    localStorage.setItem("theme", theme);
-  }, [theme, mounted]);
-
-  useEffect(() => {
-    if (!mounted || theme !== "system") return;
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleChange = () => {
-      const resolved = mediaQuery.matches ? "dark" : "light";
-      setResolvedTheme(resolved);
-      document.documentElement.classList.remove("dark", "light");
-      document.documentElement.classList.add(resolved);
+    if (theme !== "system") return;
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => {
+      const next = resolve("system");
+      setResolvedTheme(next);
+      applyClass(next);
     };
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, [theme, mounted]);
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, [theme]);
 
-  if (!mounted) {
-    return (
-      <ThemeContext.Provider value={{ theme, setTheme, resolvedTheme }}>
-        {children}
-      </ThemeContext.Provider>
-    );
+  function setTheme(nextTheme: Theme) {
+    localStorage.setItem("theme", nextTheme);
+    const next = resolve(nextTheme);
+    setThemeState(nextTheme);
+    setResolvedTheme(next);
+    applyClass(next);
   }
 
-  return (
-    <ThemeContext.Provider value={{ theme, setTheme, resolvedTheme }}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  return <ThemeContext.Provider value={{ theme, setTheme, resolvedTheme }}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme() {

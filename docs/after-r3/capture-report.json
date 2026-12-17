@@ -1,0 +1,233 @@
+[
+  {
+    "route": "landing",
+    "width": "390",
+    "status": "200",
+    "url": "http://localhost:3002/",
+    "consoleErrors": []
+  },
+  {
+    "route": "auth",
+    "width": "390",
+    "status": "200",
+    "url": "http://localhost:3002/auth",
+    "consoleErrors": []
+  },
+  {
+    "route": "credits",
+    "width": "390",
+    "status": "200",
+    "url": "http://localhost:3002/credits",
+    "consoleErrors": []
+  },
+  {
+    "route": "onboarding",
+    "width": "390",
+    "status": "200",
+    "url": "http://localhost:3002/onboarding",
+    "consoleErrors": []
+  },
+  {
+    "route": "dashboard",
+    "width": "390",
+    "status": "200",
+    "url": "http://localhost:3002/dashboard",
+    "consoleErrors": []
+  },
+  {
+    "route": "course",
+    "width": "390",
+    "status": "200",
+    "url": "http://localhost:3002/course/es",
+    "consoleErrors": []
+  },
+  {
+    "route": "learn",
+    "width": "390",
+    "status": "200",
+    "url": "http://localhost:3002/learn/es/u01-core",
+    "consoleErrors": []
+  },
+  {
+    "route": "review",
+    "width": "390",
+    "status": "200",
+    "url": "http://localhost:3002/review",
+    "consoleErrors": []
+  },
+  {
+    "route": "progress",
+    "width": "390",
+    "status": "200",
+    "url": "http://localhost:3002/progress",
+    "consoleErrors": []
+  },
+  {
+    "route": "profile",
+    "width": "390",
+    "status": "200",
+    "url": "http://localhost:3002/profile",
+    "consoleErrors": []
+  },
+  {
+    "route": "upgrade",
+    "width": "390",
+    "status": "200",
+    "url": "http://localhost:3002/upgrade",
+    "consoleErrors": []
+  },
+  {
+    "route": "landing",
+    "width": "768",
+    "status": "200",
+    "url": "http://localhost:3002/",
+    "consoleErrors": []
+  },
+  {
+    "route": "auth",
+    "width": "768",
+    "status": "200",
+    "url": "http://localhost:3002/auth",
+    "consoleErrors": []
+  },
+  {
+    "route": "credits",
+    "width": "768",
+    "status": "200",
+    "url": "http://localhost:3002/credits",
+    "consoleErrors": []
+  },
+  {
+    "route": "onboarding",
+    "width": "768",
+    "status": "200",
+    "url": "http://localhost:3002/onboarding",
+    "consoleErrors": []
+  },
+  {
+    "route": "dashboard",
+    "width": "768",
+    "status": "200",
+    "url": "http://localhost:3002/dashboard",
+    "consoleErrors": []
+  },
+  {
+    "route": "course",
+    "width": "768",
+    "status": "200",
+    "url": "http://localhost:3002/course/es",
+    "consoleErrors": []
+  },
+  {
+    "route": "learn",
+    "width": "768",
+    "status": "200",
+    "url": "http://localhost:3002/learn/es/u01-core",
+    "consoleErrors": []
+  },
+  {
+    "route": "review",
+    "width": "768",
+    "status": "200",
+    "url": "http://localhost:3002/review",
+    "consoleErrors": []
+  },
+  {
+    "route": "progress",
+    "width": "768",
+    "status": "200",
+    "url": "http://localhost:3002/progress",
+    "consoleErrors": []
+  },
+  {
+    "route": "profile",
+    "width": "768",
+    "status": "200",
+    "url": "http://localhost:3002/profile",
+    "consoleErrors": []
+  },
+  {
+    "route": "upgrade",
+    "width": "768",
+    "status": "200",
+    "url": "http://localhost:3002/upgrade",
+    "consoleErrors": []
+  },
+  {
+    "route": "landing",
+    "width": "1440",
+    "status": "200",
+    "url": "http://localhost:3002/",
+    "consoleErrors": []
+  },
+  {
+    "route": "auth",
+    "width": "1440",
+    "status": "200",
+    "url": "http://localhost:3002/auth",
+    "consoleErrors": []
+  },
+  {
+    "route": "credits",
+    "width": "1440",
+    "status": "200",
+    "url": "http://localhost:3002/credits",
+    "consoleErrors": []
+  },
+  {
+    "route": "onboarding",
+    "width": "1440",
+    "status": "200",
+    "url": "http://localhost:3002/onboarding",
+    "consoleErrors": []
+  },
+  {
+    "route": "dashboard",
+    "width": "1440",
+    "status": "200",
+    "url": "http://localhost:3002/dashboard",
+    "consoleErrors": []
+  },
+  {
+    "route": "course",
+    "width": "1440",
+    "status": "200",
+    "url": "http://localhost:3002/course/es",
+    "consoleErrors": []
+  },
+  {
+    "route": "learn",
+    "width": "1440",
+    "status": "200",
+    "url": "http://localhost:3002/learn/es/u01-core",
+    "consoleErrors": []
+  },
+  {
+    "route": "review",
+    "width": "1440",
+    "status": "200",
+    "url": "http://localhost:3002/review",
+    "consoleErrors": []
+  },
+  {
+    "route": "progress",
+    "width": "1440",
+    "status": "200",
+    "url": "http://localhost:3002/progress",
+    "consoleErrors": []
+  },
+  {
+    "route": "profile",
+    "width": "1440",
+    "status": "200",
+    "url": "http://localhost:3002/profile",
+    "consoleErrors": []
+  },
+  {
+    "route": "upgrade",
+    "width": "1440",
+    "status": "200",
+    "url": "http://localhost:3002/upgrade",
+    "consoleErrors": []
+  }
+]

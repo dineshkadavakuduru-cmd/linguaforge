@@ -1,0 +1,272 @@
+{
+  "home": {
+    "performance": 96,
+    "metrics": {
+      "fcp": "1.5 s",
+      "lcp": "2.7 s",
+      "tbt": "40 ms",
+      "cls": "0",
+      "speedIndex": "2.5 s"
+    },
+    "lcpElement": "<h1 class=\"display mt-4 max-w-[15ch] text-[2.9rem] sm:text-[4rem] lg:text-[4.6rem]\">",
+    "bootup": "0.4 s",
+    "mainThread": "2.3 s",
+    "unusedJsKB": 0,
+    "renderBlockingMs": "Est savings of 330 ms",
+    "totalByteWeightKB": 251,
+    "topRequests": [
+      {
+        "url": "/_next/static/media/a5782d3d220d0319-s.p.woff2",
+        "transferKB": 66,
+        "resourceType": "Font",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/fd9d1056-b9b281d6c2728617.js",
+        "transferKB": 53,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/117-b797659e48c86cd5.js",
+        "transferKB": 31,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/media/8760c4774489e4ba-s.p.woff2",
+        "transferKB": 24,
+        "resourceType": "Font",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/app/(marketing)/page-1c0c775f7f3d086d.js",
+        "transferKB": 11,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/754-807246b1fdf646ec.js",
+        "transferKB": 10,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/",
+        "transferKB": 10,
+        "resourceType": "Document",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/972-5afa2e07a3ce0f3f.js",
+        "transferKB": 9,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/997-cebf93c050e8fed0.js",
+        "transferKB": 9,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/css/058858eb5c3dfe23.css",
+        "transferKB": 8,
+        "resourceType": "Stylesheet",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/270-ba69402cc99f0e83.js",
+        "transferKB": 7,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/icon-192.png",
+        "transferKB": 3,
+        "resourceType": "Other",
+        "statusCode": 200
+      }
+    ]
+  },
+  "auth": {
+    "performance": 94,
+    "metrics": {
+      "fcp": "1.5 s",
+      "lcp": "2.7 s",
+      "tbt": "180 ms",
+      "cls": "0",
+      "speedIndex": "1.5 s"
+    },
+    "lcpElement": "<p class=\"mt-1 text-muted\">",
+    "bootup": "0.7 s",
+    "mainThread": "1.6 s",
+    "unusedJsKB": 0,
+    "renderBlockingMs": "Est savings of 860 ms",
+    "totalByteWeightKB": 255,
+    "topRequests": [
+      {
+        "url": "/_next/static/media/a5782d3d220d0319-s.p.woff2",
+        "transferKB": 66,
+        "resourceType": "Font",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/fd9d1056-b9b281d6c2728617.js",
+        "transferKB": 53,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/117-b797659e48c86cd5.js",
+        "transferKB": 31,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/media/8760c4774489e4ba-s.p.woff2",
+        "transferKB": 24,
+        "resourceType": "Font",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/app/(marketing)/page-1c0c775f7f3d086d.js",
+        "transferKB": 11,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/754-807246b1fdf646ec.js",
+        "transferKB": 10,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/972-5afa2e07a3ce0f3f.js",
+        "transferKB": 9,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/997-cebf93c050e8fed0.js",
+        "transferKB": 9,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/css/058858eb5c3dfe23.css",
+        "transferKB": 8,
+        "resourceType": "Stylesheet",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/app/auth/page-19d13ad4176baaaa.js",
+        "transferKB": 8,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/270-ba69402cc99f0e83.js",
+        "transferKB": 7,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/auth",
+        "transferKB": 4,
+        "resourceType": "Document",
+        "statusCode": 200
+      }
+    ]
+  },
+  "lesson": {
+    "performance": 84,
+    "metrics": {
+      "fcp": "1.5 s",
+      "lcp": "3.2 s",
+      "tbt": "360 ms",
+      "cls": "0",
+      "speedIndex": "1.5 s"
+    },
+    "lcpElement": "<h2 class=\"mt-4 font-display text-[1.75rem] font-semibold leading-tight sm:text-4xl\">",
+    "bootup": "0.9 s",
+    "mainThread": "2.2 s",
+    "unusedJsKB": 0,
+    "renderBlockingMs": "Est savings of 870 ms",
+    "totalByteWeightKB": 316,
+    "topRequests": [
+      {
+        "url": "/_next/static/media/a5782d3d220d0319-s.p.woff2",
+        "transferKB": 66,
+        "resourceType": "Font",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/621-712948ea3901d61a.js",
+        "transferKB": 61,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/fd9d1056-b9b281d6c2728617.js",
+        "transferKB": 53,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/117-b797659e48c86cd5.js",
+        "transferKB": 31,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/media/8760c4774489e4ba-s.p.woff2",
+        "transferKB": 24,
+        "resourceType": "Font",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/754-807246b1fdf646ec.js",
+        "transferKB": 10,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/app/learn/%5Blang%5D/%5BskillId%5D/page-cad0079b267b52fa.js",
+        "transferKB": 9,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/972-5afa2e07a3ce0f3f.js",
+        "transferKB": 9,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/997-cebf93c050e8fed0.js",
+        "transferKB": 9,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/css/058858eb5c3dfe23.css",
+        "transferKB": 8,
+        "resourceType": "Stylesheet",
+        "statusCode": 200
+      },
+      {
+        "url": "/_next/static/chunks/270-ba69402cc99f0e83.js",
+        "transferKB": 7,
+        "resourceType": "Script",
+        "statusCode": 200
+      },
+      {
+        "url": "/learn/es/u01-core",
+        "transferKB": 5,
+        "resourceType": "Document",
+        "statusCode": 200
+      }
+    ]
+  }
+}

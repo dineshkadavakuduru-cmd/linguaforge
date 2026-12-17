@@ -1,33 +1,68 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /users/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+    function signedIn() {
+      return request.auth != null;
+    }
+    function owner(uid) {
+      return signedIn() && request.auth.uid == uid;
     }
 
+    // The whole learner record lives on the user document. Only its owner may
+    // read or write it, and the create/update must carry the matching uid.
+    // Rules cannot know the app's TypeScript shape, but they can refuse a
+    // payload that is not the shape the app writes (learner + uid + updatedAt).
+    // Byte size is deliberately not checked here: Firestore rules expose no
+    // document byte count (`request.resource.size` is Storage-only), so the
+    // 1 MiB platform limit is the size bound.
+    function validLearnerWrite(uid) {
+      let data = request.resource.data;
+      return data.uid == uid
+        && data.keys().hasOnly(["learner", "uid", "updatedAt"])
+        && data.learner is map;
+    }
+
+    match /users/{uid} {
+      allow read, delete: if owner(uid);
+      allow create: if owner(uid) && validLearnerWrite(uid);
+      allow update: if owner(uid) && validLearnerWrite(uid);
+
+      // Future subcollections inherit the owner read check. Writes stay denied:
+      // a recursive `{document=**}` that allows writes also matches the parent
+      // user document and silently overrides the uid/shape checks above. The
+      // emulator suite in tests/rules-emulator.test.ts caught exactly that, so
+      // this wildcard is read-only by design.
+      match /{document=**} {
+        allow read: if owner(uid);
+        allow write: if false;
+      }
+    }
+
+    // Read-only curriculum/config documents. No client writes, ever.
     match /languageConfigs/{langCode} {
-      allow read: if request.auth != null;
+      allow read: if true;
       allow write: if false;
     }
 
     match /skillGraph/{skillId} {
-      allow read: if request.auth != null;
+      allow read: if true;
       allow write: if false;
     }
 
-    match /userProgress/{docId} {
-      allow read, write: if request.auth != null
-        && docId.matches(request.auth.uid + '_.*');
+    match /configs/{docId} {
+      allow read: if true;
+      allow write: if false;
     }
 
     match /exercises/{exerciseId} {
-      allow read: if request.auth != null;
+      allow read: if signedIn();
       allow write: if false;
     }
 
-    match /mistakes/{docId} {
-      allow read, write: if request.auth != null
-        && docId.matches(request.auth.uid + '_.*');
+    // Reports go through /api/flag, which verifies the token and applies quotas.
+    // Admin SDK writes bypass these rules; direct client writes must not bypass quotas.
+    match /flags/{flagId} {
+      allow read, write: if false;
     }
   }
 }

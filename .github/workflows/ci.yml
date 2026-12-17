@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Typecheck, lint, tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Check (typecheck, lint, unit tests, content check)
+        run: npm run check
+
+      - name: Firestore rules against the emulator
+        run: npm run test:rules
+
+      - name: Production build (local mode, no secrets)
+        run: npm run build
+        env:
+          ENFORCE_ENV_VALIDATION: "0"
+
+      - name: Verify no server secrets leaked into the client bundle
+        run: |
+          if grep -rIl --include='*.js' -e 'OPENROUTER_API_KEY' -e 'FIREBASE_ADMIN_PRIVATE_KEY' -e 'BEGIN PRIVATE KEY' .next/static; then
+            echo "Secret marker found in client bundle"
+            exit 1
+          fi
+          echo "No secret markers in .next/static"
+
+# The browser suites (npm run test:e2e / test:unit-e2e / test:offline) need a
+# production server on :3002 and a local Chrome. They are run locally before a
+# release; the static checks, the emulator rules suite and the build above are
+# the merge gate. `test:rules` starts the Firestore emulator through
+# `firebase emulators:exec`, which needs a JVM — ubuntu-latest ships one.

@@ -1,19 +1,42 @@
 "use client";
 
-import { getApp, getApps, initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import type { FirebaseApp } from "firebase/app";
+import type { Auth } from "firebase/auth";
+import type { Firestore } from "firebase/firestore";
+import { getFirebaseConfig, isFirebaseConfigured } from "@/lib/firebase/config";
 
-const firebaseConfig = {
-  // Keep static rendering and local UI previews usable before Firebase is configured.
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "AIzaSyA-linguaforge-local-preview-key",
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || "linguaforge-local-preview.firebaseapp.com",
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "linguaforge-local-preview",
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || "linguaforge-local-preview.appspot.com",
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "000000000000",
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "1:000000000000:web:linguaforgelocal",
-};
+let cachedApp: FirebaseApp | null = null;
+let cachedAuth: Auth | null = null;
+let cachedDb: Firestore | null = null;
 
-export const firebaseApp = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
-export const auth = getAuth(firebaseApp);
-export const db = getFirestore(firebaseApp);
+/**
+ * Firebase is loaded on demand. In guest-only builds it is never fetched, so the
+ * marketing page and lessons do not pay for an SDK they cannot use.
+ */
+export async function getFirebaseApp(): Promise<FirebaseApp | null> {
+  if (!isFirebaseConfigured) return null;
+  if (cachedApp) return cachedApp;
+  const config = getFirebaseConfig();
+  if (!config) return null;
+  const { getApp, getApps, initializeApp } = await import("firebase/app");
+  cachedApp = getApps().length > 0 ? getApp() : initializeApp(config);
+  return cachedApp;
+}
+
+export async function getFirebaseAuth(): Promise<Auth | null> {
+  if (cachedAuth) return cachedAuth;
+  const app = await getFirebaseApp();
+  if (!app) return null;
+  const { getAuth } = await import("firebase/auth");
+  cachedAuth = getAuth(app);
+  return cachedAuth;
+}
+
+export async function getFirebaseDb(): Promise<Firestore | null> {
+  if (cachedDb) return cachedDb;
+  const app = await getFirebaseApp();
+  if (!app) return null;
+  const { getFirestore } = await import("firebase/firestore");
+  cachedDb = getFirestore(app);
+  return cachedDb;
+}

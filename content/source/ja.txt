@@ -1,0 +1,383 @@
+# LinguaForge Japanese source — the source of truth for content/curriculum/ja.json.
+# Row types: U = unit, S = skill, w = word, p = phrase, l = dialogue line, g = grammar note.
+# Every unit has 17 items: 8 words + 1 grammar note in the first skill, 6 phrases + 2 lines in the second.
+# Written in kana only, with spaces between bunsetsu so particle reading and word banks work.
+# Words are chosen so a phrase or line in the same unit uses them (the generator asserts this).
+
+U|u01|A1|First hellos|Greet someone, ask how they are, and say goodbye.
+S|Key words|The words that carry the first conversation.
+w|おはよう|good morning
+w|ありがとう|thank you
+w|すみません|excuse me
+w|さようなら|goodbye
+w|げんき|healthy
+w|はじめまして|nice to meet you
+w|どうぞ|please
+w|よろしく|best regards
+g|どうぞ よろしく おねがいします。|Pleased to meet you.|The full greeting ends with おねがいします.
+S|In use|Say hello, ask how someone is, and leave politely.
+p|おはよう ございます。|Good morning.
+p|こんにちは、 げんき ですか。|Hello, how are you?
+p|こんばんは。|Good evening.
+p|ありがとう ございます。|Thank you very much.
+p|すみません、 ちょっと まって ください。|Excuse me, please wait a moment.
+p|さようなら、 また あした。|Goodbye, see you tomorrow.
+l|はじめまして、 どうぞ よろしく。|Nice to meet you, pleased to know you.
+l|げんき ですか。|Are you well?
+
+U|u02|A1|Names and origins|Say who you are, where you are from, and what you speak.
+S|Key words|The nouns and verbs in an introduction.
+w|なまえ|name
+w|わたし|I
+w|あなた|you
+w|にほん|Japan
+w|にほんご|Japanese language
+w|えいご|English language
+w|どこ|where
+w|すんで|live
+g|わたしは にほんから きました。|I came from Japan.|から marks the starting point.
+S|In use|Introduce yourself and ask the same questions back.
+p|わたしは アナ です。|I am Ana.
+p|おなまえは なん ですか。|What is your name?
+p|にほんから きました。|I came from Japan.
+p|にほんごを はなします。|I speak Japanese.
+p|えいごを はなせますか。|Can you speak English?
+p|どこから きましたか。|Where did you come from?
+l|あなたは にほんじん ですか。|Are you Japanese?
+l|すんでいる ところは どこ ですか。|Where do you live?
+
+U|u03|A1|Family and people|Talk about the people close to you and how old they are.
+S|Key words|Family words and the verb for existing.
+w|かぞく|family
+w|はは|mother
+w|ちち|father
+w|あに|older brother
+w|あね|older sister
+w|こども|child
+w|さい|years old
+w|います|there is
+g|かぞくは よにん です。|There are four people in my family.|にん counts people.
+S|In use|Introduce family members and ask about siblings.
+p|これは わたしの かぞく です。|This is my family.
+p|ははは アナ です。|My mother is Ana.
+p|ちちの なまえは ルイス です。|My father's name is Luis.
+p|あにが ひとり います。|I have one older brother.
+p|あねは はたち です。|My older sister is twenty.
+p|こどもが ふたり います。|I have two children.
+l|きょうだいは いますか。|Do you have siblings?
+l|さいは いくつ ですか。|How old are you?
+
+U|u04|A1|Numbers and prices|Count, ask a price, and pay for something.
+S|Key words|Numbers and the counters that surround a price.
+w|さん|three
+w|じゅうに|twelve
+w|はち|eight
+w|にじゅう|twenty
+w|よん|four
+w|ご|five
+w|えん|yen
+w|いくら|how much
+g|ぜんぶで にじゅう えん です。|It is twenty yen altogether.|でんぶ marks the total.
+S|In use|Ask what something costs and understand the answer.
+p|さん さつ あります。|There are three books.
+p|じゅうに こ あります。|There are twelve of them.
+p|はち えん です。|It is eight yen.
+p|にじゅう えん です。|It is twenty yen.
+p|よん まい ください。|Four sheets, please.
+p|ご えん です。|It is five yen.
+l|いくら ですか。|How much is it?
+l|これは いくら ですか。|How much is this?
+
+U|u05|A1|Café and food|Order simply, ask for the bill, and say what you like.
+S|Key words|The nouns and the one verb you need at a table.
+w|コーヒー|coffee
+w|みず|water
+w|パン|bread
+w|ワイン|wine
+w|おかんじょう|bill
+w|テーブル|table
+w|ほしい|want
+w|おいしい|delicious
+g|コーヒーが ほしい です。|I want coffee.|ほしい takes が: coffee is the desired thing.
+S|In use|Order food and drink without freezing.
+p|コーヒーを ください。|Coffee, please.
+p|みずを いっぱい ください。|A glass of water, please.
+p|パンは ありますか。|Do you have bread?
+p|ワインを ひとつ ください。|One wine, please.
+p|おかんじょうを おねがいします。|The bill, please.
+p|テーブルを ふたつ おねがいします。|A table for two, please.
+l|なにが ほしい ですか。|What do you want?
+l|おいしい ものが たべたい です。|I want to eat something delicious.
+
+U|u06|A1|Days and time|Name the days, tell the time, and make a simple arrangement.
+S|Key words|Days, time words, and the question that unlocks a schedule.
+w|げつようび|Monday
+w|かようび|Tuesday
+w|どようび|Saturday
+w|にちようび|Sunday
+w|きょう|today
+w|あした|tomorrow
+w|じ|o'clock
+w|ごご|afternoon
+g|いま ごぜん くじ です。|It is nine in the morning.|ごぜん is a.m. and ごご is p.m.
+S|In use|Talk about the week and ask when something happens.
+p|きょうは げつようび です。|Today is Monday.
+p|あしたは かようび です。|Tomorrow is Tuesday.
+p|どようびに はたらきます。|On Saturday I work.
+p|にちようびは やすみます。|On Sunday I rest.
+p|いま なんじ ですか。|What time is it now?
+p|ごご さんじ です。|It is three in the afternoon.
+l|なんじに はじまりますか。|What time does it start?
+l|あさ はちじから です。|It is from eight in the morning.
+
+U|u07|A1|Town and directions|Find a place, ask where it is, and follow directions.
+S|Key words|Places and the words that put them on a map.
+w|みち|street
+w|ひろば|square
+w|えき|station
+w|いちば|market
+w|ちかい|near
+w|とおい|far
+w|ひだり|left
+w|みぎ|right
+g|えきは ちかい です。|The station is near.|Place plus は plus an adjective is a simple description.
+S|In use|Ask for a place and understand the answer.
+p|えきは どこ ですか。|Where is the station?
+p|ひろばは ちかい です。|The square is near.
+p|いちばは とおい です。|The market is far.
+p|ひだりに まがって ください。|Please turn left.
+p|みぎに まがって ください。|Please turn right.
+p|この みちを まっすぐ いって ください。|Please go straight along this street.
+l|すみません、 はくぶつかんは どこ ですか。|Excuse me, where is the museum?
+l|えきまで ごふん です。|It is five minutes to the station.
+
+U|u08|A1|Daily routine|Describe an ordinary day from waking up to going to bed.
+S|Key words|The verbs of a normal day.
+w|おきます|wake up
+w|あさごはん|breakfast
+w|はたらきます|work
+w|たべます|eat
+w|ねます|sleep
+w|いつも|always
+w|あとで|later
+w|よる|night
+g|まいにち はやく おきます。|I wake up early every day.|The polite present ends in ます.
+S|In use|Put a day in order and say when things happen.
+p|しちじに おきます。|I get up at seven.
+p|あさごはんを たべます。|I eat breakfast.
+p|くじから ごじまで はたらきます。|I work from nine to five.
+p|いちじに たべます。|I eat at one.
+p|かぞくと よるごはんを たべます。|I eat dinner with my family.
+p|じゅうじに ねます。|I go to bed at ten.
+l|いつも いえで あさごはんを たべます。|I always eat breakfast at home.
+l|あとで はたらきます。|I work later.
+
+U|u09|A1|Weather and clothes|Talk about the weather and what you are wearing.
+S|Key words|Weather nouns and the clothes that answer them.
+w|たいよう|sun
+w|あめ|rain
+w|さむい|cold
+w|あつい|hot
+w|コート|coat
+w|ティーシャツ|T-shirt
+w|くつ|shoes
+w|かさ|umbrella
+g|あしたは さむい です。|Tomorrow will be cold.|い-adjectives keep their form before です.
+S|In use|React to the forecast and choose something to wear.
+p|きょうは たいようが でています。|The sun is out today.
+p|ごごは あめが ふります。|It will rain in the afternoon.
+p|ふゆは さむい です。|Winter is cold.
+p|なつは あつい です。|Summer is hot.
+p|コートを きます。|I wear a coat.
+p|ティーシャツと くつを きます。|I wear a T-shirt and shoes.
+l|かさが ひつよう ですか。|Do I need an umbrella?
+l|はい、 あめが ふりそうです。|Yes, it looks like rain.
+
+U|u10|A1|Travel and tickets|Buy a ticket, find your hotel, and ask about departure.
+S|Key words|The nouns on a ticket and in a station.
+w|でんしゃ|train
+w|きっぷ|ticket
+w|ホテル|hotel
+w|スーツケース|suitcase
+w|くうこう|airport
+w|りょこう|trip
+w|とうちゃく|arrival
+w|しゅっぱつ|departure
+g|でんしゃは しちじに でます。|The train leaves at seven.|に marks the time and で marks the vehicle.
+S|In use|Move through a station without guessing.
+p|でんしゃの きっぷを ください。|A train ticket, please.
+p|ホテルは ちかい です。|The hotel is nearby.
+p|スーツケースは ちいさい です。|My suitcase is small.
+p|くうこうへ いきます。|I'm going to the airport.
+p|りょこうは にじかん です。|The trip takes two hours.
+p|とうちゃくは ろくじ です。|Arrival is at six.
+l|しゅっぱつは なんじ ですか。|What time is departure?
+l|しちじ、 よんばん です。|Seven o'clock, platform four.
+
+U|u11|A2|Past weekend|Say what you did and how it felt.
+S|Key words|The past forms you will reuse.
+w|きのう|yesterday
+w|ゆうべ|last night
+w|いきました|went
+w|しました|did
+w|みました|watched
+w|たべました|ate
+w|つかれました|got tired
+w|たのしかった|was fun
+g|きのうは あめ でした。|Yesterday it was rain.|でした is the past of です.
+S|In use|Tell a short story about the weekend.
+p|きのう えいがに いきました。|Yesterday I went to the cinema.
+p|ゆうべ えいがを みました。|Last night I watched a film.
+p|りょうりを しました。|I cooked.
+p|ともだちと たべました。|I ate with friends.
+p|いちにちじゅう つかれました。|I was tired all day.
+p|たのしかった しゅうまつ でした。|It was a fun weekend.
+l|どようびに なにを しましたか。|What did you do on Saturday?
+l|なにも しませんでした。|I did nothing.
+
+U|u12|A2|Health and pharmacy|Describe a symptom and ask for help.
+S|Key words|The body, the symptoms, and the places that treat them.
+w|あたま|head
+w|おなか|stomach
+w|ねつ|fever
+w|いたい|painful
+w|いしゃ|doctor
+w|くすりや|pharmacy
+w|くすり|medicine
+w|やすみ|rest
+g|くすりを のみます。|I take medicine.|のむ is used for medicine as well as drink.
+S|In use|Say what hurts and what you need.
+p|あたまが いたい です。|My head hurts.
+p|おなかが いたい です。|My stomach hurts.
+p|ねつが あります。|I have a fever.
+p|くすりが ほしい です。|I want medicine.
+p|いしゃに いきます。|I'm going to the doctor.
+p|くすりやは ちかい です。|The pharmacy is nearby.
+l|もうすこし やすみましょう。|Let's rest a little more.
+l|ゆっくり やすんで ください。|Please rest well.
+
+U|u13|A2|Work and study|Talk about a job, a course, and what you are learning.
+S|Key words|The nouns and verbs of work and study.
+w|オフィス|office
+w|しごと|work
+w|かいぎ|meeting
+w|だいがく|university
+w|しけん|exam
+w|べんきょう|study
+w|まなびます|learn
+w|せんもん|specialty
+g|まいにち べんきょう します。|I study every day.|する follows a noun to make a verb: べんきょう します.
+S|In use|Answer the two questions everyone asks at a new job.
+p|オフィスで はたらきます。|I work in an office.
+p|しごとが すき です。|I like my work.
+p|じゅうじに かいぎが あります。|There is a meeting at ten.
+p|だいがくで べんきょう します。|I study at university.
+p|あした しけんが あります。|There is an exam tomorrow.
+p|もっと まなびます。|I will learn more.
+l|せんもんは なん ですか。|What is your specialty?
+l|しごとと べんきょうを します。|I work and study.
+
+U|u14|A2|Home and chores|Describe where you live and what has to be done.
+S|Key words|Rooms, furniture and the verbs of keeping house.
+w|いえ|house
+w|キッチン|kitchen
+w|しんしつ|bedroom
+w|リビング|living room
+w|ソファ|sofa
+w|きれい|clean
+w|あらいます|wash
+w|さら|plate
+g|いえを そうじ します。|I clean the house.|そうじ します means to clean.
+S|In use|Talk about your home and share the chores.
+p|わたしの いえは ちいさい です。|My house is small.
+p|キッチンは きれい です。|The kitchen is clean.
+p|しんしつに ベッドが あります。|There is a bed in the bedroom.
+p|リビングに ソファが あります。|There is a sofa in the living room.
+p|さらを あらいます。|I wash the plates.
+p|どようびに トイレを そうじ します。|I clean the toilet on Saturdays.
+l|てつだって くれますか。|Can you help me?
+l|はい、 せんたくを します。|Yes, I will do the laundry.
+
+U|u15|A2|Opinions and feelings|Say what you think, like, prefer, and agree with.
+S|Key words|The verbs that turn a fact into an opinion.
+w|おもいます|think
+w|かんがえます|consider
+w|すき|liked
+w|だいすき|very liked
+w|いい|good
+w|わるい|bad
+w|いけん|opinion
+w|さんせい|agreement
+g|わたしも そう おもいます。|I think so too.|も means also or too.
+S|In use|Give an opinion and check whether someone agrees.
+p|いい アイデアだと おもいます。|I think it's a good idea.
+p|むずかしいと かんがえます。|I think it's difficult.
+p|コーヒーが すき です。|I like coffee.
+p|この うたが だいすき です。|I love this song.
+p|やすむ ほうが いい です。|It is better to rest.
+p|まつ ほうが わるい です。|It is worse to wait.
+l|さんせい ですか。|Do you agree?
+l|はい、 わたしの いけん です。|Yes, that is my opinion.
+
+U|u16|A2|Invitations and plans|Invite someone, accept, decline, and make a plan.
+S|Key words|The words that move a plan from idea to calendar.
+w|よてい|plans
+w|パーティー|party
+w|さそいます|invite
+w|あいましょう|let's meet
+w|いきましょう|let's go
+w|いっしょに|together
+w|きんようび|Friday
+w|たのしみ|looking forward
+g|きんようびは どう ですか。|How about Friday?|どう ですか asks for an opinion or suggestion.
+S|In use|Make an invitation without sounding like a textbook.
+p|きんようびに よていが ありますか。|Do you have plans on Friday?
+p|どようびに パーティーが あります。|There is a party on Saturday.
+p|ゆうしょくに さそいます。|I'll invite you to dinner.
+p|はちじに あいましょう。|Let's meet at eight.
+p|いっしょに えいがに いきましょう。|Let's go to the cinema together.
+p|よていが なければ いきましょう。|If you have no plans, let's go.
+l|たのしみに しています。|I'm looking forward to it.
+l|ごめんなさい、 いけません。|Sorry, I can't go.
+
+U|u17|A2|Clothes and shopping|Ask for a size, try something on, and talk about colour and price.
+S|Key words|The shop, the fit, and the adjective that follows.
+w|みせ|shop
+w|サイズ|size
+w|しちゃくしつ|fitting room
+w|シャツ|shirt
+w|ズボン|trousers
+w|あおい|blue
+w|やすい|cheap
+w|おおきい|big
+g|この シャツは あおい です。|This shirt is blue.|い-adjectives come before です.
+S|In use|Shop without pointing at everything.
+p|みせに いきます。|I'm going to the shop.
+p|もっと おおきい サイズは ありますか。|Do you have a bigger size?
+p|しちゃくしつは あちら です。|The fitting room is over there.
+p|この シャツが すき です。|I like this shirt.
+p|この ズボンは あおい です。|These trousers are blue.
+p|やすい です。|It's cheap.
+l|しちゃくしても いい ですか。|May I try it on?
+l|てんいんを よびます。|I'll call the shop assistant.
+
+U|u18|A2|Telling a story|Put past events in order and say how they ended.
+S|Key words|The signposts of a story.
+w|さいしょ|first
+w|さいご|last
+w|あいだ|while
+w|とき|when
+w|はじまり|beginning
+w|おわり|end
+w|ものがたり|story
+w|おきました|happened
+g|はじまりは よかった です。|The beginning was good.|は marks the topic of the sentence.
+S|In use|Tell a small story with a beginning, middle and end.
+p|さいしょに いちばに いきました。|First we went to the market.
+p|それから まちを あるきました。|Then we walked through the town.
+p|さいごに びじゅつかんを みつけました。|Finally we found the museum.
+p|あるいている あいだに あめが ふりました。|While we were walking, it rained.
+p|ついたとき、 しまって いました。|When we arrived, it was closed.
+p|ものがたりは こうして はじまりました。|The story began like this.
+l|それで、 なにが おきましたか。|So, what happened?
+l|おわりは よかった です。|The ending was good.

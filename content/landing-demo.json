@@ -1,0 +1,182 @@
+{
+  "generatedBy": "scripts/landing-demo.ts",
+  "language": "es",
+  "exercises": [
+    {
+      "id": "es-u01-core-choice-0-561",
+      "lang": "es",
+      "skillId": "u01-core",
+      "kind": "choice",
+      "prompt": "How do you say “hello” in Spanish?",
+      "answer": "hola",
+      "accepted": [
+        "hola"
+      ],
+      "options": [
+        "calor",
+        "Me gusta esta camisa.",
+        "¿Tienes una talla más grande?",
+        "hola"
+      ],
+      "audioText": "hola",
+      "explanation": "The example shows this word in a real sentence.",
+      "itemIds": [
+        "es-u01-01"
+      ]
+    },
+    {
+      "id": "es-u01-core-choice-2-682",
+      "lang": "es",
+      "skillId": "u01-core",
+      "kind": "choice",
+      "prompt": "How do you say “afternoons” in Spanish?",
+      "answer": "tardes",
+      "accepted": [
+        "tardes"
+      ],
+      "options": [
+        "Después trabajo.",
+        "tardes",
+        "estación",
+        "sillas"
+      ],
+      "audioText": "tardes",
+      "explanation": "The example shows this word in a real sentence.",
+      "itemIds": [
+        "es-u01-03"
+      ]
+    },
+    {
+      "id": "es-u01-use-choice-0-501",
+      "lang": "es",
+      "skillId": "u01-use",
+      "kind": "choice",
+      "prompt": "How do you say “Good morning.” in Spanish?",
+      "answer": "Buenos días.",
+      "accepted": [
+        "Buenos días."
+      ],
+      "options": [
+        "Buenos días.",
+        "cuatro",
+        "Mi casa es pequeña.",
+        "Voy a la tienda."
+      ],
+      "audioText": "Buenos días.",
+      "explanation": "Learn this as one block; say it aloud before checking the translation.",
+      "itemIds": [
+        "es-u01-10"
+      ]
+    },
+    {
+      "id": "es-u01-use-choice-4-989",
+      "lang": "es",
+      "skillId": "u01-use",
+      "kind": "choice",
+      "prompt": "How do you say “Nice to meet you.” in Spanish?",
+      "answer": "Mucho gusto.",
+      "accepted": [
+        "Mucho gusto."
+      ],
+      "options": [
+        "Hace calor en verano.",
+        "español",
+        "Mucho gusto.",
+        "madre"
+      ],
+      "audioText": "Mucho gusto.",
+      "explanation": "Learn this as one block; say it aloud before checking the translation.",
+      "itemIds": [
+        "es-u01-14"
+      ]
+    },
+    {
+      "id": "es-u02-core-choice-0-713",
+      "lang": "es",
+      "skillId": "u02-core",
+      "kind": "choice",
+      "prompt": "How do you say “I call” in Spanish?",
+      "answer": "llamo",
+      "accepted": [
+        "llamo"
+      ],
+      "options": [
+        "llamo",
+        "pantalón",
+        "días",
+        "salida"
+      ],
+      "audioText": "llamo",
+      "explanation": "The example shows this word in a real sentence.",
+      "itemIds": [
+        "es-u02-01"
+      ]
+    },
+    {
+      "id": "es-u02-core-choice-2-251",
+      "lang": "es",
+      "skillId": "u02-core",
+      "kind": "choice",
+      "prompt": "How do you say “you are” in Spanish?",
+      "answer": "eres",
+      "accepted": [
+        "eres"
+      ],
+      "options": [
+        "eres",
+        "Me duele el estómago.",
+        "doce",
+        "Siempre desayuno en casa."
+      ],
+      "audioText": "eres",
+      "explanation": "The example shows this word in a real sentence.",
+      "itemIds": [
+        "es-u02-03"
+      ]
+    },
+    {
+      "id": "es-u02-use-choice-0-271",
+      "lang": "es",
+      "skillId": "u02-use",
+      "kind": "choice",
+      "prompt": "How do you say “My name is Ana.” in Spanish?",
+      "answer": "Me llamo Ana.",
+      "accepted": [
+        "Me llamo Ana."
+      ],
+      "options": [
+        "Me llamo Ana.",
+        "planes",
+        "Estuve cansado todo el día.",
+        "hermana"
+      ],
+      "audioText": "Me llamo Ana.",
+      "explanation": "Learn this as one block; say it aloud before checking the translation.",
+      "itemIds": [
+        "es-u02-10"
+      ]
+    },
+    {
+      "id": "es-u02-use-choice-4-739",
+      "lang": "es",
+      "skillId": "u02-use",
+      "kind": "choice",
+      "prompt": "How do you say “I speak Spanish.” in Spanish?",
+      "answer": "Hablo español.",
+      "accepted": [
+        "Hablo español."
+      ],
+      "options": [
+        "Mi maleta es pequeña.",
+        "Hablo español.",
+        "Bebe agua y duerme.",
+        "soy"
+      ],
+      "audioText": "Hablo español.",
+      "explanation": "Learn this as one block; say it aloud before checking the translation.",
+      "itemIds": [
+        "es-u02-14"
+      ]
+    }
+  ]
+}
