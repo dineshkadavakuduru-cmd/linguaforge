@@ -21,7 +21,8 @@ npm start -- -p 3002   # production server used by the browser tests
 
 `npm run prebuild` prints the resolved mode. With `ENFORCE_ENV_VALIDATION=1` (and on Vercel preview or
 production builds) an incomplete Firebase config fails the build instead of silently falling back to
-local mode. Set `ENFORCE_ENV_VALIDATION=0` only when you intend to ship local mode.
+local mode. Set `ENFORCE_ENV_VALIDATION=0` only when you intend to ship local mode; on Vercel it has to
+be scoped to the environment that should stay guest-only (e.g. Preview), never Production.
 
 ## 2. Environment toggles
 
@@ -67,10 +68,9 @@ is the real backstop.
 3. **Authentication → Settings → Authorized domains**: add the production domain and every preview
    domain you actually use. `localhost` is authorised by default.
 4. **Firestore**: create the database in production mode.
-5. Deploy the rules from this repo:
+5. Deploy the rules from this repo (`linguaforge-15f7f` is already the default in `.firebaserc`):
    ```bash
    firebase login
-   firebase use <project-id>
    firebase deploy --only firestore:rules
    ```
    The rules allow a user to read/write only `users/{uid}` (with a matching `uid` field and the app's
@@ -90,6 +90,10 @@ is the real backstop.
 3. Add the environment variables from the table above to Production and Preview.
 4. Deploy. Preview deployments get their own hostname; add each one to Firebase authorized domains
    (or use the same domain pattern) or sign-in will fail with `auth/unauthorized-domain`.
+   Preview deployments are behind Vercel Authentication by default, so the browser suites in `scripts/`
+   get a 302 unless you temporarily run `vercel project protection disable <project> --vercel-authentication`
+   and restore `vercel project protection enable <project> --vercel-authentication --deployment-type standard`.
+   For a guest-only preview set `ENFORCE_ENV_VALIDATION=0` in the Preview environment only.
 5. Node runtime: the two POST routes declare `runtime = "nodejs"` because they use the Admin SDK and
    Firestore. Do not move them to Edge.
 
@@ -128,7 +132,10 @@ change caused an outage, redeploy the previous `firestore.rules` and re-run `npm
 
 ## 7. What is still manual
 
-- Live Firebase sign-in, sync and guest→account merge on a real project (no project exists here).
+- Live Firebase sign-in, sync and guest→account merge on a real project. The project
+  (`linguaforge-15f7f`) now exists and its rules are released, but no cloud path has been exercised yet,
+  and the Admin SDK service account (`FIREBASE_ADMIN_CLIENT_EMAIL`, `FIREBASE_ADMIN_PRIVATE_KEY`) is not
+  configured, so `/api/flag` is inert until it is.
 - Firestore emulator exploit cases in `docs/SECURITY.md`.
 - Native review of the curriculum (`docs/REVIEW-QUEUE.md`).
 - PWA installation and iOS audio quirks on real devices.

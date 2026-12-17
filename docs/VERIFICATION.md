@@ -1,6 +1,53 @@
 # Verification
 
-## Latest: Round 3.5 — 2026-12-10
+## Latest: ship prep — 2026-12-16
+
+First pass with remotes: branch pushed, PR #1 opened, CI executed on GitHub, rules released to the
+real project, a guest-only Vercel preview built and exercised in a real browser.
+
+| Check | Result |
+| --- | --- |
+| Tooling | git 2.55.0, gh 2.100.0 (`dineshkadavakuduru-cmd`, `repo` + `workflow`), firebase 15.27.0, Vercel CLI 69.2.0 (`dineshkadavakuduru-5204`) |
+| PR | https://github.com/dineshkadavakuduru-cmd/linguaforge/pull/1 — `feat/linguaforge-overhaul` → `master` |
+| CI, first real run (`220dc59`) | Green in 1 m 20 s: check 57 passed + 17 skipped by design, **emulator step 17/17**, build, secret grep. One annotation: Node 20 deprecation on `actions/checkout@v4` / `setup-node@v4` |
+| CI (`a226d58`, `c673390`) | Green |
+| `npm run test:rules` | 17/17 locally, re-run immediately before the deploy |
+| `firebase deploy --only firestore:rules --project linguaforge-15f7f` | `firestore.rules` compiled and released to `cloud.firestore` |
+| Preview | https://linguaforge-6g73h88vj-dineshkadavakuduru-5204.vercel.app — guest-only (`ENFORCE_ENV_VALIDATION=0` in Preview); Vercel Authentication restored after the runs (302 again) |
+| `GET /api/health` on the preview | `{"ok":true,"cloudAuth":false,"admin":false,"llm":false,"appleAuth":false}`, HTTP 200 while protection was off |
+| E2E against the preview | `node scripts/smoke.mjs <preview>` — 10/10 `ok: true`, 0 errors |
+| Placement + full unit on the preview | `npx tsx scripts/full-unit.ts <preview>` — placement 6/6 → unit 15, unit 01 16/16, persisted, 0 console errors |
+| Offline smoke on the preview | `node scripts/offline-smoke.mjs <preview>` — pass |
+
+### Two bugs this pass found
+
+1. **`.firebaserc` named a project that does not exist.** The default was `linguaforge`; the real ID is
+   `linguaforge-15f7f`, so a plain `firebase deploy` failed before reaching Firestore. Fixed in `a226d58`.
+2. **The documented guest-only opt-out could not work on Vercel.** The first preview build failed in
+   `prebuild`: `scripts/validate-env.mjs` computed an `enforce` flag honouring `ENFORCE_ENV_VALIDATION`,
+   then re-tested `isProduction || isPreview` instead — so `ENFORCE_ENV_VALIDATION=0`, the value the
+   error message itself told you to set, had no effect. Fixed in `c673390`. The script itself was run
+   five ways: unconfigured preview → 1, preview with `=0` → 0, `=1` forced → 1, production with a full
+   config → 0, production with a placeholder key → 1.
+
+### Preview verification and what it does not cover
+
+Preview deployments sat behind Vercel Authentication, so the browser suites ran with the project's
+Vercel Authentication temporarily off; `standard` was restored immediately afterwards and the preview
+returns 302 again. Everything in the preview ran guest-only: accounts, cloud sync, `/api/flag` and AI
+practice are hidden there by design. Production holds the eight public Firebase values but is still
+missing `FIREBASE_ADMIN_CLIENT_EMAIL` and `FIREBASE_ADMIN_PRIVATE_KEY`, so `/api/flag` is inert in
+production too.
+
+`vercel curl` created a Protection Bypass for Automation secret on the project while reading health.
+The CLI refuses to revoke it without the secret value it never printed; revoke it in
+Project → Settings → Deployment Protection.
+
+Still not proven: live sign-in, cloud sync, guest→account merge and `/api/flag` against the real
+project; Lighthouse on the deployed URL; rotation of the historical web key from `a3d3f24`. Nothing
+was merged and nothing was deployed to production.
+
+## Round 3.5 — 2026-12-10
 
 Production build (`npm run build` + `npm start -- -p 3002`), Windows 11, Node 24, local Chrome,
 guest-only configuration with no Firebase project and no OpenRouter key, plus the Firestore emulator
